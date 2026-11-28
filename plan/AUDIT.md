@@ -15,6 +15,25 @@ unchanged (`.github/workflows/march.yml` still carries no retry wrapper and no `
 scope), and the live tracker for it is issue #25, still open — see the `[needs-user-call]` row
 below. Don't re-derive the fix from scratch; reuse the patch already pasted into #25.
 
+### [user-issue #30] [HIGH] Cloud march outage: #24/#25's known init-crash signature recurred 12 times straight, no longer self-healing
+- category: external-issue
+- impact: 9 (every scheduled run from 46074631016, 2026-11-27T22:07Z, through 46184670963,
+  2026-11-28T20:06Z — 12 consecutive ticks spanning over 24 hours — hit the exact
+  `is_error:true, num_turns:1, total_cost_usd:0` init-crash signature from #24/#25/#26: the SDK
+  session erred before any model call ran. #24's original triage assumed this self-heals on the
+  next scheduled tick; that assumption no longer holds, and the loop shipped zero commits for
+  over a day. The run that opened #30 itself (46061414926) is a separate, non-recurring
+  signature — 52 turns, $1.34, one permission denial, `show_full_output` off so not further
+  diagnosable — and isn't the actionable part of this finding.
+- ease: 0 for the loop to act on alone — this is the same blocker as #25, not a new one. The
+  retry-wrapper fix for the exact signature above is already written and verified (full diff in
+  #25's body) but can't land from a cloud tick: pushing to `.github/workflows/march.yml` needs
+  `workflows: write`, which the owner job's token doesn't have.
+- issue: #30
+- next: no new fix to derive; this raises the urgency of #25's existing `[needs-user-call]`
+  decision (grant `workflows: write`, mint an `ACTIONS_PAT`, or land the patch locally) given the
+  outage length. Surfaces to `/oversight`.
+
 ### [user-issue #27] [MED] Cloud march tick crashed at the Project toolchain step, no retry on a transient apt/DNS failure [x]
 - category: external-issue
 - impact: 5 (no user-facing harm, but burns a full cron slot and opens a fresh crash issue each
