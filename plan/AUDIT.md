@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-11-29 (iterate pass 146, base 947e80b: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-11-29 (iterate pass 147, base 532bc44: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -508,6 +508,26 @@ deploy:check` green (deploy `3e9ea378`, state=ready). Both march rate-limit gate
 critique (7 commits, ~9.9h since `4ff39c9`, short of 12-commit/24h) and expand (1 commit, ~1.8h
 since `5808271`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand`
 again (pass 151) per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
+
+Pass 147 (base `532bc44`, 2026-11-29 cloud march) reconfirms the same steady state: `/expand`
+pass 151 (landing as this same base commit) filed no candidates, so `plan/CANDIDATES.md`'s two
+Pending rows are unchanged. Every other check held constant: `gh issue list` 0 unlabeled/urgent,
+0 `loop:do`; issues #11/#25/#29/#30 unchanged (#29 still `loop:opened`, #11/#25 still
+`triage:needs-user`, #30 still `bug`/`triage:needs-user`); no spec/design diff since pass 142's
+base (`git log --oneline 3ff7051..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in
+`src/` beyond the known `TXXX` ID3 false positive; no `workflows: write` grant in any workflow
+or action file; `plan/CRITIQUE.md`'s nine Pending rows unchanged (20 rows total, 11 `[x]`,
+matching pass 146's count). `node scripts/plan/order.mjs` still names only 01.28 reachable, now
+fully unclaimed (pass 151's own reclaim-and-release left no claim behind) — not re-claimed this
+tick, since that recheck is only 1 commit old and nothing about the gap has changed: still no
+Android device, no `EXPO_TOKEN`, `src/lib/silence.ts`/`media.ts`/`timeline.ts` unchanged since
+2026-10-30. 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
+`PRESCORE_TOKEN` (`node scripts/secrets.mjs status` reports all 14 declared secrets still missing
+from this checkout's vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy:check`
+green (deploy `c5fceafb`, state=ready). Both march rate-limit gates stayed shut: critique (9
+commits, ~11.9h since `4ff39c9`, short of 12-commit/24h) and expand (1 commit, ~1.9h since
+`ba2318d`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again
+(pass 152) per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
 
 ## Pending — [needs-user-call]
 
