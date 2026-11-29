@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-11-27 (iterate pass 142, base 24be0cb: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-11-29 (iterate pass 143, base 54a93c7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -427,6 +427,29 @@ declared secrets still missing from this checkout's vault). `pnpm deploy:check` 
 `12426164`, state=ready). Both march rate-limit gates stayed shut: critique (7 commits, ~17.7h
 since `c0a0ec8`, short of 12-commit/24h) and expand (1 commit, ~5.8h since `5a659ad`, short of
 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again (pass 147) per
+`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
+
+Pass 143 (base `54a93c7`, 2026-11-29 cloud march) reconfirmed the same fresh state: `/critique`
+pass 36 (landing as this same base commit) and `/expand` pass 147 (base `ba42fa0`) both filed
+nothing new — `plan/CRITIQUE.md`'s nine Pending rows and `plan/CANDIDATES.md`'s two Pending rows
+are both unchanged. `/triage` processed `[user-issue #30]` since the last pass (commit `4ff39c9`):
+the 12-tick, 24h+ outage it flagged (the known `is_error:true, num_turns:1, total_cost_usd:0`
+init-crash signature recurring without self-healing) has not recurred in either of the two most
+recent ticks (`4ff39c9`, this one) — the loop is shipping commits again, though the underlying gap
+(`.github/workflows/march.yml` still lacks `workflows: write`) is unchanged, so `[user-issue #30]`
+stays open in the Top 5 below pending the owner's call on #25's three options. Every other check
+held constant: `gh issue list` 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29 unchanged (#29
+still `loop:opened`, #11/#25 still `triage:needs-user`); no spec/design diff since pass 142's base
+(`git log --oneline b0b3504..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in `src/`
+beyond the known `TXXX` false positive; no `workflows: write` grant in any workflow or action
+file. `node scripts/plan/order.mjs` still names only 01.28 reachable, now shown in flight under a
+stale-looking claim (`s:cloud-46124330741`, an earlier run than this session's
+`cloud-46214531629`) — not pruned this tick, since claim hygiene is `/tidy`'s job, not
+`/iterate`'s; 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
+`PRESCORE_TOKEN` (`node scripts/secrets.mjs status` reports all 14 declared secrets still missing
+from this checkout's vault). Both march rate-limit gates stayed shut: critique (1 commit, <1h
+since `4ff39c9`, short of 12-commit/24h) and expand (3 commits, ~36h since `ba42fa0`, short of
+20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again (pass 148) per
 `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
 
 ## Pending — [needs-user-call]
