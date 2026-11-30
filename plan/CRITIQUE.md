@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-11-29 at commit 4ff39c9
-> Pass count: 36
+> Last pass: 2026-11-30 at commit 3830046
+> Pass count: 37
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /sitemap.xml — mixes content pages with app-chrome utility screens
+
+- pass: 37 (commit 3830046)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: seo
+- observation: the 9-entry sitemap lists `/settings` and `/import` alongside genuine
+  content pages (`/`, `/browse`, `/downloads`, `/soundtrack`, `/credits`, `/privacy`,
+  `/licenses`). `/settings` and `/import` are app-functionality screens that depend on
+  local device state and carry no unique indexable content for a crawler to surface —
+  mixing them in with no priority/changefreq differentiation dilutes the sitemap's
+  signal about which pages matter for discovery.
+- evidence: `curl -s https://mood-read.pages.dev/sitemap.xml` → `<url>` entries include
+  `<loc>https://mood-read.pages.dev/import</loc>` and
+  `<loc>https://mood-read.pages.dev/settings</loc>` alongside the content routes, all as
+  bare `<loc>` with no distinguishing metadata.
+- suggested fix: drop `/settings` and `/import` from `sitemap.xml` (optionally add a
+  `Disallow:` for them in `robots.txt` too) since they're app chrome, not discovery
+  content.
+- source: web-fetch
+
+### [LOW] /favicon.ico — unusually large for an icon asset
+
+- pass: 37 (commit 3830046)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: performance
+- observation: `favicon.ico` is 14.5KB (3 embedded icons: 16x16 and 32x32, 32 bits/pixel).
+  Typical optimized favicons run 1-5KB; this one is a multi-resolution bitmap bundle that
+  adds avoidable weight to the very first request every page load makes, on an app whose
+  voice otherwise aims for "loud and playful" but not bloated.
+- evidence: `curl -s -o /tmp/favicon.ico -w "size=%{size_download} content-type=%{content_type}\n" https://mood-read.pages.dev/favicon.ico`
+  → `size=14510 content-type=image/vnd.microsoft.icon`; `file /tmp/favicon.ico` →
+  "MS Windows icon resource - 3 icons, 16x16, 32 bits/pixel, 32x32, 32 bits/pixel".
+- suggested fix: re-export `favicon.ico` at a smaller optimized size, or serve a single
+  32x32 PNG via `<link rel="icon">` instead of a multi-resolution `.ico`.
+- source: web-fetch
 
 ### [LOW] every route — `og:url` is hardcoded to the homepage, not the shared page
 
