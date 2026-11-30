@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-11-29 (iterate pass 147, base 532bc44: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-11-30 (iterate pass 148, base 89c5493: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -116,7 +116,15 @@ same posture as the catalog-aware 404 work above. New this tick, from `/critique
 — a link-unfurler or dedup action keying off `og:url` sends a reader to `/` instead of the
 shared page; ease 8 for the stopgap of dropping the tag rather than shipping a wrong one, the
 real per-route fix blocked on the same static-export work as the pre-hydration-shell row above)
-— below the 3.0 bar, same posture as the other LOW SEO rows.
+— below the 3.0 bar, same posture as the other LOW SEO rows. New this tick, from `/critique`
+pass 37 (commit 3830046): [2.7] `/sitemap.xml` mixes content pages with app-chrome utility
+screens (impact 3, LOW-SEO — `/settings` and `/import` carry no indexable content and dilute the
+sitemap's signal about which of the 9 listed routes actually matter for discovery; ease 9, two
+lines dropped from the static `public/sitemap.xml`) — ties the top LOW-critique score but still
+short of the 3.0 bar alone; and [1.5] `/favicon.ico` is oversized (impact 3, LOW-perf — a 14.5KB
+multi-resolution `.ico` bundle adds avoidable weight to every page's first request; ease 5, needs
+a smaller single-resolution icon regenerated from `assets/favicon.png`, not a one-line fix like
+the sitemap row above) — below the 3.0 bar, same posture as the other LOW rows.
 
 ### History (consolidated 2026-11-17)
 
@@ -528,6 +536,27 @@ green (deploy `c5fceafb`, state=ready). Both march rate-limit gates stayed shut:
 commits, ~11.9h since `4ff39c9`, short of 12-commit/24h) and expand (1 commit, ~1.9h since
 `ba2318d`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again
 (pass 152) per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
+
+Pass 148 (base `89c5493`, 2026-11-30 cloud march) found one new signal since pass 147: `/critique`
+ran once more in a prior march tick (pass 37, commit 89c5493), filing two new LOW findings
+(`/sitemap.xml` mixes content with app-chrome, `/favicon.ico` oversized — both folded into "Also
+pending" above), lifting `plan/CRITIQUE.md`'s Pending rows from 9 to 11 (22 rows total, 11 `[x]`).
+Both new rows score below the 3.0 bar (2.7 and 1.5), so top score still holds at 2.7. Every other
+check held constant: `gh issue list` 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30
+unchanged (#30 still `bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still
+`triage:needs-user`); no spec/design diff since pass 142's base (`git log --oneline
+3ff7051..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in `src/` beyond the known
+`TXXX` ID3 false positive; no `workflows: write` grant in any workflow or action file.
+`node scripts/plan/order.mjs` still names only 01.28 reachable; this tick re-claimed and released
+it directly (no live claim left behind) and confirmed nothing has changed since 2026-10-30's
+mechanism-shipped commit — still no Android device to run A41's phone check. 01.26/01.20/01.27
+still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node
+scripts/secrets.mjs status` reports all 14 declared secrets still missing from this checkout's
+vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy:check` green (deploy
+`034340fc`, state=ready). Both march rate-limit gates stayed shut: critique (1 commit, ~2h since
+`89c5493`, short of 12-commit/24h) and expand (2 commits, ~16h since `25535ba`, short of
+20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again (pass 153) per
+`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
 
 ## Pending — [needs-user-call]
 
