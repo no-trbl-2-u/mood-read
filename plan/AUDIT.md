@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-11-30 (iterate pass 150, base bc91019: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-11-30 (iterate pass 151, base 6e25fba: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -596,6 +596,35 @@ checkout's vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy
 ~7.9h since `89c5493`, short of 12-commit/24h) and expand (0 commits, ~1.6h since `bc91019`, short
 of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again (pass 156) per
 `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
+
+Pass 151 (base `6e25fba`, 2026-11-30 cloud march) reconfirms the same steady state, with one
+real change since pass 150: `plan/CRITIQUE.md` pass 38 (the critique this march tick ran ahead
+of this audit) filed two new LOW rows — the `<noscript>` fallback's generic Expo boilerplate
+text (category voice) and the identical `<title>`/description across all nine static routes
+(category seo, same `web.output: "single"` blocker as the other per-route-head rows). Both
+score [2.7] (impact 3 of the LOW 2-4 band × ease 9, matching the already-scored `[2.7]` ties —
+the noscript string is a trivial one-line swap but low-traffic (non-JS clients only); the
+title/description row has no narrower stopgap, same blocker as the `og:url` and pre-hydration
+rows), so neither clears the 3.0 bar. `plan/CRITIQUE.md` now carries thirteen Pending rows (24
+total, 11 `[x]`, up from eleven Pending / 22 total at pass 150) but no new row beats the
+existing ties. `/expand` pass 156 (landing after pass 150's base, a direct march dispatch) filed
+no candidates either, so `plan/CANDIDATES.md`'s two Pending rows are unchanged. Every other
+check held constant: `gh issue list` 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30
+unchanged (#30 still `bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still
+`triage:needs-user`); no spec/design diff since pass 150's base (`git log --oneline
+bc91019..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in `src/` beyond the known
+`TXXX` ID3 false positive; a fresh read of `src/app/book/[id].tsx`'s `!book` branch confirms the
+already-scored `[2.7]` not-found-title row (pass 7) is still unaddressed and still ties, not
+beats, the ceiling. `node scripts/plan/order.mjs` still names only 01.28 reachable; not
+re-claimed this tick since pass 149/150 already confirmed the same phone-check gap directly —
+still no Android device, no `EXPO_TOKEN` to even build a preview APK from this cloud checkout.
+01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN`
+(`node scripts/secrets.mjs status` reports all 14 declared secrets still missing from this
+checkout's vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy:check` green
+(deploy `b596ca76`, state=ready). Both march rate-limit gates stayed shut: critique (1 commit,
+~4.0h since `ae177ad`, short of 12-commit/24h) and expand (2 commits, ~4.0h since `a2885ce`,
+short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand`
+again (pass 157) per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
 
 ## Pending — [needs-user-call]
 
