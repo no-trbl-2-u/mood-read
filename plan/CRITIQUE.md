@@ -1,13 +1,51 @@
 # Critique log
 
-> Last pass: 2026-11-30 at commit 3830046
-> Pass count: 37
+> Last pass: 2026-11-30 at commit ae177ad
+> Pass count: 38
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] / (and every route) — the `<noscript>` fallback is generic Expo boilerplate, not Mood Read's voice
+
+- pass: 38 (commit ae177ad)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: voice
+- observation: a client with JavaScript disabled (or a non-JS crawler) sees only "You need to
+  enable JavaScript to run this app." — the stock Expo web template string. It names no product,
+  says nothing about what Mood Read does, and reads as a generic framework error rather than the
+  app's "playful and loud" voice (`plan/bearings.md`).
+- evidence: `curl -s https://mood-read.pages.dev/ | grep -o '<noscript>.*</noscript>'` →
+  `<noscript> You need to enable JavaScript to run this app. </noscript>`. Source:
+  `public/index.html:48`, a literal static string, not generated per build.
+- suggested fix: replace the boilerplate `<noscript>` text in `public/index.html` with a short,
+  on-voice line that names Mood Read and says it needs JavaScript (e.g. "Mood Read needs
+  JavaScript to play your audiobooks. Enable it and reload.").
+- source: web-fetch
+
+### [LOW] every route — `<title>` and `<meta name="description">` are identical across all 9 static routes
+
+- pass: 38 (commit ae177ad)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: seo
+- observation: `/`, `/browse`, `/downloads`, `/soundtrack`, `/settings`, `/credits`, `/privacy`,
+  `/licenses` and `/import` all serve the exact same `<title>Mood Read</title>` and the exact same
+  homepage `<meta name="description">` ("Mood Read plays your own audiobooks..."). This is
+  distinct from the already-pending `og:url`-hardcoded-to-homepage row (that's one specific tag;
+  this is the title and description too) and from the pre-hydration-empty-body row (that's about
+  body content, not the head's own per-route duplication) — but shares the same root blocker:
+  `app.json`'s `web.output: "single"` serves one static HTML shell for every route, so no
+  per-route `<title>`/description is possible without the static-export (SSG) work already scoped
+  for the other rows in this family.
+- evidence: `curl -s https://mood-read.pages.dev/<route> | grep -o '<title>[^<]*</title>\|<meta
+  name="description"[^>]*>'` for all nine routes returns byte-identical output each time.
+- suggested fix: same blocker as the `og:url` and pre-hydration-body rows — once the static-export
+  work lands, give each route its own `<title>`/description alongside its own `og:url`. No safe
+  narrower stopgap here (unlike `og:url`, dropping the tag entirely would be worse, not better).
+- source: web-fetch
 
 ### [LOW] /sitemap.xml — mixes content pages with app-chrome utility screens
 
