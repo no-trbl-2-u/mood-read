@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-11-30 at commit ae177ad
-> Pass count: 38
+> Last pass: 2026-12-01 at commit cd755ed
+> Pass count: 39
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
