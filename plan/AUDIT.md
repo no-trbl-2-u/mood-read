@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-02 (iterate pass 159, base d1575b7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-02 (iterate pass 160, base 22a13be: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -795,6 +795,29 @@ critique (9 commits, ~23.7h since `cd755ed`, short of 12-commit/24h) and expand 
 ~13.8h since `dc2b81c`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to
 `/expand` again (pass 165) per `/iterate`'s own §6 failure mode 6, which carries no such rate
 limit.
+
+Pass 160 (base `22a13be`, 2026-12-02 cloud march) reconfirms the same steady state with no new
+signal since pass 159: `/expand` pass 165 (landing right after pass 159's own base) filed no
+candidates, so `plan/CANDIDATES.md`'s two Pending rows are unchanged, and `/critique` pass 40
+(landing right after that, finding nothing new) leaves `plan/CRITIQUE.md` at thirteen Pending rows
+(24 total, 11 `[x]`) — unchanged. `gh issue list` (this runner's ambient `GITHUB_TOKEN`, not the
+vault's `GH_TOKEN` — `node scripts/secrets.mjs status` still reports 0/14 set) shows 0
+unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still `bug`/`triage:needs-user`,
+#29 still `loop:opened`, #11/#25 still `triage:needs-user`). No spec/design diff since pass 159's
+base (`git log --oneline 8622efb..HEAD -- spec.md design/` empty). No new TODO/FIXME/XXX/HACK in
+`src/` beyond the known `TXXX` ID3 false positive. `node scripts/plan/order.mjs` still names only
+01.28 reachable (mechanism already shipped, A41's phone check still the only gap, still no Android
+device or `EXPO_TOKEN` in this cloud checkout; not re-claimed this tick — pass 157 already
+confirmed the same gap directly and the mechanism files are unchanged since 2026-10-30);
+01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN`
+(all 14 declared secrets still missing from this checkout's vault). Re-scored the og:url-hardcoded
+row by hand this tick (impact 3, LOW-SEO per its own severity tag; ease 9, one `<meta>` line removed
+from the static `public/index.html` shell) — 2.7, still short of the 3.0 bar, consistent with the
+existing impact-3/ease-8 calibration on that row; not a new signal, no re-file needed. `pnpm verify`
+and `pnpm deploy:check` to be confirmed this tick. Both march rate-limit gates stayed shut: critique
+(2 commits since `8622efb`, well short of 12-commit/24h) and expand (2 commits since `19f597e`,
+well short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again (pass 166)
+per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
 
 ## Pending — [needs-user-call]
 
