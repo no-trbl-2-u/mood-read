@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-03 (iterate pass 167, base 495c569: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-03 (iterate pass 168, base fa952ce: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -387,6 +387,27 @@ reports all 14 declared secrets still missing from this checkout's vault). `pnpm
 green (deploy `bf596642`, state=ready). Both march rate-limit gates stayed shut: critique (5
 commits, ~19.8h since `d871bfb`, short of 12-commit/24h) and expand (1 commit, ~2h since
 `bbcbf86`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per
+`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
+
+Pass 168 (base `fa952ce`, 2026-12-03 cloud march) reconfirms the same steady state with no new
+signal since pass 167: `/expand` pass 172 (landing as this tick's base) filed no candidates, so
+`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
+`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
+`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`); no
+spec/design diff since pass 167's base (`git log --oneline 495c569..HEAD -- spec.md design/`
+empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
+positive and `scripts/new-skill.mjs`'s scaffold TODOs; no `workflows: write` grant in any
+workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (24 total, 11 `[x]`). `node
+scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped at commit
+24068f1, A41's phone check still the only gap, still no Android device or `EXPO_TOKEN` in this
+cloud checkout; not re-claimed this tick, confirmed directly against `git log --oneline
+24068f1..HEAD -- src/lib/silence.ts src/lib/media.ts src/lib/timeline.ts` (empty) and several
+recent ticks already reconfirming the same gap too); 01.26/01.20/01.27 still blocked on
+`OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`
+reports all 14 declared secrets still missing from this checkout's vault). `pnpm deploy:check`
+green (deploy `1d494618`, state=ready). Both march rate-limit gates stayed shut: critique (7
+commits, ~22h since `d871bfb`, short of 12-commit/24h) and expand (1 commit, ~1.9h since
+`cbce1e1`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per
 `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
 
 ## Pending — [needs-user-call]
