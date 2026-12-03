@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-02 at commit 8622efb
-> Pass count: 40
+> Last pass: 2026-12-03 at commit d871bfb
+> Pass count: 41
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -338,6 +338,16 @@
   pass-12 per-book title and OG-tag fixes never reach a non-JS client or
   link-unfurler either). Same root cause, no new fix beyond the one
   already on this row.
+- reconfirmed (pass 41, commit d871bfb): anonymous WebFetch pass over `/`,
+  `/browse`, `/browse/allofgrace_2609_librivox`, `/credits`, `/licenses` —
+  `/licenses` extends the confirmed-affected list (new; `/credits` already
+  confirmed at pass 31). Same identical bare "Mood Read" shell, no new fix
+  beyond the one already on this row. A candidate finding this pass
+  claiming a stray leading-whitespace artifact in `<title>` was checked
+  against raw HTML directly (`curl | grep -o '<title>...'`) and disproven —
+  `<title>Mood Read</title>` has no leading whitespace on `/`, `/credits`,
+  or `/licenses`; the "spaces" were an artifact of the fetch tool's own
+  markdown rendering, not filed.
 - source: web-fetch
 
 ## Done
