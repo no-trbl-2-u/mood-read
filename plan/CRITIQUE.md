@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-03 at commit d871bfb
-> Pass count: 41
+> Last pass: 2026-12-04 at commit 77fa61c
+> Pass count: 42
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -348,6 +348,15 @@
   `<title>Mood Read</title>` has no leading whitespace on `/`, `/credits`,
   or `/licenses`; the "spaces" were an artifact of the fetch tool's own
   markdown rendering, not filed.
+- reconfirmed (pass 42, commit 77fa61c): anonymous WebFetch pass over `/`,
+  `/settings`, `/privacy`, `/downloads`, `/soundtrack` — same bare "Mood
+  Read" shell on all five, no new static text leaked on any of them. Also
+  checked `robots.txt`, `sitemap.xml`, an unknown route, and an unknown
+  nested subpath of a real route (`/settings/foo`, clean 404 — no SPA
+  catch-all over-broadness) for anything new outside this root cause;
+  found nothing. `/licenses.txt` genuinely serves real static license text
+  (unlike the SPA routes), confirming that path is already correct, not a
+  bug. No new fix beyond the one already on this row.
 - source: web-fetch
 
 ## Done
