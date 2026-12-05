@@ -5,12 +5,12 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-05 (iterate pass 178, base 94283b0: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-05 (iterate pass 179, base ac40b10: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Nothing dropped this pass: pass 177's reconfirmed set is unchanged (no fix shipped against any of
-these rows since the icon fix two ticks back).
+Nothing dropped this pass: pass 178's reconfirmed set is unchanged (no fix shipped against any of
+these rows since the icon fix three ticks back).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
