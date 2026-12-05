@@ -5,30 +5,12 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-05 (iterate pass 176, base f18d7b6: shipped [3.6] apple-touch-icon.png + the icon-art fix; next top score 2.7 — below the 3.0 bar)
+# Site audit — 2026-12-05 (iterate pass 177, base a4dd948: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-### [x] [3.6] / (every route) — no `apple-touch-icon.png`, so iOS "Add to Home Screen" falls back to a screenshot (plan/CRITIQUE.md pass 43)
-- category: external-critique
-- impact: 4 (top of the LOW range: a broken "Add to Home Screen" icon is a complete, visible
-  failure of a core mobile flow for an audiobook app whose primary surface is the phone)
-- ease: 9 (trivial once a clean source icon exists — see below)
-- issue: #31
-- fixed: 2026-12-05 (/march, /iterate) — commit b2e65b3: investigating the fix surfaced a bigger,
-  pre-existing bug — `assets/icon.png` and `assets/android-icon-background.png` both still carried
-  an icon-design tool's leaked construction guides (concentric circles, crosshairs, a center dot)
-  baked into the flattened pixels instead of the finished mark alone, and `public/og-image.png`
-  was a byte-identical copy of the same broken `icon.png`, so every social-share link preview
-  carried the same guide lines too. Rebuilt both from the already-clean
-  `assets/android-icon-foreground.png` mark composited onto the flat wash color already present
-  (uncorrupted) in both broken files' own backgrounds, sampled away from any guide line and
-  confirmed to match independently across both files — a restoration, not a new design choice.
-  Regenerated `public/og-image.png` from the corrected icon; added `public/apple-touch-icon.png`
-  (180x180, flattened to no alpha) and its `<link rel="apple-touch-icon">` in
-  `public/index.html`. `assets/splash-icon.png` (an unreferenced placeholder, not wired into
-  `app.json`) is untouched — out of scope. `pnpm verify` green (128 e2e passed, 1 skipped,
-  including a new `e2e/seo-meta.spec.ts` regression test).
+Dropped from this pass: `[3.6]` (apple-touch-icon.png + the leaked icon-art fix) — shipped last
+tick (commit b2e65b3) and recorded Done in `plan/CRITIQUE.md`; no longer an open finding.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -78,15 +60,18 @@ Read's voice (pass 38, impact 2/ease 9 — cheap, but a style nit, not a functio
 below the SEO-impact rows at a comparable score).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
-shows 0 unlabeled, 0 `loop:do`; issues #25/#29/#30 unchanged, all already tracked below). No
-spec/design diff since pass 175's base (`git log --oneline c3bf4f4..HEAD -- spec.md design/` empty
-apart from this tick's own asset fix). `node scripts/plan/order.mjs` still names only 01.28
+shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tracked below). No
+spec/design diff since pass 176's base (`git diff --stat f18d7b6..HEAD` touches only the already-
+shipped icon assets, `public/apple-touch-icon.png`, `public/index.html`, the new e2e regression
+test and this file's own bookkeeping). `node scripts/plan/order.mjs` still names only 01.28
 reachable, and that only for its A41 phone-check gap (mechanism already shipped at commit
-24068f1); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
+24068f1, claimed and released directly again this tick, reconfirming no Android device exists in
+this checkout); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
 `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all 14 declared secrets still missing from
-this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: ~2h since
-`f8602f0`; expand: 2 commits/~2h since `7bc05d6`, short of 20-commit/48h) — `/march` fell through
-to `/iterate` on both, same as the last several ticks.
+this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: 3 commits/
+~18h since `f8602f0`; expand: 4 commits/~18h since `7bc05d6`, short of 20-commit/48h) — `/march`
+fell through to `/iterate` on both, same as the last several ticks. Top score holds at 2.7, below
+the 3.0 actionable bar — handing off to `/expand` per iterate's own failure mode 6.
 
 ## Pending — [needs-user-call]
 
