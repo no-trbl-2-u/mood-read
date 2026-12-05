@@ -5,12 +5,12 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-05 (iterate pass 179, base ac40b10: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-05 (iterate pass 180, base 1abe666: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Nothing dropped this pass: pass 178's reconfirmed set is unchanged (no fix shipped against any of
-these rows since the icon fix three ticks back).
+Nothing dropped this pass: pass 179's reconfirmed set is unchanged (no fix shipped against any of
+these rows since the icon fix several ticks back).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -61,7 +61,7 @@ below the SEO-impact rows at a comparable score).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tracked below). No
-spec/design diff since pass 177's base (`git diff --stat a4dd948..HEAD` touches only
+spec/design diff since pass 179's base (`git diff --stat ac40b10..HEAD` touches only
 `plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from the last tick's own iterate/expand
 commits). A fresh sanity sweep this tick beyond `plan/CRITIQUE.md` found nothing new either:
 `pnpm exec tsc --noEmit` clean, the real lint gate (`pnpm lint`, i.e. `expo lint`) clean, `pnpm
@@ -78,8 +78,8 @@ gap (mechanism already shipped at commit 24068f1, claimed and released directly 
 reconfirming no Android device exists in this checkout); 01.26/01.20/01.27 still blocked on
 `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
 14 declared secrets still missing from this checkout's vault). Both march rate-limit gates stayed
-shut this tick (critique: 5 commits/~20h since `f8602f0`; expand: 0 commits/~0h since its own
-pass-181 commit `94283b0`, short of 20-commit/48h either way) — `/march` fell through to
+shut this tick (critique: 9 commits/~23.7h since `f8602f0`; expand: 1 commit/~2h since its own
+pass-183 commit `e00483b`, short of 20-commit/48h either way) — `/march` fell through to
 `/iterate`, same as the last several ticks. Top score holds at 2.7, below the 3.0 actionable bar —
 handing off to `/expand` per iterate's own failure mode 6.
 
