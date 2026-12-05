@@ -5,550 +5,88 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-04 (iterate pass 175, base c3bf4f4: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-05 (iterate pass 176, base f18d7b6: shipped [3.6] apple-touch-icon.png + the icon-art fix; next top score 2.7 — below the 3.0 bar)
 
 ## Top 5 findings (scored)
 
-Dropped from this pass: `[user-issue #24]` (Cloud march tick crashes transiently, no retry) — issue
-#24 is closed on GitHub, so it no longer qualifies as an open user-issue row. The underlying gap is
-unchanged (`.github/workflows/march.yml` still carries no retry wrapper and no `workflows: write`
-scope), and the live tracker for it is issue #25, still open — see the `[needs-user-call]` row
-below. Don't re-derive the fix from scratch; reuse the patch already pasted into #25.
-
-### [user-issue #30] [HIGH] Cloud march outage: #24/#25's known init-crash signature recurred 12 times straight, no longer self-healing
-- category: external-issue
-- impact: 9 (every scheduled run from 46074631016, 2026-11-27T22:07Z, through 46184670963,
-  2026-11-28T20:06Z — 12 consecutive ticks spanning over 24 hours — hit the exact
-  `is_error:true, num_turns:1, total_cost_usd:0` init-crash signature from #24/#25/#26: the SDK
-  session erred before any model call ran. #24's original triage assumed this self-heals on the
-  next scheduled tick; that assumption no longer holds, and the loop shipped zero commits for
-  over a day. The run that opened #30 itself (46061414926) is a separate, non-recurring
-  signature — 52 turns, $1.34, one permission denial, `show_full_output` off so not further
-  diagnosable — and isn't the actionable part of this finding.
-- ease: 0 for the loop to act on alone — this is the same blocker as #25, not a new one. The
-  retry-wrapper fix for the exact signature above is already written and verified (full diff in
-  #25's body) but can't land from a cloud tick: pushing to `.github/workflows/march.yml` needs
-  `workflows: write`, which the owner job's token doesn't have.
-- issue: #30
-- next: no new fix to derive; this raises the urgency of #25's existing `[needs-user-call]`
-  decision (grant `workflows: write`, mint an `ACTIONS_PAT`, or land the patch locally) given the
-  outage length. Surfaces to `/oversight`.
-
-### [user-issue #27] [MED] Cloud march tick crashed at the Project toolchain step, no retry on a transient apt/DNS failure [x]
-- category: external-issue
-- impact: 5 (no user-facing harm, but burns a full cron slot and opens a fresh crash issue each
-  occurrence)
-- ease: 7 (scoped to `.github/actions/setup/action.yml`'s "Install Playwright browsers (chromium
-  only)" step — `pnpm exec playwright install --with-deps chromium`'s apt-get leg hit "Temporary
-  failure resolving 'azure.archive.ubuntu.com'" fetching font packages, exit 100 — wrap it in a
-  retry loop on nonzero exit, no result-signature matching needed since this is a shell command,
-  not the claude-code-action step)
-- issue: #27
-- fixed: 2026-11-12 (/march, /iterate) — commit 27fc72f: the step now retries
-  `pnpm exec playwright install --with-deps chromium` up to 3 times (10s pause between attempts)
-  before failing the job. Unlike #24/#25/#26, `.github/actions/setup/action.yml` sits outside
-  `.github/workflows/`, so the push needed no `workflows: write` scope and landed clean from cloud.
-  `pnpm verify` green (127 e2e passed, 1 skipped); `node scripts/workflow-lint.mjs` 0 problems.
-
-### [8.1] /browse — the primary catalog route 404s at its own canonical URL (plan/CRITIQUE.md pass 14) [x]
+### [x] [3.6] / (every route) — no `apple-touch-icon.png`, so iOS "Add to Home Screen" falls back to a screenshot (plan/CRITIQUE.md pass 43)
 - category: external-critique
-- impact: 9 (HIGH severity; the sitemap's own canonical URL for the catalog page — the one
-  `/browse/*` exists to showcase — 404s for every crawler and link-checker that follows it)
-- ease: 9 (one `_redirects` line, the same exact-match-before-splat pattern every other flat
-  route already uses; `e2e/serve.mjs`'s hermetic server already parses `_redirects`, from
-  pass 13's fix, so no harness work was needed)
-- issue: #23
-- fixed: 2026-11-07 (/march, /iterate) — commit 50c43fc: added `/browse   /  200` ahead of
-  `/browse/*` in `public/_redirects`; `e2e/smoke.spec.ts` gained a dedicated regression test for
-  the bare path. `pnpm verify` green (127 passed).
-
-### [2.7] /robots.txt — no Sitemap directive pointing at sitemap.xml (plan/CRITIQUE.md pass 12)
-- category: external-critique
-- impact: 3 (LOW severity; crawlers that don't already know the sitemap
-  URL by convention have no robots.txt hint to find it)
-- ease: 9 (one line in the static `public/robots.txt`)
-- next: below the 3.0 actionable threshold alone; re-evaluate once a
-  higher-scored finding lands alongside it
+- impact: 4 (top of the LOW range: a broken "Add to Home Screen" icon is a complete, visible
+  failure of a core mobile flow for an audiobook app whose primary surface is the phone)
+- ease: 9 (trivial once a clean source icon exists — see below)
+- issue: #31
+- fixed: 2026-12-05 (/march, /iterate) — commit b2e65b3: investigating the fix surfaced a bigger,
+  pre-existing bug — `assets/icon.png` and `assets/android-icon-background.png` both still carried
+  an icon-design tool's leaked construction guides (concentric circles, crosshairs, a center dot)
+  baked into the flattened pixels instead of the finished mark alone, and `public/og-image.png`
+  was a byte-identical copy of the same broken `icon.png`, so every social-share link preview
+  carried the same guide lines too. Rebuilt both from the already-clean
+  `assets/android-icon-foreground.png` mark composited onto the flat wash color already present
+  (uncorrupted) in both broken files' own backgrounds, sampled away from any guide line and
+  confirmed to match independently across both files — a restoration, not a new design choice.
+  Regenerated `public/og-image.png` from the corrected icon; added `public/apple-touch-icon.png`
+  (180x180, flattened to no alpha) and its `<link rel="apple-touch-icon">` in
+  `public/index.html`. `assets/splash-icon.png` (an unreferenced placeholder, not wired into
+  `app.json`) is untouched — out of scope. `pnpm verify` green (128 e2e passed, 1 skipped,
+  including a new `e2e/seo-meta.spec.ts` regression test).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
-- impact: 3 (LOW severity; a dead or mistyped book link keeps
-  whatever tab title was already showing instead of a not-found title)
-- ease: 9 (two JSX lines, the same pattern [5.4] below now uses for the
-  found-book branch)
-- next: below the 3.0 actionable threshold alone; re-evaluate once a
-  higher-scored finding lands alongside it
+- impact: 3 (LOW severity; a dead or mistyped book link keeps whatever tab title was already
+  showing instead of a not-found title)
+- ease: 9 (two JSX lines, the same pattern the found-book branch already uses)
+- next: below the 3.0 actionable threshold alone; re-evaluate once a higher-scored finding lands
+  alongside it
+
+### [2.7] /robots.txt — no Sitemap directive pointing at sitemap.xml (plan/CRITIQUE.md pass 12)
+- category: external-critique
+- impact: 3 (LOW severity; crawlers that don't already know the sitemap URL by convention have no
+  robots.txt hint to find it)
+- ease: 9 (one line in the static `public/robots.txt`)
+- issue: #29 (mirrored 2026-11-25; not shipped yet — reuse this number rather than re-mirroring)
+- next: below the 3.0 actionable threshold alone
+
+### [2.7] every route — `og:url` is hardcoded to the homepage, not the shared page (plan/CRITIQUE.md pass 34)
+- category: external-critique
+- impact: 3 (LOW severity; a link-unfurler or dedup action keying off `og:url` sends a reader to
+  `/` instead of the page actually shared)
+- ease: 9 (the row's own narrow stopgap — drop the `og:url` tag entirely rather than ship a wrong
+  one — is cheap in isolation, distinct from the full per-route-`og:url` fix which is blocked on
+  the `web.output: "single"` SSG work)
+- next: below the 3.0 actionable threshold alone
 
 ### [2.4] /sitemap.xml — entries carry no `<lastmod>` (plan/CRITIQUE.md pass 12)
 - category: external-critique
-- impact: 3 (LOW severity; crawlers have no freshness signal for any of
-  the 9 static routes)
+- impact: 3 (LOW severity; crawlers have no freshness signal for any of the 9 static routes)
 - ease: 8 (one `<lastmod>` per entry, at minimum the deploy date)
 - next: below the 3.0 actionable threshold alone
 
-Also pending, tied near the bottom: [1.8] /browse has no crawlable path from any entry point
-(plan/CRITIQUE.md pass 10, unchanged — no sitemap entry or server-rendered link reaches the
-catalog; ease ~3, a scheduled job writing a cached id list, the same shape as 01.26's prescore
-job, not a one-line build step — tracked as `plan/CANDIDATES.md`'s "[score 4.0]" browse-sitemap
-candidate), [1.2] every route's pre-hydration body is empty (plan/CRITIQUE.md pass 5, unchanged —
-still needs the provider-tree SSR-safety pass `plan/CANDIDATES.md`'s other "[score 4.0]" candidate
-already covers), [1.2] the narrowed canonical/manifest row (plan/CRITIQUE.md pass 12), and new
-this tick: [1.2] `/browse/[id]` and `/book/[id]` return HTTP 200, not 404, for an unknown book id
-(plan/CRITIQUE.md pass 24; impact 6, MED-SEO — a crawler or link-checker sees every bad id as a
-live page; ease deliberately scored 2 — the finding's own suggested fix says a blind `_redirects`
-patch can't distinguish "known route, unknown id" from "known route, real id" without catalog
-awareness at the edge, and recommends waiting on either a catalog-aware Cloudflare Pages Function
-or the same pre-hydration-shell SSR work already queued above, whichever lands first). From
-`/critique` pass 28, rescoped at pass 33 (commit 3b91c8a, this tick's base): [1.8]
-`/Browse`/`/Credits` 404 on a capitalized path instead of redirecting to the canonical lowercase
-one — pass 33 confirmed this is site-wide, not an isolated pair: all eight static top-level
-routes (`/Settings`, `/Soundtrack`, `/Downloads`, `/Import`, `/Privacy`, `/Licenses` alongside the
-original `/Browse`/`/Credits`) 404 on their capitalized form. Severity raised LOW → MED (impact
-3 → 6: a site-wide pattern any mobile-autocapitalized or title-cased link/typo can hit, on any
-route, not a one-off). Ease unchanged at 3, not the usual 8-9 for a one-line `_redirects` fix,
-because the finding's own suggested fix says case-insensitive matching needs a real Cloudflare
-Pages Function (`functions/_middleware.ts`-shaped), not a literal line per route/case
-combination — score moves 0.9 → 1.8, still below the 3.0 bar and still a single-signal finding
-(one critique lineage, no corroborating independent source), so it stays here rather than
-graduating to an `/expand` candidate — scope as its own small chunk if picked up directly,
-same posture as the catalog-aware 404 work above. New this tick, from `/critique` pass 34
-(commit 9b05d8f): [2.4] `og:url` is hardcoded to the homepage on every route (impact 3, LOW-SEO
-— a link-unfurler or dedup action keying off `og:url` sends a reader to `/` instead of the
-shared page; ease 8 for the stopgap of dropping the tag rather than shipping a wrong one, the
-real per-route fix blocked on the same static-export work as the pre-hydration-shell row above)
-— below the 3.0 bar, same posture as the other LOW SEO rows. New this tick, from `/critique`
-pass 37 (commit 3830046): [2.7] `/sitemap.xml` mixes content pages with app-chrome utility
-screens (impact 3, LOW-SEO — `/settings` and `/import` carry no indexable content and dilute the
-sitemap's signal about which of the 9 listed routes actually matter for discovery; ease 9, two
-lines dropped from the static `public/sitemap.xml`) — ties the top LOW-critique score but still
-short of the 3.0 bar alone; and [1.5] `/favicon.ico` is oversized (impact 3, LOW-perf — a 14.5KB
-multi-resolution `.ico` bundle adds avoidable weight to every page's first request; ease 5, needs
-a smaller single-resolution icon regenerated from `assets/favicon.png`, not a one-line fix like
-the sitemap row above) — below the 3.0 bar, same posture as the other LOW rows.
+Also pending, tied near the bottom: [2.4] `/sitemap.xml` mixes content pages with app-chrome
+utility screens (pass 37, impact 3/ease 8 — drop `/settings` and `/import` from the sitemap);
+[1.8] `/browse` has no crawlable path from any entry point (pass 10, impact 6/ease 3 — needs a
+build-time job enumerating prescored ids, tracked as `plan/CANDIDATES.md`'s browse-sitemap
+candidate); [1.8] capitalized path variants 404 instead of redirecting (pass 28/33, impact 6/ease 3
+— needs a Cloudflare Pages Function, not a one-line `_redirects` patch); [1.2] `/browse/[id]` and
+`/book/[id]` return HTTP 200 for an unknown id instead of a real 404 (pass 24, impact 6/ease 2 —
+same catalog-aware-edge-function blocker); [1.2] every route's pre-hydration body is empty (pass 5,
+impact 6/ease 2 — needs the SSR-safety pass `plan/CANDIDATES.md`'s other candidate already covers);
+[1.2] `favicon.ico` is 14.5KB, large for a multi-res icon bundle (pass 37, impact 2/ease 6); [0.8]
+`<title>`/description are identical across all 9 routes (pass 38, impact 4/ease 2 — same SSG
+blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease 2 — needs
+per-route heads first); [1.8] the `<noscript>` fallback is generic Expo boilerplate, not Mood
+Read's voice (pass 38, impact 2/ease 9 — cheap, but a style nit, not a functional gap, so it sits
+below the SEO-impact rows at a comparable score).
 
-### History (consolidated 2026-11-17)
-
-Passes 17-83 (2026-11-05 through 2026-11-16, ~66 ticks) held this Top 5 steady with one exception:
-`/triage` queued `[user-issue #27]` (scored 3.5, above the 3.0 bar) partway through the span; that
-tick's `/iterate` shipped its fix (commit 27fc72f, see the row above), and once the issue closed the
-top score fell back to 2.7. Every other tick in the span found no new signal: `gh issue list` for
-`triage:loop-queued`/`triage:reviewed` stayed empty throughout; issues #11/#25 held at
-`triage:needs-user` the whole span (both still single-comment — one tick, base `6533389`, found
-`GH_TOKEN` unset and assumed them unchanged rather than re-checking directly, confirmed unchanged
-again once the token was available); no spec/design diff (`git log -p -- spec.md design/` stayed
-empty); no new TODO/FIXME/XXX/HACK beyond the known ID3 `TXXX` false positive; no `workflows: write`
-grant ever appeared in any workflow file; `plan/CRITIQUE.md`'s Pending rows held at 6 throughout;
-`design/` stayed untouched since 2026-10-24; and `node scripts/plan/order.mjs` named only 01.28
-reachable the entire span — its mechanism shipped at commit 24068f1/c145ee8 well before this span
-began, and 01.20/01.26/01.27 stayed blocked on the same unset vault secrets. Every qualifying tick
-handed off to `/expand` per `skills/iterate.md` §6 failure mode 6 (posture bold); those passes
-(58-83, skipping only the `[user-issue #27]` tick) each filed no candidates, and the two Pending
-candidates below sat unchanged throughout, still awaiting `/oversight` promotion. Per-tick detail
-for passes 17-83 lived here as one paragraph each; dropped in this third consolidation per the
-same `skills/iterate.md` §5 Step 1 reasoning as the prior two (2026-11-11, 2026-11-15) — the full
-narrative is still in `git log -p -- plan/AUDIT.md` for anyone who needs it.
-
-Passes 83-94 (bases `a6e156b` through `d55d640`, ~12 iterate ticks across 2026-11-16 to
-2026-11-18) each reconfirmed the same fresh state with no new signal of substance, with one
-addition: one tick (base `f7101d2`) found `/critique` had run in between (pass 24) and filed a
-new `[MED]` row -- `/browse/[id]` and `/book/[id]` return HTTP 200, not 404, for an unknown book
-id -- folded into "Also pending" above at `[1.2]` (ease deliberately low; the finding's own
-suggested fix needs catalog awareness at the edge). That moved `plan/CRITIQUE.md`'s Pending
-rows from 6 to 7, where it has held since. Every other check across the span stayed constant:
-`gh issue list` 0 unlabeled/urgent; issues #11/#25 unchanged at `triage:needs-user` (both still
-single-comment); no spec/design diff (`git log -p -- spec.md design/` empty across every base
-checked); no new TODO/FIXME/XXX/HACK beyond the known false positives (ID3 `TXXX`,
-`scripts/new-skill.mjs`'s scaffold TODOs); no `workflows: write` grant in any workflow file;
-`plan/CANDIDATES.md`'s two Pending candidates unchanged, still awaiting `/oversight` promotion;
-and `node scripts/plan/order.mjs` still naming only 01.28 reachable (same mechanism-shipped,
-phone-check-pending state as every prior tick -- re-claimed and released directly on one of these
-ticks, base `d55d640`, to re-check A41's phone-check gap rather than trust the note alone,
-confirming nothing new beyond the `[needs-user-call]` row below). Top score held at 2.7
-throughout, under the 3.0 bar; every qualifying tick handed off to `/expand` per
-`skills/iterate.md` §6 failure mode 6 (posture bold), filing no candidates each time (expand
-passes 83-94, commits through `d7cf2f7`). Per-tick detail for this span dropped in this fifth
-consolidation, same reasoning as the prior four (2026-11-11, 2026-11-15, 2026-11-16, 2026-11-17)
--- full narrative still in `git log -p -- plan/AUDIT.md`.
-
-Passes 95-101 (bases `d7cf2f7` through `77955dd`/`bd7add4`, ~7 iterate ticks across 2026-11-18 to
-2026-11-19) each reconfirmed the same fresh state with no new signal: `gh issue list` 0
-unlabeled/urgent throughout; issues #11/#25 unchanged at `triage:needs-user` (both still
-single-comment); no spec/design diff (`git log -p -- spec.md design/` empty across every base
-checked); no new TODO/FIXME/XXX/HACK beyond the known false positives; no `workflows: write` grant
-in any workflow file; `plan/CRITIQUE.md`'s Pending rows held at 7 (one tick, base `82b91e8`, saw
-`/critique` pass 26 run in between and file no findings); `plan/CANDIDATES.md`'s two Pending
-candidates unchanged throughout, still awaiting `/oversight` promotion; and `node
-scripts/plan/order.mjs` still naming only 01.28 reachable (same mechanism-shipped,
-phone-check-pending state) — re-claimed and released directly on two of these ticks (bases
-`d7cf2f7` and `7c9a0a5`) to confirm A41's phone-check gap rather than trust the note alone, every
-other tick skipping the redundant reclaim since it would add nothing beyond the `[needs-user-call]`
-row below. Top score held at 2.7 throughout, under the 3.0 bar; every tick handed off to `/expand`
-per `skills/iterate.md` §6 failure mode 6 (posture bold), filing no candidates each time (expand
-passes 95-101). Per-tick detail for this span dropped in this sixth consolidation, same reasoning
-as the prior five (2026-11-11, 2026-11-15, 2026-11-16, 2026-11-17) -- full narrative still in `git
-log -p -- plan/AUDIT.md`.
-
-Passes 102-111 (bases `a489caa` through `a2b41f5`, ~10 iterate ticks across 2026-11-19 to
-2026-11-21) each reconfirmed the same fresh state with no new signal of substance, with one
-addition: the tick at base `a8c57d5` saw `/critique` pass 28 file one new `[LOW]` row —
-`/Browse`/`/Credits` 404 on a capitalized path instead of redirecting — moving
-`plan/CRITIQUE.md`'s Pending rows from 7 to 8, folded into "Also pending" above at `[0.9]`; that
-didn't change the Top 5 or the 2.7 ceiling. Every other check across the span stayed constant:
-`gh issue list` 0 unlabeled/urgent; issues #11/#25 unchanged at `triage:needs-user` (both still
-single-comment); no spec/design diff (`git log -p -- spec.md design/` empty across every base
-checked); no new TODO/FIXME/XXX/HACK beyond the known false positives; no `workflows: write`
-grant in any workflow file; `plan/CANDIDATES.md`'s two Pending candidates unchanged throughout,
-still awaiting `/oversight` promotion; and `node scripts/plan/order.mjs` still naming only 01.28
-reachable (same mechanism-shipped, phone-check-pending state — re-claimed and released directly
-on one of these ticks, base `9db79e0`, confirming `src/lib/silence.ts`/`media.ts`/`timeline.ts`
-unchanged since it shipped; every other tick skipped the redundant reclaim). Both march
-rate-limit gates (critique §Step 2, expand §Step 3c) stayed shut throughout the span; each tick's
-expand dispatch came from `/iterate`'s own §6 failure mode 6 instead, which carries no such rate
-limit. Top score held at 2.7 throughout. Per-tick detail for this span dropped in this seventh
-consolidation, same reasoning as the prior six — full narrative still in `git log -p --
-plan/AUDIT.md`.
-
-Passes 112-121 (bases `925772a` through `1d30e7c`, ~10 iterate ticks across 2026-11-21 to
-2026-11-22) each reconfirmed the same fresh state with no new signal of substance: `gh issue list`
-0 unlabeled/urgent throughout (one tick, base `8374b08`, found `GH_TOKEN` unset and assumed
-unchanged rather than re-checking directly, confirmed unchanged again once the Actions-minted
-token was available the next tick); issues #11/#25 unchanged at `triage:needs-user` (both still
-single-comment) across the whole span; no spec/design diff (`git log -p -- spec.md design/` empty
-across every base checked); no new TODO/FIXME/XXX/HACK beyond the known `TXXX` false positive; no
-`workflows: write` grant in any workflow file; `plan/CRITIQUE.md`'s Pending rows held at 8
-throughout; `plan/CANDIDATES.md`'s two Pending candidates unchanged throughout, still awaiting
-`/oversight` promotion; `design/` untouched; `pnpm deploy:check` green on every tick that checked
-it. `node scripts/plan/order.mjs` still named only 01.28 reachable the entire span (same
-mechanism-shipped, phone-check-pending state — re-claimed and released directly on two of these
-ticks, bases `79d4c33` and `1d30e7c`, to re-check A41's phone-check gap rather than trust the note
-alone, confirming nothing new: still no Android device, no `EXPO_TOKEN`,
-`src/lib/silence.ts`/`media.ts`/`timeline.ts` unchanged since 2026-10-30). Both march rate-limit
-gates (critique §Step 2, expand §Step 3c) stayed shut throughout the span; each tick's expand
-dispatch came from `/iterate`'s own §6 failure mode 6 instead, which carries no such rate limit.
-Top score held at 2.7 throughout (passes 112-121 filed no candidates). Per-tick detail for this
-span dropped in this eighth consolidation, same reasoning as the prior seven — full narrative
-still in `git log -p -- plan/AUDIT.md`.
-
-Passes 122-131 (bases `818a66a` through `ab185f9`, ~10 iterate ticks across 2026-11-22 to
-2026-11-24) each reconfirmed the same fresh state with no new signal of substance: `gh issue
-list` 0 unlabeled/urgent, 0 `loop:do` throughout; issues #11/#25 unchanged (both still
-single-comment, `triage:needs-user`); no spec/design diff in any window checked (`git log -p --
-spec.md design/` empty); no new TODO/FIXME/XXX/HACK beyond the known `TXXX` false positive; no
-`workflows: write` grant in any workflow file; `plan/CRITIQUE.md`'s Pending rows held at 8
-throughout (one tick, base `2632ca7`, saw `/critique` pass 31 run in between and file no
-findings; another, base `4c079c6`, saw pass 32 reconfirm the chronic pre-hydration-shell row
-instead of a duplicate); `plan/CANDIDATES.md`'s two Pending candidates unchanged throughout,
-still awaiting `/oversight` promotion; `pnpm deploy:check` green on every tick that checked it.
-`node scripts/plan/order.mjs` still named only 01.28 reachable the entire span (same
-mechanism-shipped, phone-check-pending state — re-claimed and released directly on one of these
-ticks, base `5e27802`, to re-check A41's phone-check gap rather than trust the note alone,
-confirming nothing new: still no Android device, no `EXPO_TOKEN`,
-`src/lib/silence.ts`/`media.ts`/`timeline.ts` unchanged since 2026-10-30; one later tick, base
-`ab185f9`, also confirmed 01.26/01.20/01.27 still blocked on the same unset vault secrets via
-`node scripts/secrets.mjs status`). Both march rate-limit gates (critique §Step 2, expand §Step
-3c) stayed shut throughout the span; each tick's expand dispatch came from `/iterate`'s own §6
-failure mode 6 instead, which carries no such rate limit. Top score held at 2.7 throughout
-(expand passes 122-131 filed no candidates). Per-tick detail for this span dropped in this ninth
-consolidation, same reasoning as the prior eight — full narrative still in `git log -p --
-plan/AUDIT.md`.
-
-Passes 132-162 (bases `f72e561` through `acd23a6`, ~31 iterate ticks across 2026-11-24 to
-2026-12-02) held the same fresh state almost the entire span, with four real deltas: (1) pass 134
-(base `f9ba232`) saw `/critique` pass 34 file one new `[LOW]` row — `og:url` hardcoded to the
-homepage on every route — moving `plan/CRITIQUE.md`'s Pending rows from 8 to 9. (2) pass 143
-(base `54a93c7`) saw `/triage` process `[user-issue #30]` (the 12-tick, 24h+ cloud-march outage):
-the flagged init-crash signature had stopped recurring, but the underlying gap
-(`.github/workflows/march.yml` still lacking `workflows: write`) stayed open, so the row stayed in
-the Top 5 pending the owner's call on #25's three options — unchanged since. (3) pass 148 (base
-`89c5493`) saw `/critique` pass 37 file two new `[LOW]` rows — `/sitemap.xml` mixing content with
-app-chrome utility screens, `/favicon.ico` oversized — moving Pending rows from 9 to 11 (22 total).
-(4) pass 151 (base `6e25fba`) saw `/critique` pass 38 file two more new `[LOW]` rows — the
-`<noscript>` fallback's generic Expo boilerplate text, and identical `<title>`/description across
-all nine static routes — moving Pending rows from 11 to 13 (24 total, 11 `[x]`), where it held for
-the rest of the span. Every new row scored at or below the existing `[2.7]` ceiling (impact 3,
-ease 5-9), so the Top 5 and the 3.0 bar never moved. Every other check held constant across all 31
-ticks: `gh issue list` 0 unlabeled/urgent, 0 `loop:do` throughout; issues `#11`/`#25`/`#29`/`#30`
-unchanged (`#29` `loop:opened`, `#11`/`#25`/`#30` `triage:needs-user`); no spec/design diff in any
-window checked (`git log --oneline -- spec.md design/` empty every time); no new
-TODO/FIXME/XXX/HACK beyond the known `TXXX` ID3 substring false positive; no `workflows: write`
-grant ever appeared in any workflow or action file; `plan/CANDIDATES.md`'s two Pending candidates
-unchanged throughout, still awaiting `/oversight` promotion; `pnpm verify`/`pnpm deploy:check`
-green on every tick that checked them. `node scripts/plan/order.mjs` named only `01.28` reachable
-the entire span (mechanism shipped at commit `24068f1`/`c145ee8` well before this span began; A41's
-phone check is the only remaining gap) — re-claimed and released directly on several of these
-ticks (bases `89c5493`, `1a975fe`, `947e80b`, `4778212`) to re-check the phone-check gap rather
-than trust the note alone, confirming nothing new each time: still no Android device, no
-`EXPO_TOKEN` in this cloud checkout, `src/lib/silence.ts`/`media.ts`/`timeline.ts` unchanged since
-2026-10-30; `01.26`/`01.20`/`01.27` stayed blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
-`PRESCORE_TOKEN` the entire span (`node scripts/secrets.mjs status` reporting all 14 declared
-secrets missing from this checkout's vault on every check). Both march rate-limit gates (critique
-§Step 2, expand §Step 3c) stayed shut throughout; every qualifying tick handed off to `/expand`
-per `skills/iterate.md` §6 failure mode 6 instead (posture bold, no such rate limit), filing no
-candidates each time (expand passes through 168). Top score held at 2.7 throughout. Per-tick
-detail for this span dropped in this tenth consolidation, same reasoning as the prior nine — full
-narrative still in `git log -p -- plan/AUDIT.md`.
-
-Pass 163 (base `7b74ece`, 2026-12-02 cloud march) reconfirms the same steady state with no new
-signal since pass 162: `/expand` pass 168 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. Every other check held constant: `gh issue
-list` (this runner's ambient `GITHUB_TOKEN`, not the vault — `node scripts/secrets.mjs status`
-still reports 0/14 set) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged
-(#30 still `bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`);
-no spec/design diff since pass 162's base (`git log --oneline acd23a6..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive; no `workflows: write` grant in any workflow or action file; `plan/CRITIQUE.md`'s
-thirteen Pending rows unchanged (24 total, 11 `[x]`). `node scripts/plan/order.mjs` still names
-only 01.28 reachable (mechanism already shipped at commit 24068f1, A41's phone check still the
-only gap, still no Android device or `EXPO_TOKEN` in this cloud checkout; not re-claimed this tick
-since the mechanism files are confirmed unchanged and several recent ticks already reconfirmed the
-same gap directly); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
-`PRESCORE_TOKEN` (`node scripts/secrets.mjs status` reports all 14 declared secrets still missing
-from this checkout's vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy:check`
-green (deploy `7b6cb80c`, state=ready). Both march rate-limit gates stayed shut: critique (7
-commits, ~9.7h since `8622efb`, short of 12-commit/24h) and expand (2 commits, ~0.2h since
-`5234f26`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again
-per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 164 (base `9d70554`, 2026-12-02 cloud march) reconfirms the same steady state with no new
-signal since pass 163: `/expand` pass 169 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`, not the vault — `node scripts/secrets.mjs status` still reports 0/14 set) shows 0
-unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still `bug`/`triage:needs-user`,
-#29 still `loop:opened`, #11/#25 still `triage:needs-user`); no spec/design diff since pass 163's
-base (`git log --oneline 7b74ece..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in
-`src/` or `proxy/src/` beyond the known `TXXX` ID3 false positive; no `workflows: write` grant in
-any workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (24 total, 11 `[x]`).
-`node scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped at
-commit 24068f1, A41's phone check still the only gap, still no Android device or `EXPO_TOKEN` in
-this cloud checkout; not re-claimed this tick since the mechanism files are confirmed unchanged
-and several recent ticks already reconfirmed the same gap directly); 01.26/01.20/01.27 still
-blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (all 14 declared secrets
-still missing from this checkout's vault). `pnpm deploy:check` green (deploy `3c8cf073`,
-state=ready). Both march rate-limit gates stayed shut: critique (9 commits, ~10.1h since
-`8622efb`, short of 12-commit/24h) and expand (1 commit, ~0.1h since `242535c`, short of
-20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per `/iterate`'s own
-§6 failure mode 6, which carries no such rate limit.
-
-Pass 165 (base `432ad66`, 2026-12-03 cloud march) reconfirms the same steady state with no new
-signal since pass 164: `/critique` pass 41 (landing as this tick's base) filed no findings, so
-`plan/CRITIQUE.md`'s Pending rows are unchanged (24 total, 11 `[x]`). `gh issue list` (this
-runner's ambient `GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30
-unchanged (#30 still `bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still
-`triage:needs-user`); no spec/design diff since pass 164's base (`git log --oneline
-9d70554..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/`
-beyond the known `TXXX` ID3 false positive; no `workflows: write` grant in any workflow or action
-file; `plan/CANDIDATES.md`'s two Pending rows unchanged. `node scripts/plan/order.mjs` still
-names only 01.28 reachable (mechanism already shipped at commit 24068f1, A41's phone check still
-the only gap, still no Android device or `EXPO_TOKEN` in this cloud checkout; not re-claimed this
-tick since the mechanism files are confirmed unchanged and several recent ticks already
-reconfirmed the same gap directly); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`,
-`BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (all 14 declared secrets still missing from this
-checkout's vault). `pnpm deploy:check` green (deploy `c4bd2708`, state=ready). Both march
-rate-limit gates stayed shut: critique (1 commit, ~16h since `d871bfb`, short of 12-commit/24h)
-and expand (3 commits, ~16h since `242535c`, short of 20-commit/48h). Top score holds at 2.7.
-This tick hands to `/expand` again per `/iterate`'s own §6 failure mode 6, which carries no such
-rate limit.
-
-Pass 166 (base `19ad11e`, 2026-12-03 cloud march) reconfirms the same steady state with no new
-signal since pass 165: `/expand` pass 170 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`); no
-spec/design diff since pass 165's base (`git log --oneline 432ad66..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive; no `workflows: write` grant in any workflow or action file; `plan/CRITIQUE.md`'s
-Pending rows unchanged (24 total, 11 `[x]`). `node scripts/plan/order.mjs` still names only 01.28
-reachable (mechanism already shipped at commit 24068f1, A41's phone check still the only gap,
-still no Android device or `EXPO_TOKEN` in this cloud checkout; not re-claimed this tick since the
-mechanism files are confirmed unchanged and several recent ticks already reconfirmed the same gap
-directly); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
-`PRESCORE_TOKEN` (`node scripts/secrets.mjs status` reports all 14 declared secrets still missing
-from this checkout's vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy:check`
-green (deploy `44654b66`, state=ready). Both march rate-limit gates stayed shut: critique (3
-commits, ~18h since `d871bfb`, short of 12-commit/24h) and expand (1 commit, ~2.1h since
-`9d93221`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per
-`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 167 (base `495c569`, 2026-12-03 cloud march) reconfirms the same steady state with no new
-signal since pass 166: `/expand` pass 171 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`); no
-spec/design diff since pass 166's base (`git log --oneline 19ad11e..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive and `scripts/new-skill.mjs`'s scaffold TODOs; no `workflows: write` grant in any
-workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (24 total, 11 `[x]`). `node
-scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped at commit
-24068f1, A41's phone check still the only gap, still no Android device or `EXPO_TOKEN` in this
-cloud checkout; not re-claimed this tick since the mechanism files are confirmed unchanged and
-several recent ticks already reconfirmed the same gap directly); 01.26/01.20/01.27 still blocked
-on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`
-reports all 14 declared secrets still missing from this checkout's vault). `pnpm deploy:check`
-green (deploy `bf596642`, state=ready). Both march rate-limit gates stayed shut: critique (5
-commits, ~19.8h since `d871bfb`, short of 12-commit/24h) and expand (1 commit, ~2h since
-`bbcbf86`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per
-`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 168 (base `fa952ce`, 2026-12-03 cloud march) reconfirms the same steady state with no new
-signal since pass 167: `/expand` pass 172 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`); no
-spec/design diff since pass 167's base (`git log --oneline 495c569..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive and `scripts/new-skill.mjs`'s scaffold TODOs; no `workflows: write` grant in any
-workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (24 total, 11 `[x]`). `node
-scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped at commit
-24068f1, A41's phone check still the only gap, still no Android device or `EXPO_TOKEN` in this
-cloud checkout; not re-claimed this tick, confirmed directly against `git log --oneline
-24068f1..HEAD -- src/lib/silence.ts src/lib/media.ts src/lib/timeline.ts` (empty) and several
-recent ticks already reconfirming the same gap too); 01.26/01.20/01.27 still blocked on
-`OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`
-reports all 14 declared secrets still missing from this checkout's vault). `pnpm deploy:check`
-green (deploy `1d494618`, state=ready). Both march rate-limit gates stayed shut: critique (7
-commits, ~22h since `d871bfb`, short of 12-commit/24h) and expand (1 commit, ~1.9h since
-`cbce1e1`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per
-`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 169 (base `524d4c2`, 2026-12-03 cloud march) reconfirms the same steady state with no new
-signal since pass 168: `/expand` pass 173 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GITHUB_TOKEN`, not the vault — `node scripts/secrets.mjs status` still reports 0/14 set) shows 0
-unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still `bug`/`triage:needs-user`,
-#29 still `loop:opened`, #11/#25 still `triage:needs-user`); no spec/design diff since pass 168's
-base (`git log --oneline fa952ce..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in
-`src/` or `proxy/src/` beyond the known `TXXX` ID3 false positive; no `workflows: write` grant in
-any workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (13 open, 24 total, 11
-`[x]`). `node scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped
-at commit 24068f1, A41's phone check still the only gap; this tick's own `/march` Step 3a check
-claimed and released 01.28 directly, confirming `src/lib/silence.ts`/`media.ts`/`timeline.ts`
-unchanged and no `adb`/Android device in this checkout); 01.26/01.20/01.27 still blocked on
-`OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`
-reports all 14 declared secrets still missing from this checkout's vault). `pnpm deploy:check`
-green (deploy `93cdcaf3`, state=ready). Both march rate-limit gates stayed shut: critique (8
-commits, ~9.9h since `432ad66`, short of 12-commit/24h) and expand (1 commit, ~1.9h since
-`40df0ab`, short of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per
-`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 170 (base `0cfc56c`, 2026-12-03 cloud march) reconfirms the same steady state with no new
-signal since pass 169: `/expand` pass 174 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`); no
-spec/design diff since pass 169's base (`git log --oneline 524d4c2..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive; no `workflows: write` grant in any workflow or action file; `plan/CRITIQUE.md`'s Pending
-rows unchanged (13 open, 24 total, 11 `[x]`). `node scripts/plan/order.mjs` still names only 01.28
-reachable (mechanism already shipped at commit 24068f1, A41's phone check still the only gap; not
-re-claimed this tick since `git log --oneline 24068f1..HEAD -- src/lib/silence.ts src/lib/media.ts
-src/lib/timeline.ts` is empty and several recent ticks already reconfirmed the same gap directly);
-01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN`
-(`node scripts/secrets.mjs status` reports all 14 declared secrets still missing from this
-checkout's vault). `pnpm deploy:check` green (deploy `2ad59bcb`, state=ready). Both march
-rate-limit gates stayed shut: critique (10 commits, ~12h since `432ad66`, short of 12-commit/24h)
-and expand (0 commits, ~1.9h since `0cfc56c`, short of 20-commit/48h). Top score holds at 2.7.
-This tick hands to `/expand` again per `/iterate`'s own §6 failure mode 6, which carries no such
-rate limit.
-
-Pass 171 (base `b690e79`, 2026-12-04 cloud march) reconfirms the same steady state with no new
-signal since pass 170: `/critique` pass 42 (landing as this tick's base) and `/expand` pass 175
-filed, respectively, no new findings and no candidates, so `plan/CANDIDATES.md`'s two Pending rows
-are unchanged. `gh issue list` (this runner's ambient `GH_TOKEN`) shows 0 unlabeled/urgent, 0
-`loop:do`; issues #11/#25/#29/#30 unchanged (#30 still `bug`/`triage:needs-user`, #29 still
-`loop:opened`, #11/#25 still `triage:needs-user`). No spec/design diff since pass 170's base
-(`git log --oneline 0cfc56c..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in `src/`
-or `proxy/src/` beyond the known `TXXX` ID3 false positive; no `workflows: write` grant in any
-workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (13 open, 24 total, 11 `[x]`).
-`node scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped at commit
-24068f1, A41's phone check still the only gap; not re-claimed this tick since `git log --oneline
-24068f1..HEAD -- src/lib/silence.ts src/lib/media.ts src/lib/timeline.ts` is empty and several
-recent ticks already reconfirmed the same gap directly); 01.26/01.20/01.27 still blocked on
-`OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`
-reports all 14 declared secrets still missing from this checkout's vault, though
-`CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` still reach this job as ambient env, same as every
-prior tick). `pnpm deploy:check` green (deploy `b19c4055`, state=ready). Both march rate-limit
-gates stayed shut: critique (1 commit, well under 24h since `77fa61c`) and expand (1 commit, well
-under 48h since `77fa61c`). Top score holds at 2.7. This tick hands to `/expand` again per
-`/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 172 (base `b44ec36`, 2026-12-04 cloud march) reconfirms the same steady state with no new
-signal since pass 171: `/expand` pass 176 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`). No
-spec/design diff since pass 171's base (`git log --oneline b690e79..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive; no `workflows: write` grant in any workflow or action file; `plan/CRITIQUE.md`'s
-Pending rows unchanged (13 open, 24 total, 11 `[x]`). `node scripts/plan/order.mjs` still names
-only 01.28 reachable (mechanism already shipped at commit 24068f1, A41's phone check still the
-only gap; not re-claimed this tick since several recent ticks already reconfirmed the same gap
-directly, most recently pass 169); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`,
-`BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status` reports all 14
-declared secrets still missing from this checkout's vault, though
-`CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` still reach this job as ambient env). `pnpm
-deploy:check` green (deploy `9834d2cd`, state=ready). Both march rate-limit gates stayed shut:
-critique (2 commits, ~4h since `b690e79`) and expand (1 commit, ~0h since `267fa82`). Top score
-holds at 2.7. This tick hands to `/expand` again per `/iterate`'s own §6 failure mode 6, which
-carries no such rate limit. 171 consecutive iterate ticks (since pass 1) have now reconfirmed
-this plateau: nothing left in this cloud checkout's reach is actionable — the remaining gaps
-(01.28's phone check, 01.26/01.20/01.27's missing proxy secrets, #25/#30's `workflows: write`
-grant) are all owner-side gates, not loop-side gaps. Flagged to `/oversight` below rather than
-left as implicit churn.
-
-Pass 173 (base `c283fc6`, 2026-12-04 cloud march) reconfirms the same steady state with no new
-signal since pass 172: `/expand` pass 177 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` shows 0 unlabeled/urgent,
-0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still `bug`/`triage:needs-user`, #29 still
-`loop:opened`, #11/#25 still `triage:needs-user`). No spec/design diff since pass 172's base
-(`git log --oneline b44ec36..HEAD -- spec.md design/` empty); no new TODO/FIXME/XXX/HACK in
-`src/` or `proxy/src/` beyond the known `TXXX` ID3 false positive; no `workflows: write` grant in
-any workflow or action file; `plan/CRITIQUE.md`'s Pending rows unchanged (13 open, 24 total, 11
-`[x]`). `node scripts/plan/order.mjs` still names only 01.28 reachable (mechanism already shipped
-at commit 24068f1, A41's phone check still the only gap; claimed and released directly this tick,
-reconfirming the same gap). `pnpm deploy:check` green (deploy `5f847867`, state=ready). Both
-march rate-limit gates stayed shut: critique (5 commits, well under 24h since `77fa61c`) and
-expand (1 commit, well under 48h since `267fa82`). Top score holds at 2.7. This tick hands to
-`/expand` again per `/iterate`'s own §6 failure mode 6, which carries no such rate limit.
-
-Pass 174 (base `748f3ec`, 2026-12-04 cloud march) reconfirms the same steady state with no new
-signal since pass 173: `/expand` pass 178 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`). No
-spec/design diff since pass 173's base (`git log --oneline c283fc6..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive; no `workflows: write` grant in any workflow or action file; `plan/CRITIQUE.md`'s Pending
-rows unchanged (13 open, 24 total, 11 `[x]`). `node scripts/plan/order.mjs` still names only 01.28
-reachable (mechanism already shipped at commit 24068f1, A41's phone check still the only gap; not
-re-claimed this tick since `git log --oneline 24068f1..HEAD -- src/lib/silence.ts src/lib/media.ts
-src/lib/timeline.ts` is empty and several recent ticks already reconfirmed the same gap directly);
-01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN`
-(`node scripts/secrets.mjs status` reports all 14 declared secrets still missing from this
-checkout's vault). `pnpm verify` green (127 e2e passed, 1 skipped); `pnpm deploy:check` green
-(deploy `0a42a6dd`, state=ready). Both march rate-limit gates stayed shut: critique (6 commits,
-~7.9h since `b690e79`, short of 12-commit/24h) and expand (1 commit, ~1.7h since `0727d09`, short
-of 20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per `/iterate`'s own
-§6 failure mode 6, which carries no such rate limit.
-
-Pass 175 (base `c3bf4f4`, 2026-12-04 cloud march) reconfirms the same steady state with no new
-signal since pass 174: `/expand` pass 179 (landing as this tick's base) filed no candidates, so
-`plan/CANDIDATES.md`'s two Pending rows are unchanged. `gh issue list` (this runner's ambient
-`GH_TOKEN`) shows 0 unlabeled/urgent, 0 `loop:do`; issues #11/#25/#29/#30 unchanged (#30 still
-`bug`/`triage:needs-user`, #29 still `loop:opened`, #11/#25 still `triage:needs-user`). No
-spec/design diff since pass 174's base (`git log --oneline 748f3ec..HEAD -- spec.md design/`
-empty); no new TODO/FIXME/XXX/HACK in `src/` or `proxy/src/` beyond the known `TXXX` ID3 false
-positive; no `workflows: write` grant in any workflow or action file; `plan/CRITIQUE.md`'s Pending
-rows unchanged (13 open, 24 total, 11 `[x]`). `node scripts/plan/order.mjs` still names only 01.28
-reachable (mechanism already shipped at commit 24068f1, A41's phone check still the only gap;
-re-claimed and released directly this tick via `node scripts/claims.mjs claim/release 01.28`,
-confirming no `adb`/Android device in this checkout and `src/lib/silence.ts`/`media.ts`/
-`timeline.ts` unchanged since 24068f1); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`,
-`BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status` reports all 14
-declared secrets still missing from this checkout's vault). `pnpm deploy:check` green (deploy
-`4c194b6e`, state=ready). Both march rate-limit gates stayed shut: critique (8 commits, ~9.9h
-since `b690e79`, short of 12-commit/24h) and expand (1 commit, ~1.9h since `6273525`, short of
-20-commit/48h). Top score holds at 2.7. This tick hands to `/expand` again per `/iterate`'s own
-§6 failure mode 6, which carries no such rate limit.
+No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
+shows 0 unlabeled, 0 `loop:do`; issues #25/#29/#30 unchanged, all already tracked below). No
+spec/design diff since pass 175's base (`git log --oneline c3bf4f4..HEAD -- spec.md design/` empty
+apart from this tick's own asset fix). `node scripts/plan/order.mjs` still names only 01.28
+reachable, and that only for its A41 phone-check gap (mechanism already shipped at commit
+24068f1); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
+`PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all 14 declared secrets still missing from
+this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: ~2h since
+`f8602f0`; expand: 2 commits/~2h since `7bc05d6`, short of 20-commit/48h) — `/march` fell through
+to `/iterate` on both, same as the last several ticks.
 
 ## Pending — [needs-user-call]
 

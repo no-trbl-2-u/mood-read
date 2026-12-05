@@ -9,24 +9,6 @@
 
 ## Pending
 
-### [LOW] / (every route) — no `apple-touch-icon.png`, so iOS "Add to Home Screen" falls back to a screenshot
-
-- pass: 43 (commit f8602f0)
-- viewport: n/a (web-fetch engine, no browser tools on this runner)
-- category: mobile
-- observation: `/apple-touch-icon.png`, the conventional path iOS Safari requests directly for
-  bookmark and "Add to Home Screen" icons, returns 404. This is distinct from the already-pending
-  web-app-manifest row (pass 12): that one is PWA install metadata (`theme-color`,
-  `display: standalone`) gated behind per-route SSG work; `apple-touch-icon.png` is a standalone
-  static image with no manifest or routing dependency.
-- evidence: `curl -s -o /dev/null -w '%{http_code}' https://mood-read.pages.dev/apple-touch-icon.png`
-  → `404`. `assets/` already has `icon.png`, `android-icon-foreground.png`, etc., but no
-  180x180 touch icon in `public/`.
-- suggested fix: add a 180x180 `apple-touch-icon.png` to `public/` (resized from the existing
-  `assets/icon.png`) and a `<link rel="apple-touch-icon" href="/apple-touch-icon.png">` in the
-  shared head.
-- source: web-fetch
-
 ### [LOW] / (and every route) — the `<noscript>` fallback is generic Expo boilerplate, not Mood Read's voice
 
 - pass: 38 (commit ae177ad)
@@ -378,6 +360,13 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / (every route) — no `apple-touch-icon.png`, so iOS "Add to Home Screen" falls back to a screenshot (pass 43; issue #31; addressed at b2e65b3)
+
+Fixing this surfaced a bigger bug: `assets/icon.png` and `assets/android-icon-background.png`
+still carried an icon-design tool's leaked construction guides baked into the pixels (so
+`public/og-image.png`, a byte-identical copy, also showed them on every social-share preview).
+Both were rebuilt from the already-clean `android-icon-foreground.png` mark; see commit body.
 
 ### [x] [HIGH] /browse — the primary catalog route 404s at its own canonical URL (pass 14; issue #23; addressed at 50c43fc)
 
