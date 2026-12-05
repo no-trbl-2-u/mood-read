@@ -32,3 +32,9 @@ test("the exported index.html carries Open Graph and Twitter card tags, each app
 test("the og:image / twitter:image URL resolves to a real file in the export", () => {
   expect(existsSync(path.join(DIST, "og-image.png"))).toBe(true);
 });
+
+test("the exported index.html links an apple-touch-icon that resolves to a real file", () => {
+  const html = readFileSync(path.join(DIST, "index.html"), "utf8");
+  expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
+  expect(existsSync(path.join(DIST, "apple-touch-icon.png"))).toBe(true);
+});
