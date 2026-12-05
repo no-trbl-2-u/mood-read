@@ -5,12 +5,12 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-05 (iterate pass 177, base a4dd948: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-05 (iterate pass 178, base 94283b0: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Dropped from this pass: `[3.6]` (apple-touch-icon.png + the leaked icon-art fix) — shipped last
-tick (commit b2e65b3) and recorded Done in `plan/CRITIQUE.md`; no longer an open finding.
+Nothing dropped this pass: pass 177's reconfirmed set is unchanged (no fix shipped against any of
+these rows since the icon fix two ticks back).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -61,17 +61,27 @@ below the SEO-impact rows at a comparable score).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tracked below). No
-spec/design diff since pass 176's base (`git diff --stat f18d7b6..HEAD` touches only the already-
-shipped icon assets, `public/apple-touch-icon.png`, `public/index.html`, the new e2e regression
-test and this file's own bookkeeping). `node scripts/plan/order.mjs` still names only 01.28
-reachable, and that only for its A41 phone-check gap (mechanism already shipped at commit
-24068f1, claimed and released directly again this tick, reconfirming no Android device exists in
-this checkout); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
-`PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all 14 declared secrets still missing from
-this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: 3 commits/
-~18h since `f8602f0`; expand: 4 commits/~18h since `7bc05d6`, short of 20-commit/48h) — `/march`
-fell through to `/iterate` on both, same as the last several ticks. Top score holds at 2.7, below
-the 3.0 actionable bar — handing off to `/expand` per iterate's own failure mode 6.
+spec/design diff since pass 177's base (`git diff --stat a4dd948..HEAD` touches only
+`plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from the last tick's own iterate/expand
+commits). A fresh sanity sweep this tick beyond `plan/CRITIQUE.md` found nothing new either:
+`pnpm exec tsc --noEmit` clean, the real lint gate (`pnpm lint`, i.e. `expo lint`) clean, `pnpm
+test:run` 573/573 passing, and every internal `router.push`/`router.replace` call resolves to a
+real route under `src/app/`. The apparent "32 lib files with no colocated test" signal is not a
+real gap — it is the project's own documented split (`src/lib/youtube-auth.ts`'s own comment:
+"not unit-tested directly, same as scoring.ts, because it reaches expo-constants, expo-auth-
+session and expo-web-browser, none of which load under plain `node --test`"): each of those
+wiring/platform-glue files delegates its real logic to a sibling pure-logic module that already
+has its own `*.test.ts` (e.g. `library.ts` → `library-store.ts`, `downloads.ts` →
+`download-queue.ts`/`download-store.ts`, `split-files.ts` → `split-plan.ts`). `node
+scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41 phone-check
+gap (mechanism already shipped at commit 24068f1, claimed and released directly again this tick,
+reconfirming no Android device exists in this checkout); 01.26/01.20/01.27 still blocked on
+`OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
+14 declared secrets still missing from this checkout's vault). Both march rate-limit gates stayed
+shut this tick (critique: 5 commits/~20h since `f8602f0`; expand: 0 commits/~0h since its own
+pass-181 commit `94283b0`, short of 20-commit/48h either way) — `/march` fell through to
+`/iterate`, same as the last several ticks. Top score holds at 2.7, below the 3.0 actionable bar —
+handing off to `/expand` per iterate's own failure mode 6.
 
 ## Pending — [needs-user-call]
 
