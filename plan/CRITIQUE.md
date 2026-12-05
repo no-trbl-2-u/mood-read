@@ -1,13 +1,31 @@
 # Critique log
 
-> Last pass: 2026-12-04 at commit 77fa61c
-> Pass count: 42
+> Last pass: 2026-12-05 at commit f8602f0
+> Pass count: 43
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] / (every route) — no `apple-touch-icon.png`, so iOS "Add to Home Screen" falls back to a screenshot
+
+- pass: 43 (commit f8602f0)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: mobile
+- observation: `/apple-touch-icon.png`, the conventional path iOS Safari requests directly for
+  bookmark and "Add to Home Screen" icons, returns 404. This is distinct from the already-pending
+  web-app-manifest row (pass 12): that one is PWA install metadata (`theme-color`,
+  `display: standalone`) gated behind per-route SSG work; `apple-touch-icon.png` is a standalone
+  static image with no manifest or routing dependency.
+- evidence: `curl -s -o /dev/null -w '%{http_code}' https://mood-read.pages.dev/apple-touch-icon.png`
+  → `404`. `assets/` already has `icon.png`, `android-icon-foreground.png`, etc., but no
+  180x180 touch icon in `public/`.
+- suggested fix: add a 180x180 `apple-touch-icon.png` to `public/` (resized from the existing
+  `assets/icon.png`) and a `<link rel="apple-touch-icon" href="/apple-touch-icon.png">` in the
+  shared head.
+- source: web-fetch
 
 ### [LOW] / (and every route) — the `<noscript>` fallback is generic Expo boilerplate, not Mood Read's voice
 
