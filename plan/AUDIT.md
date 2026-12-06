@@ -5,11 +5,11 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-06 (iterate pass 181, base 59437a1: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-06 (iterate pass 182, base b86a680: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Nothing dropped this pass: pass 180's reconfirmed set is unchanged (no fix shipped against any of
+Nothing dropped this pass: pass 181's reconfirmed set is unchanged (no fix shipped against any of
 these rows since the icon fix several ticks back).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
@@ -61,21 +61,20 @@ below the SEO-impact rows at a comparable score).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tracked below). No
-spec/design diff since pass 180's base (`git diff --stat 1abe666..HEAD` touches only
-`plan/AUDIT.md`, `plan/CANDIDATES.md` and `plan/CRITIQUE.md` bookkeeping from the last tick's own
-critique/expand commits — critique pass 44 found no new findings, expand pass 184 found no new
-candidates). A fresh sanity sweep this tick beyond `plan/CRITIQUE.md` found nothing new either:
-`pnpm exec tsc --noEmit` clean, the real lint gate (`pnpm lint`, i.e. `expo lint`) clean, `pnpm
-test:run` 573/573 passing. `node scripts/plan/order.mjs` still names only 01.28 reachable, and that
-only for its A41 phone-check gap (mechanism already shipped at commit 24068f1, claimed and released
-directly again this tick, reconfirming no Android device or `adb` exists in this checkout);
-01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node
-scripts/secrets.mjs status`: all 14 declared secrets still missing from this checkout's vault).
-Both march rate-limit gates stayed shut this tick (critique: 1 commit/~4h since its own pass-44
-commit `59437a1`; expand: 2 commits/~4h since its own pass-184 commit `0841b22`, short of
-20-commit/48h either way) — `/march` fell through to `/iterate`, same as the last several ticks.
-Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
-failure mode 6.
+spec/design diff since pass 181's base (`git diff --stat 59437a1..HEAD` touches only
+`plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from the last tick's own iterate/expand
+commits — critique pass 44 and expand pass 185 both found nothing new). A fresh sanity sweep this
+tick found nothing new either: `pnpm exec tsc --noEmit` clean, the real lint gate (`pnpm lint`,
+i.e. `expo lint`) clean, `pnpm test:run` 573/573 passing. `node scripts/plan/order.mjs` still names
+only 01.28 reachable, and that only for its A41 phone-check gap (mechanism already shipped at
+commit 24068f1, claimed and released directly again this tick, reconfirming no Android device or
+`adb` exists in this checkout); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`,
+`BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all 14 declared
+secrets still missing from this checkout's vault). Both march rate-limit gates stayed shut this
+tick (critique: 2 commits/~15.8h since its own pass-44 commit `59437a1`; expand: 0 commits/~13.8h
+since its own pass-185 commit `b86a680`, short of 20-commit/48h either way) — `/march` fell
+through to `/iterate`, same as the last several ticks. Top score holds at 2.7, below the 3.0
+actionable bar — handing off to `/expand` per iterate's own failure mode 6.
 
 ## Pending — [needs-user-call]
 
