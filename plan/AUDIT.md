@@ -5,11 +5,11 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-06 (iterate pass 183, base e23a51e: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-06 (iterate pass 184, base d5e3b67: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Nothing dropped this pass: pass 182's reconfirmed set is unchanged (no fix shipped against any of
+Nothing dropped this pass: pass 183's reconfirmed set is unchanged (no fix shipped against any of
 these rows since the icon fix several ticks back).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
@@ -61,19 +61,17 @@ below the SEO-impact rows at a comparable score).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tracked below). No
-spec/design diff since pass 182's base (`git diff --stat b86a680..HEAD` touches only
+spec/design diff since pass 183's base (`git diff --stat e23a51e..HEAD` touches only
 `plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from the last tick's own iterate/expand
-commits — critique pass 44 and expand pass 186 both found nothing new). A fresh sanity sweep this
-tick ran the full gate rather than the usual spot-check: `pnpm exec tsc --noEmit` clean, `pnpm
-lint` (`expo lint`) clean, `pnpm test:run` 573/573 passing, `pnpm test:proxy` 170/170 passing,
-`pnpm build` clean, `pnpm e2e` 128 passed/1 skipped. `node scripts/plan/order.mjs` still names
-only 01.28 reachable, and that only for its A41 phone-check gap (mechanism already shipped at
-commit 24068f1; not re-claimed this tick since pass 182 confirmed the gap directly ~2h earlier and
-`src/lib/silence.ts`/`media.ts`/`timeline.ts` are unchanged since); 01.26/01.20/01.27 still blocked
-on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`:
-all 14 declared secrets still missing from this checkout's vault). Both march rate-limit gates
-stayed shut this tick (critique: 5 commits/~20h since its own pass-44 commit `59437a1`; expand: 0
-commits/~0h since its own pass-186 commit `e23a51e`, short of 20-commit/48h either way) — `/march`
+commits — critique pass 44 and expand pass 187 both found nothing new; `design/` unchanged since
+2026-10-24). `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its
+A41 phone-check gap (mechanism already shipped at commit 24068f1; not re-claimed this tick since
+pass 183 confirmed the gap directly hours earlier and `src/lib/silence.ts`/`media.ts`/`timeline.ts`
+are unchanged since); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
+`PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all 14 declared secrets still missing from
+this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: 7
+commits/~20h since its own pass-44 commit `2f03d0d`, short of 12-commit/24h either way; expand: 1
+commit/~0h since its own pass-187 commit `13fc35e`, short of 20-commit/48h either way) — `/march`
 fell through to `/iterate`, same as the last several ticks. Top score holds at 2.7, below the 3.0
 actionable bar — handing off to `/expand` per iterate's own failure mode 6.
 
