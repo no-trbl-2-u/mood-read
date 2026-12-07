@@ -1,13 +1,35 @@
 # Critique log
 
-> Last pass: 2026-12-06 at commit 2f03d0d
-> Pass count: 44
+> Last pass: 2026-12-07 at commit 2c8448d
+> Pass count: 45
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /metadata.json — a Metro/Expo build artifact is publicly served at the site root
+
+- pass: 45 (commit 2c8448d)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: seo
+- observation: `expo export -p web` (the `build` script) writes a `metadata.json` bundler-manifest
+  file into `dist/`, and nothing in the export or deploy path removes it, so it ships to
+  production and is reachable at the site root. Its current content is inert (`fileMetadata` is
+  empty), but it's a build-tooling implementation detail with no listener-facing purpose, and a
+  future Expo/Metro version could start populating it with chunk file paths or hashes.
+- evidence: `curl -sI https://mood-read.pages.dev/metadata.json` → `HTTP/2 200`,
+  `content-type: application/json`; body `{"version":0,"bundler":"metro","fileMetadata":{}}`.
+  Contrast: `/package.json`, `/eas.json`, `/app.json`, `/.env`, `/pnpm-lock.yaml` all correctly
+  404 (confirmed `/package.json` → `404`). No `metadata.json` exists in the source tree — Metro
+  generates it fresh into `dist/` on every `expo export`.
+- suggested fix: have `scripts/web-export-paths.mjs` (already run over `dist/` as the second half
+  of the `build` script) delete `dist/metadata.json` after export, before the deploy step uploads
+  `dist/`. `_redirects` can't fix this after the fact — Cloudflare Pages only accepts 200/301/302/
+  303/307/308 statuses there, not 404, and static assets are matched before `_redirects` rules
+  anyway.
+- source: web-fetch
 
 ### [LOW] / (and every route) — the `<noscript>` fallback is generic Expo boilerplate, not Mood Read's voice
 
