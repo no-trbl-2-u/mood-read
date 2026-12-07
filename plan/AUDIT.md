@@ -5,12 +5,13 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-06 (iterate pass 185, base c36a779: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-07 (iterate pass 186, base b2b5132: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Nothing dropped this pass: pass 184's reconfirmed set is unchanged (no fix shipped against any of
-these rows since the icon fix several ticks back).
+Pass 184's reconfirmed set holds (no fix shipped against any of these rows since the icon fix
+several ticks back); one new row joins the tied-near-bottom bucket below (critique pass 45's
+`/metadata.json` finding).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -48,30 +49,35 @@ utility screens (pass 37, impact 3/ease 8 — drop `/settings` and `/import` fro
 [1.8] `/browse` has no crawlable path from any entry point (pass 10, impact 6/ease 3 — needs a
 build-time job enumerating prescored ids, tracked as `plan/CANDIDATES.md`'s browse-sitemap
 candidate); [1.8] capitalized path variants 404 instead of redirecting (pass 28/33, impact 6/ease 3
-— needs a Cloudflare Pages Function, not a one-line `_redirects` patch); [1.2] `/browse/[id]` and
+— needs a Cloudflare Pages Function, not a one-line `_redirects` patch); [1.8] the `<noscript>`
+fallback is generic Expo boilerplate, not Mood Read's voice (pass 38, impact 2/ease 9 — cheap, but
+a style nit, not a functional gap, so it sits below the SEO-impact rows at a comparable score);
+[1.8] `/metadata.json` — an inert Metro/Expo build artifact ships to production at the site root
+(pass 45, impact 2/ease 9 — a one-line delete in `scripts/web-export-paths.mjs` after export; no
+listener- or crawler-facing effect today since `fileMetadata` is empty, so it sits with the
+noscript row as a hygiene nit rather than a functional gap); [1.2] `/browse/[id]` and
 `/book/[id]` return HTTP 200 for an unknown id instead of a real 404 (pass 24, impact 6/ease 2 —
 same catalog-aware-edge-function blocker); [1.2] every route's pre-hydration body is empty (pass 5,
 impact 6/ease 2 — needs the SSR-safety pass `plan/CANDIDATES.md`'s other candidate already covers);
 [1.2] `favicon.ico` is 14.5KB, large for a multi-res icon bundle (pass 37, impact 2/ease 6); [0.8]
 `<title>`/description are identical across all 9 routes (pass 38, impact 4/ease 2 — same SSG
 blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease 2 — needs
-per-route heads first); [1.8] the `<noscript>` fallback is generic Expo boilerplate, not Mood
-Read's voice (pass 38, impact 2/ease 9 — cheap, but a style nit, not a functional gap, so it sits
-below the SEO-impact rows at a comparable score).
+per-route heads first).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tracked below). No
-spec/design diff since pass 184's base (`git diff --stat d5e3b67..HEAD` touches only
-`plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from the last tick's own iterate/expand
-commits — expand pass 188 found nothing new; `design/` unchanged since 2026-10-24). `node
+spec/design diff since pass 185's base (`git diff --stat c36a779..HEAD` touches only
+`plan/AUDIT.md`, `plan/CANDIDATES.md` and `plan/CRITIQUE.md` bookkeeping from the last tick's own
+iterate/expand/critique commits — expand pass 189 found nothing new, critique pass 45 filed one
+new LOW row (`/metadata.json`, scored above); `design/` unchanged since 2026-10-24). `node
 scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41 phone-check gap
 (mechanism already shipped at commit 24068f1; not re-claimed this tick since pass 184 confirmed
-the gap directly hours earlier and `src/lib/silence.ts`/`media.ts`/`timeline.ts` are unchanged
-since); 01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
+the gap directly and `src/lib/silence.ts`/`media.ts`/`timeline.ts` are unchanged since);
+01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`,
 `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all 14 declared secrets still missing from
-this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: 9
-commits/~23h45m since its own pass-44 commit `2f03d0d`, short of 12-commit/24h either way; expand: 1
-commit/~1h50m since its own pass-188 commit `80aa2d9`, short of 20-commit/48h either way) — `/march`
+this checkout's vault). Both march rate-limit gates stayed shut this tick (critique: 1
+commit/~4h since its own pass-45 base `2c8448d`, short of 12-commit/24h either way; expand: 2
+commits/~4h since its own pass-189 base `2bda5a3`, short of 20-commit/48h either way) — `/march`
 fell through to `/iterate`, same as the last several ticks. Top score holds at 2.7, below the 3.0
 actionable bar — handing off to `/expand` per iterate's own failure mode 6.
 
