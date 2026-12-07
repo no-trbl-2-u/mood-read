@@ -5,14 +5,18 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-07 (iterate pass 193, base 02f80ed: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-07 (iterate pass 194, base 3c92dfc: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-192 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-193 too: no fix shipped against any
 of these rows since, and no new signal arrived (`git diff --stat b2b5132..HEAD` touches only
-`plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from passes 187-192's own iterate/expand
-commits; `plan/CRITIQUE.md`'s last pass is still pass 45 at commit `2c8448d`, unchanged).
+`plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from passes 187-193's own iterate/expand
+commits; `plan/CRITIQUE.md`'s last pass is still pass 45 at commit `2c8448d`, unchanged; 0
+unlabeled/urgent `gh` issues; `node scripts/plan/order.mjs` still names only 01.28 reachable,
+claimed and released again this tick confirming the A41 phone-check gap unchanged; 01.26/01.20/
+01.27 still blocked on the same unset vault secrets; `pnpm verify` green this tick, 128 e2e
+passed, 1 skipped).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
