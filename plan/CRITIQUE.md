@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-07 at commit 2c8448d
-> Pass count: 45
+> Last pass: 2026-12-08 at commit 29e3e52
+> Pass count: 46
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -379,6 +379,15 @@
   found nothing. `/licenses.txt` genuinely serves real static license text
   (unlike the SPA routes), confirming that path is already correct, not a
   bug. No new fix beyond the one already on this row.
+- reconfirmed (pass 46, commit 29e3e52): anonymous WebFetch pass over `/`,
+  `/browse`, `/browse/allofgrace_2609_librivox`, `/downloads`, `/privacy`,
+  `/settings`, `/credits` — same bare "Mood Read" shell on all seven, no
+  per-page title/description/nav/body copy of any kind, and the dynamic
+  book-detail route (`/browse/allofgrace_2609_librivox`) carries no
+  book-specific string either. `/sitemap.xml` is the one exception,
+  returning real distinct XML. All seven URLs were already on the
+  confirmed-affected list from earlier passes; no new route added. No new
+  fix beyond the one already on this row.
 - source: web-fetch
 
 ## Done
