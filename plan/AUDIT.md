@@ -5,18 +5,22 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-07 (iterate pass 194, base 3c92dfc: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-08 (iterate pass 195, base c658584: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-193 too: no fix shipped against any
-of these rows since, and no new signal arrived (`git diff --stat b2b5132..HEAD` touches only
-`plan/AUDIT.md` and `plan/CANDIDATES.md` bookkeeping from passes 187-193's own iterate/expand
-commits; `plan/CRITIQUE.md`'s last pass is still pass 45 at commit `2c8448d`, unchanged; 0
-unlabeled/urgent `gh` issues; `node scripts/plan/order.mjs` still names only 01.28 reachable,
-claimed and released again this tick confirming the A41 phone-check gap unchanged; 01.26/01.20/
-01.27 still blocked on the same unset vault secrets; `pnpm verify` green this tick, 128 e2e
-passed, 1 skipped).
+Pass 187's reconfirmed set holds unchanged across passes 188-195 too: no fix shipped against any
+of these rows since, and no new signal arrived this tick (critique pass 46, commit c658584, filed
+"no findings" — its reader candidates all restated the already-tracked pre-hydration row rather
+than anything new; 0 unlabeled/urgent `gh` issues; `node scripts/plan/order.mjs` still names only
+01.28 reachable, claimed and released again this tick confirming the A41 phone-check gap unchanged
+— `src/lib/silence.ts`/`media.ts`/`timeline.ts` unchanged since commit 24068f1; 01.26/01.20/01.27
+still blocked on the same unset vault secrets, `node scripts/secrets.mjs status` showing all 14
+declared secrets still missing; no spec/design diff since pass 194's base; `pnpm verify` green
+this tick). March's own expand rate-limit gate stayed shut (2 commits/~4h since pass 193's base
+`080dae0`, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands off to
+`/expand` itself per its own failure mode 6 since no row below clears the 3.0 bar and posture is
+bold.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
