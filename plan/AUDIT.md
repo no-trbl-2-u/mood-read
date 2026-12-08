@@ -5,22 +5,23 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-08 (iterate pass 196, base 4886fcd: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-08 (iterate pass 197, base 099e508: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-196 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-197 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (critique pass 46, commit 29e3e52, still
-"no findings", 3 commits/~6h since its own base — short of the 12-commit/24h either-or, so not
+"no findings", 5 commits/~8h since its own base — short of the 12-commit/24h either-or, so not
 due this tick; 0 unlabeled/urgent `gh` issues, same four tracked issues #11/#25/#29/#30 unchanged;
 `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41
 phone-check gap (mechanism shipped at commit 24068f1, unchanged) — `src/lib/silence.ts`/
 `media.ts`/`timeline.ts` unchanged since; 01.26/01.20/01.27 still blocked on the same unset vault
 secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets still missing; no
-spec/design diff since pass 46's critique base; `pnpm verify` green this tick). March's own expand
-rate-limit gate stayed shut (1 commit/~2h since pass 195's base `002623a`, short of the
-20-commit/48h either-or) — falling to `/iterate`, which hands off to `/expand` itself per its own
-failure mode 6 since no row below clears the 3.0 bar and posture is bold.
+spec/design diff since pass 46's critique base; `pnpm verify` green this tick, run as sequential
+foreground legs). March's own expand rate-limit gate stayed shut (1 commit/~2h since pass 195's
+base `002623a`, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands off to
+`/expand` itself per its own failure mode 6 since no row below clears the 3.0 bar and posture is
+bold.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -78,15 +79,15 @@ shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30 unchanged, all already tr
 spec/design diff since pass 46's critique base (`git log --oneline -- spec.md design/` shows
 nothing new since this tick's sync; `design/` unchanged since 2026-10-24). `node
 scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41 phone-check
-gap (mechanism already shipped at commit 24068f1; reclaimed and released again this tick to
-confirm nothing changed — `src/lib/silence.ts`/`media.ts`/`timeline.ts` unchanged since);
-01.26/01.20/01.27 still blocked on `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN`
-(`node scripts/secrets.mjs status`: all 14 declared secrets still missing from this checkout's
-vault). Both march rate-limit gates stayed shut this tick (critique: 3 commits/~6h since its own
-pass-46 base `29e3e52`, short of 12-commit/24h either way; expand: 1 commit/~2h since its own
-pass-195 base `002623a`, short of 20-commit/48h either way) — `/march` fell through to
-`/iterate`, same as the last several ticks. Top score holds at 2.7, below the 3.0 actionable bar
-— handing off to `/expand` per iterate's own failure mode 6.
+gap (mechanism already shipped at commit 24068f1; confirmed unchanged this tick — `src/lib/
+silence.ts`/`media.ts`/`timeline.ts` unchanged since); 01.26/01.20/01.27 still blocked on
+`OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
+14 declared secrets still missing from this checkout's vault). Both march rate-limit gates stayed
+shut this tick (critique: 5 commits/~8h since its own pass-46 base `29e3e52`, short of
+12-commit/24h either way; expand: 1 commit/~2h since its own pass-195 base `002623a`, short of
+20-commit/48h either way) — `/march` fell through to `/iterate`, same as the last several ticks.
+Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
+failure mode 6.
 
 ## Pending — [needs-user-call]
 
