@@ -5,13 +5,13 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-09 (iterate pass 202, base 6aa91b8: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-09 (iterate pass 203, base 8c72de9: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-202 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-203 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (critique pass 47, commit ad16248, still
-"no findings", 3 commits/~6h since pass 47's own base a0a59f6, short of the 12-commit/24h
+"no findings", 5 commits/~9h50m since pass 47's own base a0a59f6, short of the 12-commit/24h
 either-or, so not independently due either; 0 unlabeled/urgent `gh` issues, same four tracked
 issues #11/#25/#29/#30 unchanged; `node scripts/plan/order.mjs` still names only 01.28 reachable,
 and that only for its A41 phone-check gap (mechanism shipped at commit 24068f1, unchanged) —
@@ -20,9 +20,9 @@ the same unset vault secrets, `node scripts/secrets.mjs status` showing all 14 d
 still missing; no spec/design diff since pass 46/47's critique base (last spec/design-touching
 commit ca7361b, 2026-10-24); `pnpm verify` green this tick, run as sequential foreground legs,
 573 unit + 170 proxy + 128 e2e passed, 1 e2e skipped). March's own expand rate-limit gate stayed
-shut (1 commit/~6h since pass 201's base 237354e, short of the 20-commit/48h either-or) — falling
-to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
-clears the 3.0 bar and posture is bold.
+shut (1 commit/~1h55m since pass 202's base 05f1ce5, short of the 20-commit/48h either-or) —
+falling to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row
+below clears the 3.0 bar and posture is bold.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -84,8 +84,8 @@ gap (mechanism already shipped at commit 24068f1; confirmed unchanged this tick 
 silence.ts`/`media.ts`/`timeline.ts` unchanged since); 01.26/01.20/01.27 still blocked on
 `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
 14 declared secrets still missing from this checkout's vault). Both march rate-limit gates stayed
-shut this tick (critique: 3 commits/~6h since its own pass-47 base `a0a59f6`, short of
-12-commit/24h either way; expand: 1 commit/~6h since its own pass-201 base `237354e`, short of
+shut this tick (critique: 5 commits/~9h50m since its own pass-47 base `a0a59f6`, short of
+12-commit/24h either way; expand: 1 commit/~1h55m since its own pass-202 base `05f1ce5`, short of
 20-commit/48h either way) — `/march` fell through to `/iterate`, same as the last several ticks.
 Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
 failure mode 6.
