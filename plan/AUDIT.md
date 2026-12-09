@@ -5,21 +5,21 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-08 (iterate pass 199, base d300cbe: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-09 (iterate pass 200, base 75c14d8: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-199 too: no fix shipped against any
-of these rows since, and no new signal arrived this tick (critique pass 46, commit 29e3e52, still
-"no findings", 9 commits/~23h since its own base — short of the 12-commit/24h either-or, so not
+Pass 187's reconfirmed set holds unchanged across passes 188-200 too: no fix shipped against any
+of these rows since, and no new signal arrived this tick (critique pass 46, commit c6585840, still
+"no findings", 11 commits/~23h51m since its own base — short of the 12-commit/24h either-or, so not
 due this tick; 0 unlabeled/urgent `gh` issues, same four tracked issues #11/#25/#29/#30 unchanged;
 `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41
 phone-check gap (mechanism shipped at commit 24068f1, unchanged) — `src/lib/silence.ts`/
 `media.ts`/`timeline.ts` unchanged since; 01.26/01.20/01.27 still blocked on the same unset vault
 secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets still missing; no
 spec/design diff since pass 46's critique base; `pnpm verify` green this tick, run as sequential
-foreground legs). March's own expand rate-limit gate stayed shut (1 commit/~5min since pass 197's
-base `805fd9a`, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands off to
+foreground legs). March's own expand rate-limit gate stayed shut (1 commit/~2h since pass 199's
+base 8e60b20, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands off to
 `/expand` itself per its own failure mode 6 since no row below clears the 3.0 bar and posture is
 bold.
 
@@ -83,8 +83,8 @@ gap (mechanism already shipped at commit 24068f1; confirmed unchanged this tick 
 silence.ts`/`media.ts`/`timeline.ts` unchanged since); 01.26/01.20/01.27 still blocked on
 `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
 14 declared secrets still missing from this checkout's vault). Both march rate-limit gates stayed
-shut this tick (critique: 7 commits/~22h since its own pass-46 base `29e3e52`, short of
-12-commit/24h either way; expand: 1 commit/~14h since its own pass-197 base `71268d3`, short of
+shut this tick (critique: 11 commits/~23h51m since its own pass-46 base `c6585840`, short of
+12-commit/24h either way; expand: 1 commit/~2h since its own pass-199 base `8e60b20`, short of
 20-commit/48h either way) — `/march` fell through to `/iterate`, same as the last several ticks.
 Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
 failure mode 6.
