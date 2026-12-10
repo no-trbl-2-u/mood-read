@@ -190,6 +190,17 @@ failure mode 6.
   `workflows: write` — so this was a manual close, not a shipped fix). Dropped from the regenerated
   Top 5 above since it's no longer an open user-issue row; this row (and issue #25) stay the live
   tracker for the underlying gap until the owner picks one of the three options above.
+- update 2026-12-10 (march, cloud tick): a fourth occurrence, different surface. This tick's `pnpm
+  deploy:check` found the `deploy` workflow run for commit `c2fe3aa` had failed before reaching the
+  Cloudflare step — `.github/actions/setup`'s unconditional Playwright/chromium apt install hit a
+  transient mirror failure, and `deploy.yml` never needed Playwright at all (it only builds and runs
+  `wrangler`). Built and verified the real fix (`workflow-lint` clean): a `playwright` input on the
+  composite action, defaulted `true` (march.yml/night.yml unaffected) and set `false` in `deploy.yml`.
+  Same `git push` rejection as #24/#25 (`.github/workflows/deploy.yml` needs `workflows` permission);
+  the full patch is pasted in issue #32's body. The live site was unaffected (still serving the prior
+  commit's successful deploy); this tick ended its two plan-only commits (`e9b377b`, `c2fe3aa`) clean
+  on `main`, with the workflow fix left unpushed in this ephemeral checkout per the same reasoning as
+  #25. Reuse issue #32's patch once a push path to `.github/workflows/*` exists, rather than re-deriving it.
 
 ## Pending — findings
 
