@@ -5,13 +5,13 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-11 (iterate pass 212, base 75298ef: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-11 (iterate pass 213, base 0148cee: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-212 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-213 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (critique's own rate-limit gate stayed
-shut — only 5 commits/~9h37m since pass 49's base 96d912d, short of the 12-commit/24h either-or, so
+shut — only 7 commits/~11h35m since pass 49's base 96d912d, short of the 12-commit/24h either-or, so
 critique did not run this tick; triage gate clear, 0 unlabeled/urgent `gh` issues this tick, the
 same five tracked issues #11/#25/#29/#30/#32 unchanged, all still `triage:needs-user`/parked or
 already mirrored; `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for
@@ -22,7 +22,7 @@ still blocked on the same unset vault secrets, `node scripts/secrets.mjs status`
 declared secrets still missing; no spec/design diff since pass 193's base (last spec/design-touching
 commit ca7361b, 2026-10-24, reconfirmed by `git log --oneline -- spec.md design/` this tick) — none
 fixed, none regressed). March's own expand rate-limit gate stayed shut too (1 commit/~1h57m since
-pass 211's own base 1db02e6, short of the 20-commit/48h either-or) — falling to `/iterate`, which
+pass 212's own base 977bbed, short of the 20-commit/48h either-or) — falling to `/iterate`, which
 hands off to `/expand` itself per its own failure mode 6 since no row below clears the 3.0 bar and
 posture is bold.
 
@@ -87,9 +87,9 @@ touches have no commit after 24068f1, and no adb/Android device exists in this c
 claimed and released again this tick for the same reason); 01.26/01.20/01.27 still blocked on
 `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
 14 declared secrets still missing from this checkout's vault). March's triage gate ran clear (0
-unlabeled/urgent); its critique gate stayed shut this tick (5 commits/~9h37m since pass 49's base
+unlabeled/urgent); its critique gate stayed shut this tick (7 commits/~11h35m since pass 49's base
 96d912d, short of 12-commit/24h either way — critique did not run); its expand rate-limit gate
-stayed shut too (1 commit/~1h57m since pass 211's own base `1db02e6`, short of 20-commit/48h
+stayed shut too (1 commit/~1h57m since pass 212's own base `977bbed`, short of 20-commit/48h
 either way) — `/march` fell through to `/iterate`, same as the last several ticks. Top score holds
 at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own failure mode 6.
 
