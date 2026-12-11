@@ -5,13 +5,13 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-10 (iterate pass 208, base 0c4e59c: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-11 (iterate pass 209, base 9372b79: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-208 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-209 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (critique pass 48, commit 7380054, still
-"no findings", 6 commits/~11h37m since pass 48's own base, short of the 12-commit/24h either-or,
+"no findings", 8 commits/~23h46m since pass 48's own base, short of the 12-commit/24h either-or,
 so not independently due either; 0 unlabeled/urgent `gh` issues — this runner's ambient auth, no
 vault `GH_TOKEN` — the same five tracked issues #11/#25/#29/#30/#32 unchanged, all still
 `triage:needs-user`/parked or already mirrored; `node scripts/plan/order.mjs` still names only
@@ -23,8 +23,8 @@ and released again this tick, same conclusion); 01.26/01.20/01.27 still blocked 
 vault secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets still missing; no
 spec/design diff since pass 193's base (last spec/design-touching commit ca7361b, 2026-10-24);
 `pnpm verify` green this tick, run as sequential foreground legs, 573 unit + 170 proxy + 128 e2e
-passed, 1 e2e skipped). March's own expand rate-limit gate stayed shut (1 commit/~2h since pass
-207's own base c762479, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands
+passed, 1 e2e skipped). March's own expand rate-limit gate stayed shut (1 commit/~12h since pass
+208's own base 32e08ec, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands
 off to `/expand` itself per its own failure mode 6 since no row below clears the 3.0 bar and
 posture is bold.
 
