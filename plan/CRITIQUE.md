@@ -1,13 +1,50 @@
 # Critique log
 
-> Last pass: 2026-12-12 at commit bedea81
-> Pass count: 50
+> Last pass: 2026-12-12 at commit ec10c3f
+> Pass count: 51
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /credits, /soundtrack, /downloads, /import, /licenses, /privacy, /settings — trailing-slash variants 404 while /browse/ and /book/ don't
+
+- pass: 51 (commit ec10c3f)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: navigation
+- observation: `public/_redirects` rewrites each single-segment static route
+  (`/credits`, `/downloads`, `/import`, `/licenses`, `/privacy`, `/settings`,
+  `/soundtrack`) to `/` at 200 with an *exact* match, and separately rewrites
+  the two dynamic routes via splat rules (`/book/*`, `/browse/*`). A splat
+  matches an empty remainder, so `/book/` and `/browse/` both still land on
+  the app; an exact match does not match its own trailing-slash variant, so
+  `/credits/`, `/downloads/`, `/import/`, `/licenses/`, `/privacy/`,
+  `/settings/` and `/soundtrack/` all fall through to Cloudflare's real
+  `public/404.html` instead of reaching the app. This is a site-wide pattern
+  (7 of 9 static routes), not an isolated pair, and is distinct from the
+  already-filed capitalized-path-variant row (that's casing; this is a
+  trailing slash) and from the unknown-dynamic-id row (that's a known route
+  shape with a bad id, not a route that 404s outright). Any bookmark, share,
+  or inbound link that appends a trailing slash to one of these seven routes
+  lands on a dead page instead of the app.
+- evidence: `curl -s -o /dev/null -w "%{http_code}" https://mood-read.pages.dev/credits/` → `404`
+  (same for `/downloads/`, `/import/`, `/licenses/`, `/privacy/`, `/settings/`,
+  `/soundtrack/`). Control: `https://mood-read.pages.dev/browse/` → `200`,
+  `https://mood-read.pages.dev/book/` → `200`, and every route's bare
+  no-slash form → `200`. Root cause confirmed directly in
+  `public/_redirects`: the seven affected routes have only an exact-match
+  rule (e.g. `/credits     /  200`), while `/book` and `/browse` additionally
+  have a splat rule (`/book/*     /  200`, `/browse/*     /  200`) that the
+  exact-match routes lack.
+- suggested fix: add a splat rule for each of the seven affected routes
+  (e.g. `/credits/*     /  200` alongside the existing exact `/credits     /
+  200` line) in `public/_redirects`, mirroring the pattern `/book/*` and
+  `/browse/*` already use. Verify with `pnpm exec wrangler pages dev dist`
+  per the standing `_redirects` lesson (plan/bearings.md) before pushing —
+  a live curl alone doesn't catch Cloudflare's redirect-loop auto-disable.
+- source: web-fetch
 
 ### [LOW] /metadata.json — a Metro/Expo build artifact is publicly served at the site root
 
