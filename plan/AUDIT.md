@@ -5,34 +5,27 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-13 (iterate pass 220, base cf027b9: shipped [5.4] the 7-route trailing-slash 404 fix (plan/CRITIQUE.md pass 51, issue #33, commit 7b6be68); next top score 2.7 — below the 3.0 bar)
+# Site audit — 2026-12-13 (iterate pass 221, base e94cfc2: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-This tick's march (triage clear, critique's own rate-limit gate shut — 1 commit/~14h since pass
-51's own base ec10c3f, short of the 12-commit/24h either-or — so critique did not run) fell
-through to `/next top`, which found only 01.28 reachable and, as every tick since pass 187, only
-for its A41 phone-check gap (mechanism shipped at commit 24068f1, unchanged — no commit after it
-touches `src/player/PlayerProvider.tsx`, `src/lib/silence.ts`, `src/lib/media.ts` or
-`src/lib/timeline.ts`, and no `adb`/Android device exists in this cloud checkout); claimed and
-released again for the same reason, no commit. `/march` fell through to `/iterate`, which this
-time had a fresh signal: `plan/CRITIQUE.md` pass 51 (landed last tick) filed a MED
-external-critique row — the seven single-segment static routes 404ing on their own trailing-slash
-form while `/book/` and `/browse/` didn't. Scored [5.4] (impact 6, ease 9) and shipped: `public/
-_redirects` gained a splat rule per route, `e2e/smoke.spec.ts` gained one test per route. Issue #33
-opened and closed same-tick (mirrored after the fact — see retro); deploy confirmed green at
-commit 7b6be68.
-
-Pass 187's reconfirmed set (the four stale LOW/external-critique rows below) holds unchanged: no
-new signal against any of them this tick. 0 unlabeled/urgent `gh` issues; the same five tracked
-issues #11/#25/#29/#30/#32 unchanged, all still `triage:needs-user`/parked or already mirrored.
-01.26/01.20/01.27 still blocked on the same unset vault secrets, `node scripts/secrets.mjs status`
-showing all 14 declared secrets still missing; no spec/design diff since pass 193's base
-(`git log --oneline ca7361b..HEAD -- spec.md design/` empty this tick too) — none fixed, none
-regressed; no new TODO/FIXME/XXX/HACK in `src/` beyond the known `TXXX` false positive. Next top
-score among the remaining rows holds at 2.7, below the 3.0 bar — a future tick with no fresher
-critique/triage signal hands off to `/expand` per iterate's own failure mode 6. `pnpm deploy:check`
-is green on this HEAD (deploy 57311ddb).
+Pass 187's reconfirmed set holds unchanged across passes 188-221 too: no fix shipped against any
+of these rows since, and no new signal arrived this tick (critique's own rate-limit gate stayed
+shut — 3 commits/~16h since pass 51's own base ec10c3f, short of the 12-commit/24h either-or, so
+critique did not run this tick; triage gate clear, 0 unlabeled/urgent `gh` issues this tick, the
+same five tracked issues #11/#25/#29/#30/#32 unchanged, all still `triage:needs-user`/parked or
+already mirrored; `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for
+its A41 phone-check gap — mechanism shipped at commit 24068f1, confirmed unchanged this tick (no
+commit after it touches `src/player/PlayerProvider.tsx`, `src/lib/silence.ts`, `src/lib/media.ts`
+or `src/lib/timeline.ts`, and no `adb`/Android device exists in this cloud checkout); 01.26/01.20/
+01.27 still blocked on the same unset vault secrets, `node scripts/secrets.mjs status` showing all
+14 declared secrets still missing; no spec/design diff since pass 193's base (`git log --oneline
+ca7361b..HEAD -- spec.md design/` empty this tick too) — none fixed, none regressed; no new
+TODO/FIXME/XXX/HACK in `src/` beyond the known `TXXX` false positive, reconfirmed this tick).
+March's own expand rate-limit gate stayed shut too (4 commits/~16h since pass 219's own base
+f7a85e4, short of the 20-commit/48h either-or) — falling to `/iterate`, which hands off to
+`/expand` itself per its own failure mode 6 since no row below clears the 3.0 bar and posture is
+bold. `pnpm deploy:check` is green on this HEAD (deploy 472794cb).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -95,9 +88,9 @@ touches have no commit after 24068f1, and no adb/Android device exists in this c
 claimed and released again this tick for the same reason); 01.26/01.20/01.27 still blocked on
 `OPENAI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `PRESCORE_TOKEN` (`node scripts/secrets.mjs status`: all
 14 declared secrets still missing from this checkout's vault). March's triage gate ran clear (0
-unlabeled/urgent); its critique gate stayed shut this tick (9 commits/~24h since pass 50's own base
-bedea81, short of 12-commit/24h either way — critique did not run); its expand rate-limit gate
-stayed shut too (3 commits/~4h since pass 218's own base `981b717`, short of 20-commit/48h
+unlabeled/urgent); its critique gate stayed shut this tick (3 commits/~16h since pass 51's own base
+ec10c3f, short of 12-commit/24h either way — critique did not run); its expand rate-limit gate
+stayed shut too (4 commits/~16h since pass 219's own base `f7a85e4`, short of 20-commit/48h
 either way) — `/march` fell through to `/iterate`, same as the last several ticks. Top score holds
 at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own failure mode 6.
 
