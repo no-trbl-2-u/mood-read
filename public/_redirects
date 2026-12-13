@@ -16,5 +16,12 @@
 /settings    /  200
 /soundtrack  /  200
 /browse      /  200
+/credits/*     /  200
+/downloads/*   /  200
+/import/*      /  200
+/licenses/*    /  200
+/privacy/*     /  200
+/settings/*    /  200
+/soundtrack/*  /  200
 /book/*      /  200
 /browse/*    /  200
