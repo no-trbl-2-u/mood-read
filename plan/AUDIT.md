@@ -5,13 +5,13 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-14 (iterate pass 226, base 1aefb0d: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-14 (iterate pass 227, base f3448e7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-226 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-227 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
-tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 5 commits/~18h
+tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 7 commits/~20h
 since pass 52's own base c40d58e, short of the 12-commit/24h either-or, so critique did not run;
 `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41
 phone-check gap — mechanism shipped at commit 24068f1, confirmed unchanged this tick (no commit
@@ -22,7 +22,7 @@ vault secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets
 spec/design diff since pass 193's base (`git log --oneline ca7361b..HEAD -- spec.md design/` empty
 this tick too) — none fixed, none regressed; no new TODO/FIXME/XXX/HACK in `src/` beyond the known
 `TXXX` false positive, reconfirmed this tick). March's own expand rate-limit gate stayed shut too
-(2 commits/~12h since pass 223's own base ecafdc1, short of the 20-commit/48h either-or) — falling
+(1 commit/~1.7h since pass 225's own base f919a34, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold.
 
@@ -81,6 +81,10 @@ No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambie
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all already tracked below).
 Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
 failure mode 6.
+
+`plan/CRITIQUE.md`'s 14 Pending rows were re-walked this tick too: same set as pass 187's, same
+scores (the four above plus the ten listed just above this paragraph) — no row's suggested fix
+changed shape, no row aged into a different ease estimate.
 
 ## Pending — [needs-user-call]
 
