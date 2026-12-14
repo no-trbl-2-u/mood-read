@@ -5,24 +5,24 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-14 (iterate pass 229, base d723e26: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-14 (iterate pass 230, base 6057858: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-229 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-230 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
-tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 1 commit/~1.8h
+tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 3 commits/~7.7h
 since pass 53's own base b497014, short of the 12-commit/24h either-or, so critique did not run;
 `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41
 phone-check gap — mechanism shipped at commit 24068f1, confirmed unchanged this tick (no commit
 after it touches `src/player/PlayerProvider.tsx`, `src/lib/silence.ts`, `src/lib/media.ts` or
-`src/lib/timeline.ts`, and no `adb`/Android device exists in this cloud checkout; claimed and
-released again this tick for the same reason); 01.26/01.20/01.27 still blocked on the same unset
-vault secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets still missing; no
-spec/design diff since pass 193's base (`git log --oneline ca7361b..HEAD -- spec.md design/` empty
-this tick too) — none fixed, none regressed; no new TODO/FIXME/XXX/HACK in `src/` beyond the known
-`TXXX` false positive, reconfirmed this tick). March's own expand rate-limit gate stayed shut too
-(2 commits/~1.8h since pass 227's own base 6d9cb82, short of the 20-commit/48h either-or) — falling
+`src/lib/timeline.ts`, and no `adb`/Android device exists in this cloud checkout); 01.26/01.20/01.27
+still blocked on the same unset vault secrets, `node scripts/secrets.mjs status` showing all 14
+declared secrets still missing; no spec/design diff since pass 193's base (`git log --oneline
+ca7361b..HEAD -- spec.md design/` empty this tick too) — none fixed, none regressed; no new
+TODO/FIXME/XXX/HACK in `src/` beyond the known `TXXX` false positive, reconfirmed this tick).
+March's own expand rate-limit gate stayed shut too (1 commit/~2h since pass 228's own base
+0e3598c, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold.
 
