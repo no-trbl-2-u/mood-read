@@ -5,14 +5,14 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-14 (iterate pass 228, base 2be9e92: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-14 (iterate pass 229, base d723e26: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-228 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-229 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
-tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 9 commits/~24h
-since pass 52's own base c40d58e, short of the 12-commit/24h either-or, so critique did not run;
+tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 1 commit/~1.8h
+since pass 53's own base b497014, short of the 12-commit/24h either-or, so critique did not run;
 `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41
 phone-check gap — mechanism shipped at commit 24068f1, confirmed unchanged this tick (no commit
 after it touches `src/player/PlayerProvider.tsx`, `src/lib/silence.ts`, `src/lib/media.ts` or
@@ -22,7 +22,7 @@ vault secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets
 spec/design diff since pass 193's base (`git log --oneline ca7361b..HEAD -- spec.md design/` empty
 this tick too) — none fixed, none regressed; no new TODO/FIXME/XXX/HACK in `src/` beyond the known
 `TXXX` false positive, reconfirmed this tick). March's own expand rate-limit gate stayed shut too
-(1 commit/~4h since pass 226's own base 2db3c54, short of the 20-commit/48h either-or) — falling
+(2 commits/~1.8h since pass 227's own base 6d9cb82, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold.
 
