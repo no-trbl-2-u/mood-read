@@ -5,25 +5,26 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-15 (iterate pass 232, base 5615ff5: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-15 (iterate pass 233, base 239737c: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-232 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-233 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
-tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 7 commits/~19.7h
+tick — 0 unlabeled, 0 `loop:do` via `gh issue list`; its critique gate stayed shut — 9 commits/~21.7h
 since pass 53's own base b497014, short of the 12-commit/24h either-or, so critique did not run;
 `node scripts/plan/order.mjs` still names only 01.28 reachable, and that only for its A41
 phone-check gap — mechanism shipped at commit 24068f1, confirmed unchanged this tick (no commit
 after it touches `src/player/PlayerProvider.tsx`, `src/lib/silence.ts`, `src/lib/media.ts` or
-`src/lib/timeline.ts`, and no `adb`/Android device exists in this cloud checkout; claimed and
-released again this tick with the same finding); 01.26/01.20/01.27 still blocked on the same unset
-vault secrets, `node scripts/secrets.mjs status` showing all 14
+`src/lib/timeline.ts`; no `adb`/Android device exists in this cloud checkout, and this tick also
+confirmed no emulator package or AVD image is installed either, only bare `platform-tools`; claimed
+and released again this tick with the same finding); 01.26/01.20/01.27 still blocked on the same
+unset vault secrets, `node scripts/secrets.mjs status` showing all 14
 declared secrets still missing; no spec/design diff since pass 193's base (`git log --oneline
 ca7361b..HEAD -- spec.md design/` empty this tick too) — none fixed, none regressed; no new
 TODO/FIXME/XXX/HACK in `src/` beyond the known `TXXX` false positive, reconfirmed this tick).
-March's own expand rate-limit gate stayed shut too (1 commit/~10h since pass 230's own base
-8909cea, short of the 20-commit/48h either-or) — falling
+March's own expand rate-limit gate stayed shut too (1 commit/~4h since pass 231's own base
+ddca09d, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold.
 
@@ -83,9 +84,10 @@ shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all alread
 Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
 failure mode 6.
 
-Cloud mode note (2026-12-15): this tick confirmed `which adb` finds nothing on this runner, same
-as every prior cloud tick — 01.28's real-device gap stays a standing limit of the cloud checkout,
-not a regression to chase here.
+Cloud mode note (2026-12-15): this tick confirmed `which adb` finds nothing on `PATH`, and that
+while `ANDROID_HOME` does point at an installed SDK (`platform-tools`, `build-tools`, `platforms`),
+it ships no `emulator` package and no AVD image — so standing up a virtual device isn't a quick
+substitute either. Same standing limit as every prior cloud tick; not a regression to chase here.
 
 `plan/CRITIQUE.md`'s 14 Pending rows were re-walked this tick too: same set as pass 187's, same
 scores (the four above plus the ten listed just above this paragraph) — no row's suggested fix
