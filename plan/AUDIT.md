@@ -5,16 +5,17 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-15 (iterate pass 234, base a83a802: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-15 (iterate pass 235, base 31b61fe: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-234 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-235 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
 tick — 0 unlabeled, 0 `loop:do` via `gh issue list`, confirmed against this runner's ambient
 `gh auth status` session rather than the vault's `GH_TOKEN` (still unset in `.env`, same as every
-secret); its critique gate stayed shut — 11 commits/~22h since pass 53's own base b497014, short
-of the 12-commit/24h either-or, so critique did not run; `node scripts/plan/order.mjs` still names
+secret); its critique gate stayed shut — 1 commit/~6h since pass 54's own base 67b833a, short
+of the 12-commit/24h either-or, so critique did not run this tick (pass 54 itself landed this
+morning with no findings); `node scripts/plan/order.mjs` still names
 only 01.28 reachable, and that only for its A41 phone-check gap — mechanism shipped at commit
 24068f1, confirmed unchanged this tick (no commit after it touches `src/player/PlayerProvider.tsx`,
 `src/lib/silence.ts`, `src/lib/media.ts` or `src/lib/timeline.ts`; no `adb`/Android device exists in
@@ -22,13 +23,15 @@ this cloud checkout, and this tick also confirmed no emulator package or AVD ima
 either, only bare `platform-tools`; `node scripts/claims.mjs list` shows no live claim on 01.28, so
 this tick left it unclaimed rather than claim-and-release theater); 01.26/01.20/01.27 still blocked
 on the same unset vault secrets, `node scripts/secrets.mjs status` showing all 14 declared secrets
-still missing; no spec/design diff since pass 193's base (`git log --oneline 1cbe696..HEAD --
+still missing; no spec/design diff since pass 193's base (`git log --oneline a83a802..HEAD --
 spec.md design/` empty this tick too) — none fixed, none regressed; no new TODO/FIXME/XXX/HACK in
-`src/` beyond the known `TXXX` false positive, reconfirmed this tick).
-March's own expand rate-limit gate stayed shut too (1 commit/~7min since pass 232's own base
-1cbe696, short of the 20-commit/48h either-or) — falling
+`src/` beyond the known `TXXX` false positive, reconfirmed this tick; the five tracked issues
+(#11/#25/#29/#30/#32) all still open and unchanged via `gh issue list`).
+March's own expand rate-limit gate stayed shut too (2 commits/~8h since pass 233's own base
+87dec54, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
-clears the 3.0 bar and posture is bold.
+clears the 3.0 bar and posture is bold. `pnpm verify` ran green this tick (135 e2e passed, 1
+skipped).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
