@@ -5,31 +5,33 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-17 (iterate pass 241, base 310587e: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-17 (iterate pass 242, base 758e127: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-241 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-242 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
 tick — 0 unlabeled, 0 `loop:do` via `gh issue list`, confirmed against this runner's ambient
 `gh auth status` session rather than the vault's `GH_TOKEN` (still unset in `.env`, same as every
-secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 3 commits/~14h
+secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 6 commits/~18h
 since pass 55's own base 7f0fcf2, short of the 12-commit/24h either-or, so critique did not run
-this tick (pass 55 itself, two ticks ago, found no new findings); `node scripts/plan/order.mjs`
-still names only 01.28 reachable, and that only for its A41 phone-check gap — mechanism shipped at
-commit 24068f1, confirmed unchanged this tick (`which adb` empty on `PATH`; `ANDROID_HOME` still
-ships only bare `platform-tools`/`build-tools`/`platforms`, no `emulator` package, no AVD under
-`~/.android/avd`); 01.26/01.20/01.27 still blocked on the same unset vault secrets; no spec/design
-diff since pass 240's base 347410a (`git log --oneline 347410a..HEAD -- spec.md design/` empty
-this tick too) — none fixed, none regressed; the five tracked issues (#11/#25/#29/#30/#32) all
-still open and unchanged via `gh issue list`).
-March's own expand rate-limit gate stayed shut too (1 commit/~2h since pass 239's own base
-5cf3c1e, short of the 20-commit/48h either-or) — falling
+this tick (pass 55 itself, three ticks ago, found no new findings); `node scripts/claims.mjs list`
+still names only 01.28 reachable (01.20 and 01.27's claims are stale, both still blocked on the
+same gates below), and that only for its A41 phone-check gap — mechanism shipped at commit
+24068f1, confirmed unchanged this tick (`which adb` empty on `PATH`; `ANDROID_HOME` now also
+ships `cmdline-tools`, `ndk` and `extras`, but still no `emulator` package and no AVD under
+`~/.android/avd` — the earlier bare SDK note undersold the directory listing but not the actual
+gap); 01.26/01.20/01.27 still blocked on the same unset vault secrets; no spec/design diff since
+pass 241's base 310587e (`git log --oneline 310587e..HEAD -- spec.md design/` empty this tick too)
+— none fixed, none regressed; the five tracked issues (#11/#25/#29/#30/#32) all still open and
+unchanged via `gh issue list`).
+March's own expand rate-limit gate stayed shut too (1 commit/~4h since pass 241's own base
+d589391, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold. `pnpm verify` ran green this tick (135 e2e passed, 1
-skipped; run as sequential foreground legs per the cloud-mode gate rule rather than one call, since
-the combined gate exceeds a single foreground budget on this runner — the `e2e` leg alone ran past
-the sandbox's 120s default and was polled to completion rather than left backgrounded unattended).
+skipped; ran as one foreground call under the 600s ceiling this time, finishing in ~4.2m for the
+e2e leg alone — no need to split into legs this tick, but the sequential-legs fallback stays
+available if a future tick's gate runs long enough to need it).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -87,14 +89,15 @@ shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all alread
 Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
 failure mode 6. Also reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on
 `main`, its claim is free (not claimed live elsewhere this time; not re-claimed this tick since
-pass 239's own reconfirmation, two ticks ago, already found nothing new and no file this gap
-touches has changed since), and the two `plan/CANDIDATES.md` pending rows (browse-sitemap,
-SSR-safety) are still awaiting `/oversight` promotion, unchanged.
+pass 239's own reconfirmation found nothing new and no file this gap touches has changed since),
+and the two `plan/CANDIDATES.md` pending rows (browse-sitemap, SSR-safety) are still awaiting
+`/oversight` promotion, unchanged.
 
-Cloud mode note (2026-12-17): this tick reconfirmed `which adb` finds nothing on `PATH`, and that
-while `ANDROID_HOME` does point at an installed SDK (`platform-tools`, `build-tools`, `platforms`),
-it ships no `emulator` package and no AVD image — so standing up a virtual device isn't a quick
-substitute either. Same standing limit as every prior cloud tick; not a regression to chase here.
+Cloud mode note (2026-12-17): this tick reconfirmed `which adb` finds nothing on `PATH`; `ANDROID_HOME`
+now lists `cmdline-tools`, `ndk` and `extras` alongside the earlier `platform-tools`/`build-tools`/
+`platforms`, but still ships no `emulator` package and no AVD image — so standing up a virtual
+device isn't a quick substitute either. Same standing limit as every prior cloud tick; not a
+regression to chase here.
 
 `plan/CRITIQUE.md`'s 14 Pending rows were re-walked this tick too: same set as pass 187's, same
 scores (the four above plus the ten listed just above this paragraph) — no row's suggested fix
