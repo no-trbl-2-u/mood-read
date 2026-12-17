@@ -5,31 +5,30 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-17 (iterate pass 242, base 758e127: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-17 (iterate pass 243, base 747754e: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-242 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-243 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
 tick — 0 unlabeled, 0 `loop:do` via `gh issue list`, confirmed against this runner's ambient
 `gh auth status` session rather than the vault's `GH_TOKEN` (still unset in `.env`, same as every
-secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 6 commits/~18h
-since pass 55's own base 7f0fcf2, short of the 12-commit/24h either-or, so critique did not run
-this tick (pass 55 itself, three ticks ago, found no new findings); `node scripts/claims.mjs list`
-still names only 01.28 reachable (01.20 and 01.27's claims are stale, both still blocked on the
-same gates below), and that only for its A41 phone-check gap — mechanism shipped at commit
-24068f1, confirmed unchanged this tick (`which adb` empty on `PATH`; `ANDROID_HOME` now also
-ships `cmdline-tools`, `ndk` and `extras`, but still no `emulator` package and no AVD under
-`~/.android/avd` — the earlier bare SDK note undersold the directory listing but not the actual
-gap); 01.26/01.20/01.27 still blocked on the same unset vault secrets; no spec/design diff since
-pass 241's base 310587e (`git log --oneline 310587e..HEAD -- spec.md design/` empty this tick too)
-— none fixed, none regressed; the five tracked issues (#11/#25/#29/#30/#32) all still open and
-unchanged via `gh issue list`).
-March's own expand rate-limit gate stayed shut too (1 commit/~4h since pass 241's own base
-d589391, short of the 20-commit/48h either-or) — falling
+secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 8 commits/~24h
+since pass 55's own base 7f0fcf2, short of the 12-commit/24h either-or (23h49m, just under the
+24h leg), so critique did not run this tick (pass 55 itself still finds no new findings); `node
+scripts/claims.mjs list` still names only 01.20 and 01.27 as stale claims, both still blocked on
+the same gates below; 01.28 is unclaimed and was not reclaimed this tick since pass 239's own
+reconfirmation found nothing new and no file this gap touches has changed since — its A41
+phone-check gap, mechanism shipped at commit 24068f1, confirmed unchanged this tick; 01.26/01.20/
+01.27 still blocked on the same unset vault secrets; no spec/design diff since pass 241's base
+310587e (`git log --oneline 310587e..HEAD -- spec.md design/` empty this tick too) — none fixed,
+none regressed; the five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged via
+`gh issue list`).
+March's own expand rate-limit gate stayed shut too (1 commit/~6h since pass 242's own base
+beb6369, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold. `pnpm verify` ran green this tick (135 e2e passed, 1
-skipped; ran as one foreground call under the 600s ceiling this time, finishing in ~4.2m for the
+skipped; ran as one foreground call under the 600s ceiling this time, finishing in ~4.4m for the
 e2e leg alone — no need to split into legs this tick, but the sequential-legs fallback stays
 available if a future tick's gate runs long enough to need it).
 
