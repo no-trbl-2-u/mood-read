@@ -5,30 +5,31 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-17 (iterate pass 240, base 347410a: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-17 (iterate pass 241, base 310587e: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-240 too: no fix shipped against any
+Pass 187's reconfirmed set holds unchanged across passes 188-241 too: no fix shipped against any
 of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
 tick — 0 unlabeled, 0 `loop:do` via `gh issue list`, confirmed against this runner's ambient
 `gh auth status` session rather than the vault's `GH_TOKEN` (still unset in `.env`, same as every
-secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 1 commit/~12h
+secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 3 commits/~14h
 since pass 55's own base 7f0fcf2, short of the 12-commit/24h either-or, so critique did not run
-this tick (pass 55 itself, the previous tick, found no new findings); `node scripts/plan/order.mjs`
+this tick (pass 55 itself, two ticks ago, found no new findings); `node scripts/plan/order.mjs`
 still names only 01.28 reachable, and that only for its A41 phone-check gap — mechanism shipped at
 commit 24068f1, confirmed unchanged this tick (`which adb` empty on `PATH`; `ANDROID_HOME` still
 ships only bare `platform-tools`/`build-tools`/`platforms`, no `emulator` package, no AVD under
 `~/.android/avd`); 01.26/01.20/01.27 still blocked on the same unset vault secrets; no spec/design
-diff since pass 239's base 825dde2 (`git log --oneline 825dde2..HEAD -- spec.md design/` empty
+diff since pass 240's base 347410a (`git log --oneline 347410a..HEAD -- spec.md design/` empty
 this tick too) — none fixed, none regressed; the five tracked issues (#11/#25/#29/#30/#32) all
 still open and unchanged via `gh issue list`).
-March's own expand rate-limit gate stayed shut too (2 commits/~12h since pass 238's own base
-e8cf9d0, short of the 20-commit/48h either-or) — falling
+March's own expand rate-limit gate stayed shut too (1 commit/~2h since pass 239's own base
+5cf3c1e, short of the 20-commit/48h either-or) — falling
 to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
 clears the 3.0 bar and posture is bold. `pnpm verify` ran green this tick (135 e2e passed, 1
 skipped; run as sequential foreground legs per the cloud-mode gate rule rather than one call, since
-the combined gate exceeds a single foreground budget on this runner).
+the combined gate exceeds a single foreground budget on this runner — the `e2e` leg alone ran past
+the sandbox's 120s default and was polled to completion rather than left backgrounded unattended).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
