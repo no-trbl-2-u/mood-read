@@ -9,33 +9,6 @@
 
 ## Pending
 
-### [LOW] fingerprinted static assets (`/_expo/static/js/web/*.js`, and likely every other hashed bundle) carry the same no-cache policy as the HTML shell
-
-- pass: 56 (commit 39b7df7)
-- viewport: n/a (web-fetch engine, no browser tools on this runner)
-- category: performance
-- observation: every JS bundle under `/_expo/static/js/web/` has a content hash baked into its
-  filename (e.g. `entry-d2bc3be681cbdaa7b07b3ee1e3ce20d8.js`) — a new build always emits a new
-  filename, so the old one is immutable for its whole life. `public/_headers`' one `/*` rule
-  applies the same policy to everything, so these immutable files are served with the identical
-  short-lived `Cache-Control: public, max-age=0, must-revalidate` as `/` itself (the one resource
-  that genuinely needs to revalidate every time, since it's not content-hashed). Every repeat
-  visit pays a full revalidation round-trip (even when it resolves to a cheap 304) for every JS
-  chunk instead of reading straight from the disk cache, on an app whose entire web bundle has to
-  load before anything is interactive.
-- evidence: `curl -sI https://mood-read.pages.dev/` → `cache-control: public, max-age=0,
-  must-revalidate`. `curl -sI https://mood-read.pages.dev/_expo/static/js/web/entry-d2bc3be681cbdaa7b07b3ee1e3ce20d8.js`
-  → identical `cache-control: public, max-age=0, must-revalidate` (plus an `etag`). Filename
-  confirmed content-hashed by grepping the homepage HTML for `/_expo/static/js/web/*.js` script
-  `src` values — three distinct hashed filenames, none of which match across a hypothetical
-  rebuild. `public/_headers` has exactly one rule (`/*`) with no path-scoped override for
-  `/_expo/static/*` or any other fingerprinted asset directory.
-- suggested fix: add a second, more specific rule to `public/_headers` for `/_expo/static/*`
-  (Cloudflare Pages applies the most specific matching path) setting `Cache-Control: public,
-  max-age=31536000, immutable`, leaving the existing `/*` rule's short-lived policy for the HTML
-  shell and any non-hashed static file.
-- source: web-fetch
-
 ### [LOW] /metadata.json — a Metro/Expo build artifact is publicly served at the site root
 
 - pass: 45 (commit 2c8448d)
@@ -418,6 +391,12 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] fingerprinted static assets (`/_expo/static/js/web/*.js`, and every other hashed bundle) carried the same no-cache policy as the HTML shell (pass 56; issue #34; addressed at 8e70498)
+
+Added `/_expo/static/*` and `/assets/*` rules to `public/_headers` setting `Cache-Control: public,
+max-age=31536000, immutable` (both directories confirmed 100% content-hashed, not just the JS bundles this
+row named); the existing `/*` rule still covers the HTML shell and any non-hashed static file.
 
 ### [x] [MED] /credits, /soundtrack, /downloads, /import, /licenses, /privacy, /settings — trailing-slash variants 404 while /browse/ and /book/ don't (pass 51; issue #33; addressed at 7b6be68)
 

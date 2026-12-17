@@ -5,32 +5,39 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-17 (iterate pass 243, base 747754e: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-17 (iterate pass 244, base 016a183: critique pass 56's new finding cleared the 3.0 bar — fixed this tick)
 
 ## Top 5 findings (scored)
 
-Pass 187's reconfirmed set holds unchanged across passes 188-243 too: no fix shipped against any
-of these rows since, and no new signal arrived this tick (march's own triage gate ran clear this
-tick — 0 unlabeled, 0 `loop:do` via `gh issue list`, confirmed against this runner's ambient
-`gh auth status` session rather than the vault's `GH_TOKEN` (still unset in `.env`, same as every
-secret, per `node scripts/secrets.mjs status`); its critique gate stayed shut — 8 commits/~24h
-since pass 55's own base 7f0fcf2, short of the 12-commit/24h either-or (23h49m, just under the
-24h leg), so critique did not run this tick (pass 55 itself still finds no new findings); `node
-scripts/claims.mjs list` still names only 01.20 and 01.27 as stale claims, both still blocked on
-the same gates below; 01.28 is unclaimed and was not reclaimed this tick since pass 239's own
-reconfirmation found nothing new and no file this gap touches has changed since — its A41
-phone-check gap, mechanism shipped at commit 24068f1, confirmed unchanged this tick; 01.26/01.20/
-01.27 still blocked on the same unset vault secrets; no spec/design diff since pass 241's base
-310587e (`git log --oneline 310587e..HEAD -- spec.md design/` empty this tick too) — none fixed,
-none regressed; the five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged via
-`gh issue list`).
-March's own expand rate-limit gate stayed shut too (1 commit/~6h since pass 242's own base
-beb6369, short of the 20-commit/48h either-or) — falling
-to `/iterate`, which hands off to `/expand` itself per its own failure mode 6 since no row below
-clears the 3.0 bar and posture is bold. `pnpm verify` ran green this tick (135 e2e passed, 1
-skipped; ran as one foreground call under the 600s ceiling this time, finishing in ~4.4m for the
-e2e leg alone — no need to split into legs this tick, but the sequential-legs fallback stays
-available if a future tick's gate runs long enough to need it).
+This tick's march gates: triage clear (0 unlabeled, 0 `loop:do`, via `gh issue list` against this
+runner's ambient `gh auth status` session); critique gate shut (1 commit/same day since pass 56's
+own base 39b7df7, short of the 12-commit/24h either-or); `/next`'s picker (`node
+scripts/plan/order.mjs`) names 01.28 as the only structurally-ready chunk, but the
+`[needs-user-call]` row below already established (2026-10-30, reconfirmed every tick since) that
+its mechanism shipped at commit 24068f1 and all that remains is a phone check no cloud tick can
+perform — not re-picked; 01.26/01.20/01.27 stay blocked on the same unset vault secrets; expand's
+own rate-limit gate stayed shut too (2 commits/same day since pass 243's own base fdf4364, short
+of 20-commit/48h) — falling through to `/iterate`, which found pass 56's cache-headers row (added
+to `plan/CRITIQUE.md` after this audit's prior pass was written) scored above the 3.0 bar and
+shipped it this tick. `pnpm verify` ran green (136 e2e passed, 1 skipped, one new test added for
+this fix).
+
+### [3.6] fingerprinted static assets (`/_expo/static/*`, `/assets/*`) carried the HTML shell's no-cache policy [x]
+- category: external-critique
+- impact: 4 (LOW severity, top of the LOW band; every content-hashed JS bundle and asset — the
+  entire web bundle a CSR-only app must load before anything is interactive — paid a full
+  revalidation round trip on every repeat visit instead of reading straight from the browser's
+  disk cache; plan/CRITIQUE.md pass 56)
+- ease: 9 (two new path-scoped rules in the static `public/_headers`, the same pass-through
+  pattern the existing security-header rule already uses)
+- issue: #34
+- fixed: 2026-12-17 (/march, /iterate) — commit 8e70498: `public/_headers` gained `/_expo/static/*`
+  and `/assets/*` rules (confirmed by inspecting a fresh `pnpm build`: both directories are 100%
+  content-hashed, not just the JS bundles the critique row named) setting `Cache-Control: public,
+  max-age=31536000, immutable`; the existing `/*` rule still covers the HTML shell and any
+  non-hashed static file (favicon, og-image, apple-touch-icon). `e2e/smoke.spec.ts` gained a test
+  discovering one real hashed JS file and one real hashed asset file from the build and asserting
+  the immutable header on both, and that `/` carries no such header.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -85,22 +92,21 @@ per-route heads first).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `GH_TOKEN` —
 shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all already tracked below).
-Top score holds at 2.7, below the 3.0 actionable bar — handing off to `/expand` per iterate's own
-failure mode 6. Also reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on
-`main`, its claim is free (not claimed live elsewhere this time; not re-claimed this tick since
-pass 239's own reconfirmation found nothing new and no file this gap touches has changed since),
-and the two `plan/CANDIDATES.md` pending rows (browse-sitemap, SSR-safety) are still awaiting
-`/oversight` promotion, unchanged.
+Top score drops back to 2.7 for the next tick now that the 3.6 cache-headers row above is fixed.
+Also reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on `main`, its claim
+is free (not reclaimed this tick — nothing new since pass 239's reconfirmation), and the two
+`plan/CANDIDATES.md` pending rows (browse-sitemap, SSR-safety) are still awaiting `/oversight`
+promotion, unchanged.
 
 Cloud mode note (2026-12-17): this tick reconfirmed `which adb` finds nothing on `PATH`; `ANDROID_HOME`
-now lists `cmdline-tools`, `ndk` and `extras` alongside the earlier `platform-tools`/`build-tools`/
-`platforms`, but still ships no `emulator` package and no AVD image — so standing up a virtual
-device isn't a quick substitute either. Same standing limit as every prior cloud tick; not a
-regression to chase here.
+still lists `cmdline-tools`, `ndk`, `extras`, `platform-tools`, `build-tools` and `platforms`, but no
+`emulator` package and no AVD image — so standing up a virtual device isn't a quick substitute either.
+Same standing limit as every prior cloud tick; not a regression to chase here.
 
-`plan/CRITIQUE.md`'s 14 Pending rows were re-walked this tick too: same set as pass 187's, same
-scores (the four above plus the ten listed just above this paragraph) — no row's suggested fix
-changed shape, no row aged into a different ease estimate.
+`plan/CRITIQUE.md`'s Pending rows drop from 15 to 14 with pass 56's row moved to Done below; the
+remaining 14 (the three 2.7s and the 2.4 above, plus the ten listed just above this paragraph)
+were re-walked this tick too — no row's suggested fix changed shape, no row aged into a different
+ease estimate.
 
 ## Pending — [needs-user-call]
 
@@ -211,6 +217,18 @@ changed shape, no row aged into a different ease estimate.
   #25. Reuse issue #32's patch once a push path to `.github/workflows/*` exists, rather than re-deriving it.
 
 ## Pending — findings
+
+### [3.6] fingerprinted static assets (`/_expo/static/*`, `/assets/*`) carried the HTML shell's no-cache policy [x]
+- category: external-critique
+- impact: 4 (LOW severity, top of the LOW band; every content-hashed JS bundle and asset paid a full
+  revalidation round trip on every repeat visit instead of reading straight from the browser's disk cache;
+  plan/CRITIQUE.md pass 56)
+- ease: 9 (two new path-scoped rules in the static `public/_headers`)
+- seen: 2026-12-17 (march, cloud tick; plan/CRITIQUE.md pass 56, web-fetch)
+- issue: #34
+- fixed: 2026-12-17 (/march, /iterate) — commit 8e70498: added `/_expo/static/*` and `/assets/*` rules to
+  `public/_headers` setting `Cache-Control: public, max-age=31536000, immutable`; `e2e/smoke.spec.ts` gained
+  a test asserting the header on a real hashed JS file and a real hashed asset file, and its absence on `/`.
 
 ### [5.4] /credits, /soundtrack, /downloads, /import, /licenses, /privacy, /settings — trailing-slash variants 404 while /browse/ and /book/ don't [x]
 - category: external-critique
