@@ -1,8 +1,16 @@
 // The smoke walk: every route in the contract (plan/bearings.md) loads from the web build, renders its screen's
 // title, and logs no console error, throws no page error, fails no request and reaches no origin but localhost.
+import { readdirSync } from "node:fs";
+import path from "node:path";
+
 import { expect, test } from "@playwright/test";
 
 import { guard } from "./guard";
+
+const DIST = path.resolve(process.env.E2E_DIST ?? "dist");
+
+const walk = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 
 // An empty library (a fresh browser holds no books), and a book id this device does not have: a clear
 // not-found state with a way back, not a crash.
@@ -113,6 +121,23 @@ test("every route carries the baseline security headers", async ({ request }) =>
     expect(res.headers()["strict-transport-security"]).toContain("max-age=");
     expect(res.headers()["permissions-policy"]).toContain("microphone=()");
   }
+});
+
+// Fingerprinted static assets carry a content hash in their filename, so they are immutable for their whole
+// life (plan/CRITIQUE.md pass 56, the shared-no-cache finding): they should skip revalidation entirely,
+// unlike the HTML shell, which has no hash and must always revalidate.
+test("fingerprinted static assets are cached as immutable; the HTML shell is not", async ({ request }) => {
+  const jsFile = walk(path.join(DIST, "_expo", "static", "js", "web")).find((f) => f.endsWith(".js"));
+  const assetFile = walk(path.join(DIST, "assets")).find((f) => /\.(wav|ttf|png)$/.test(f));
+  expect(jsFile).toBeTruthy();
+  expect(assetFile).toBeTruthy();
+  for (const file of [jsFile!, assetFile!]) {
+    const url = "/" + path.relative(DIST, file).split(path.sep).join("/");
+    const res = await request.get(url);
+    expect(res.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
+  }
+  const home = await request.get("/");
+  expect(home.headers()["cache-control"]).not.toContain("immutable");
 });
 
 // Every route's static shell carries a real summary, not just the bare app name (plan/CRITIQUE.md pass 1, the
