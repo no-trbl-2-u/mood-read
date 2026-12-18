@@ -5,13 +5,13 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-18 (iterate pass 246, base 64872d6: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-18 (iterate pass 247, base 3f27d32: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed: triage clear (`gh issue list`
 against this runner's ambient `gh auth status` session — 0 unlabeled, 0 `loop:do`); critique gate
-shut (5 commits/~14h8m since pass 56's own base 39b7df7, short of the 12-commit/24h either-or);
+shut (7 commits/~18h since pass 56's own base 39b7df7, short of the 12-commit/24h either-or);
 `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
 chunk, but the `[needs-user-call]` row below (established 2026-10-30, reconfirmed every tick
 since) already covers it: its mechanism shipped at commit 24068f1 and all that remains is a phone
@@ -19,9 +19,9 @@ check no cloud tick can perform (`which adb` empty on `PATH`; `ANDROID_HOME` lis
 `cmdline-tools`/`ndk`/`extras`/`platform-tools`/`build-tools`/`platforms` but no `emulator`
 package and no `~/.android/avd` — same standing limit, not a regression) — not re-picked;
 01.26/01.20/01.27 still blocked on the same unset vault secrets (`node scripts/secrets.mjs
-status` — 0/14 set); expand's own rate-limit gate stayed shut too (0 commits/~1h53m since pass
-244's own base, landed at this very commit, short of 20-commit/48h); no spec/design diff since
-pass 244's base 016a183 (`git log --oneline 016a183..HEAD -- spec.md design/` empty); the same
+status` — 0/14 set); expand's own rate-limit gate stayed shut too (1 commit/~2h since pass
+245's own base 9e6f659, short of 20-commit/48h); no spec/design diff since pass 245's base
+64872d6 (`git log --oneline 64872d6..HEAD -- spec.md design/` empty); the same
 five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged. No row below clears the
 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold).
 `pnpm verify` ran green (136 passed, 1 skipped; no code change this tick, run to confirm nothing
