@@ -5,25 +5,25 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-18 (iterate pass 248, base 4d91fad: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-18 (iterate pass 249, base 87f02d3: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed: triage clear (`gh issue list`
 against this runner's ambient `gh auth status` session — 0 unlabeled, 0 `loop:do`); critique gate
-shut (9 commits/~22h since pass 56's own base 39b7df7, short of the 12-commit/24h either-or);
+shut (11 commits/~22h since pass 56's own base 39b7df7, short of the 12-commit/24h either-or);
 `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
 chunk, but the `[needs-user-call]` row below (established 2026-10-30, reconfirmed every tick
 since) already covers it: its mechanism shipped at commit 24068f1 and all that remains is a phone
-check no cloud tick can perform — not re-picked; 01.26/01.20/01.27 still blocked on the same
-unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set); expand's own rate-limit gate
-stayed shut too (1 commit/~4h since pass 246's own base b0eb734, short of 20-commit/48h); no
-spec/design diff since pass 246's base (`git log --oneline b0eb734..HEAD -- spec.md design/`
-empty); the same five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged
-(`gh issue list` re-checked this tick, identical labels to pass 247). No row below clears the
-3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold).
-`pnpm verify` ran green (136 passed, 1 skipped; no code change this tick, run to confirm nothing
-regressed before handing off).
+check no cloud tick can perform (`which adb` empty, `ANDROID_HOME` still ships no `emulator`
+package and no AVD image) — not re-picked; 01.26/01.20/01.27 still blocked on the same unset
+vault secrets (`node scripts/secrets.mjs status` — 0/14 set); expand's own rate-limit gate stayed
+shut too (0 commits/~0h since pass 247's own base 87f02d3, short of 20-commit/48h); no spec/design
+diff since pass 247's base (`git log --oneline 77ddbf2..HEAD -- spec.md design/` empty); the same
+five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged (`gh issue list` re-checked
+this tick, identical labels to pass 248). No row below clears the 3.0 bar, so this falls through
+to `/expand` per iterate's own failure mode 6 (posture: bold). `pnpm verify` ran green (136 passed,
+1 skipped; no code change this tick, run to confirm nothing regressed before handing off).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
