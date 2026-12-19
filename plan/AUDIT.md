@@ -5,28 +5,31 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-19 (iterate pass 254, base c754b27: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-19 (iterate pass 255, base 9fcac38: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed: triage clear (`gh issue list`
 against this runner's ambient `gh auth status` session — 0 unlabeled, 0 `loop:do`); critique gate
-shut (9 commits/~22h since pass 57's own base d56f7b9, short of the 12-commit/24h either-or);
+shut (2 commits/~10h since pass 58's own base 0dca9b9, short of the 12-commit/24h either-or);
 `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
-chunk, but the `[needs-user-call]` row below (established 2026-10-30, reconfirmed every tick
-since) already covers it: its mechanism shipped at commit 24068f1 and all that remains is a phone
-check no cloud tick can perform (`which adb` empty, `ANDROID_HOME` still ships no `emulator`
-package and no AVD image) — claimed and released again this tick, not re-picked; 01.26/01.20/01.27
-still blocked on the same unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set);
-expand's own rate-limit gate stayed shut too (1 commit/~4h since pass 252's own base 9fb05c5,
-short of 20-commit/48h); no app code changed since pass 253 (`git diff --stat 4d3b071..HEAD`
-touches only `plan/AUDIT.md` and `plan/CANDIDATES.md` metadata); the same five tracked issues
-(#11/#25/#29/#30/#32) all still open and unchanged (`gh issue list` re-checked this tick,
-identical labels to pass 253); critique's 14 Pending rows unchanged (pass 57 shipped no findings).
-No row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode
-6 (posture: bold). `pnpm verify` ran green this tick, each leg run foreground in sequence (plan-check,
-secrets scan, typecheck, lint, 573 unit tests, 170 proxy tests, build, 136 e2e passed/1 skipped) — no
-code change this tick, run to confirm nothing regressed before handing off.
+chunk; this tick claimed it (`node scripts/claims.mjs claim 01.28`), re-confirmed the same phone
+check block (`which adb` empty, `ANDROID_HOME` still ships no `emulator` package and no AVD under
+`~/.android/avd`) and released it again (`node scripts/claims.mjs release 01.28`) rather than
+half-building against it — same mechanism (commit 24068f1) and same `[needs-user-call]` row below
+(established 2026-10-30, reconfirmed every tick since); 01.26/01.20/01.27 still blocked on the
+same unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set); expand's own rate-limit
+gate stayed shut too (1 commit/~6h since pass 254's own base 6a860d7, short of 20-commit/48h); no
+app code changed since pass 254 (only `plan/AUDIT.md` and `plan/CANDIDATES.md` metadata moved); the
+same five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged (`gh issue list`
+re-checked this tick, identical labels to pass 254); critique's 14 Pending rows unchanged (pass 58
+shipped no findings). No row below clears the 3.0 bar, so this falls through to `/expand` per
+iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather than chained
+into an actual expand run in the same tick, since cloud mode ships at most one commit per tick and
+march's own Step 3c already found the expand gate shut moments earlier. `pnpm verify` ran green
+this tick, each leg run foreground in sequence (plan-check, secrets scan, typecheck, lint, unit
+tests, proxy tests, build, e2e) — no code change this tick, run to confirm nothing regressed
+before handing off.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
