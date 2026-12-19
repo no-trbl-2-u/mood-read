@@ -5,26 +5,28 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-19 (iterate pass 253, base 4d3b071: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-19 (iterate pass 254, base c754b27: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed: triage clear (`gh issue list`
 against this runner's ambient `gh auth status` session — 0 unlabeled, 0 `loop:do`); critique gate
-shut (7 commits/~18h since pass 57's own base d56f7b9, short of the 12-commit/24h either-or);
+shut (9 commits/~22h since pass 57's own base d56f7b9, short of the 12-commit/24h either-or);
 `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
 chunk, but the `[needs-user-call]` row below (established 2026-10-30, reconfirmed every tick
 since) already covers it: its mechanism shipped at commit 24068f1 and all that remains is a phone
 check no cloud tick can perform (`which adb` empty, `ANDROID_HOME` still ships no `emulator`
-package and no AVD image) — not re-picked; 01.26/01.20/01.27 still blocked on the same unset vault
-secrets (`node scripts/secrets.mjs status` — 0/14 set); expand's own rate-limit gate stayed shut
-too (0 commits/~2h since pass 251's own base, this very commit, short of 20-commit/48h); no app
-code changed since pass 251 (`git diff --stat 5de18d8..HEAD` touches only `plan/CANDIDATES.md`
-metadata); the same five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged
-(`gh issue list` re-checked this tick, identical labels to pass 252); critique's 14 Pending rows
-unchanged (pass 57 shipped no findings). No row below clears the 3.0 bar, so this falls through to
-`/expand` per iterate's own failure mode 6 (posture: bold). `pnpm verify` ran green (136 passed, 1
-skipped; no code change this tick, run to confirm nothing regressed before handing off).
+package and no AVD image) — claimed and released again this tick, not re-picked; 01.26/01.20/01.27
+still blocked on the same unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set);
+expand's own rate-limit gate stayed shut too (1 commit/~4h since pass 252's own base 9fb05c5,
+short of 20-commit/48h); no app code changed since pass 253 (`git diff --stat 4d3b071..HEAD`
+touches only `plan/AUDIT.md` and `plan/CANDIDATES.md` metadata); the same five tracked issues
+(#11/#25/#29/#30/#32) all still open and unchanged (`gh issue list` re-checked this tick,
+identical labels to pass 253); critique's 14 Pending rows unchanged (pass 57 shipped no findings).
+No row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode
+6 (posture: bold). `pnpm verify` ran green this tick, each leg run foreground in sequence (plan-check,
+secrets scan, typecheck, lint, 573 unit tests, 170 proxy tests, build, 136 e2e passed/1 skipped) — no
+code change this tick, run to confirm nothing regressed before handing off.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -80,8 +82,9 @@ per-route heads first).
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `gh auth status`
 session — shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all already
 tracked below). Top stays 2.7, unchanged since pass 56's cache-headers row cleared the bar. Also
-reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on `main`, its claim is
-free (not reclaimed this tick — nothing new since pass 239's reconfirmation), and the two
+reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on `main`; this tick's
+`/next top` dispatch claimed 01.28, confirmed the same phone-check block (no `adb`, no emulator
+image) and released the claim again rather than half-building against it, and the two
 `plan/CANDIDATES.md` pending rows (browse-sitemap, SSR-safety) are still awaiting `/oversight`
 promotion, unchanged.
 
