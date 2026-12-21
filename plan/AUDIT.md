@@ -5,35 +5,36 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-21 (iterate pass 268, base acc1e21: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-21 (iterate pass 269, base 63e8cc7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed, each check re-run this tick rather
 than carried over: triage clear (`gh issue list` against this runner's ambient `gh auth status`
 session — 0 unlabeled, 0 `loop:do`; the full open-issue list was also re-pulled directly this tick
-and every one of the five already carries a label, identical to pass 267); critique gate shut (8
-commits/~22h since pass 59's own base 0f07714, short of the 12-commit/24h either-or); `/next`'s
-picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk; this
-tick claimed it (`node scripts/claims.mjs claim 01.28`), re-confirmed the same phone check block
-(`which adb` exits 1, `ANDROID_HOME` still ships no `emulator` package and no AVD under
+and every one of the five already carries a label, identical to pass 268); critique gate shut (9
+commits/~24h since pass 59's own base 0f07714, short of the 12-commit/24h either-or — the hour side
+sits right at the line but the commit side is clearly short, so the gate reads shut either way);
+`/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
+chunk; this tick claimed it (`node scripts/claims.mjs claim 01.28`), re-confirmed the same phone
+check block (`which adb` exits 1, `ANDROID_HOME` still ships no `emulator` package and no AVD under
 `~/.android/avd`) and released it again (`node scripts/claims.mjs release 01.28`) rather than
 half-building against it — same mechanism (commit 24068f1, confirmed still an ancestor of HEAD) and
 same `[needs-user-call]` row below (established 2026-10-30, reconfirmed every tick since);
 01.26/01.20/01.27 still blocked on the same unset vault secrets (`node scripts/secrets.mjs status` —
-0/14 set); expand's own rate-limit gate stayed shut too (15 commits/~42h since pass 254's own base
+0/14 set); expand's own rate-limit gate stayed shut too (16 commits/~44h since pass 254's own base
 6a860d7, short of 20-commit/48h); no app code changed since pass 254 (confirmed `8e70498`, the last
 commit touching `src/`/`proxy/`/`public/`/`app.json`, is still an ancestor of pass 254's base —
-only `plan/AUDIT.md` and `plan/CRITIQUE.md` metadata moved across passes 255-267); live checks
+only `plan/AUDIT.md` and `plan/CRITIQUE.md` metadata moved across passes 255-268); live checks
 re-run directly against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm the
 top two rows unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json`
 still 200s with the same inert body; the same five tracked issues (#11/#25/#29/#30/#32) all still
-open and unchanged (re-pulled this tick, identical labels to pass 267); critique's 14 Pending rows
+open and unchanged (re-pulled this tick, identical labels to pass 268); critique's 14 Pending rows
 unchanged (pass 59 shipped no findings; re-counted this tick by walking `## Pending`, not assumed
 from the prior pass's number). No row below clears the 3.0 bar, so this falls through to `/expand`
 per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather than chained
 into an actual expand run in the same tick, since cloud mode ships at most one commit per tick and
-march's own Step 3c already found the expand gate shut moments earlier (same as the nine prior ticks
+march's own Step 3c already found the expand gate shut moments earlier (same as the ten prior ticks
 since pass 254). `pnpm verify` ran green this tick, each leg run foreground (plan-check, secrets
 scan, typecheck, lint, unit and proxy tests, build, e2e — 136 passed, 1 skipped) — no code change
 beyond this plan file this tick, run to confirm nothing regressed before handing off.
@@ -91,7 +92,7 @@ per-route heads first).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `gh auth status`
 session — shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all already
-tracked below, identical labels to pass 267). Top stays 2.7, unchanged since pass 56's
+tracked below, identical labels to pass 268). Top stays 2.7, unchanged since pass 56's
 cache-headers row cleared the bar. Also
 reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on `main`; this tick's
 `/next top` dispatch claimed 01.28, confirmed the same phone-check block (no `adb`, no emulator
