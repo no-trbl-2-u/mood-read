@@ -5,14 +5,14 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-20 (iterate pass 263, base b1e0997: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-21 (iterate pass 264, base 54a39b7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed, each check re-run this tick rather
 than carried over: triage clear (`gh issue list` against this runner's ambient `gh auth status`
 session — 0 unlabeled, 0 `loop:do`; the full open-issue list was also re-pulled directly this tick
-and every one of the five already carries a label); critique gate shut (3 commits/~8h since pass
+and every one of the five already carries a label); critique gate shut (4 commits/~12h since pass
 59's own base 0f07714, short of the 12-commit/24h either-or); `/next`'s picker (`node
 scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk; this tick claimed
 it (`node scripts/claims.mjs claim 01.28`), re-confirmed the same phone check block (`which adb`
@@ -21,10 +21,10 @@ released it again (`node scripts/claims.mjs release 01.28`) rather than half-bui
 same mechanism (commit 24068f1, confirmed still an ancestor of HEAD) and same `[needs-user-call]`
 row below (established 2026-10-30, reconfirmed every tick since); 01.26/01.20/01.27 still blocked
 on the same unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set); expand's own
-rate-limit gate stayed shut too (10 commits/~28h since pass 254's own base 6a860d7, short of
+rate-limit gate stayed shut too (11 commits/~32h since pass 254's own base 6a860d7, short of
 20-commit/48h); no app code changed since pass 254 (only `plan/AUDIT.md` and `plan/CRITIQUE.md`
-metadata moved across passes 255-262); the same five tracked issues (#11/#25/#29/#30/#32) all still
-open and unchanged (re-pulled this tick, identical labels to pass 262); critique's 14 Pending rows
+metadata moved across passes 255-263); the same five tracked issues (#11/#25/#29/#30/#32) all still
+open and unchanged (re-pulled this tick, identical labels to pass 263); critique's 14 Pending rows
 unchanged (pass 59 shipped no findings; re-counted this tick by walking `## Pending`, not assumed
 from the prior pass's number). No row below clears the 3.0 bar, so this falls through to `/expand`
 per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather than chained
@@ -87,7 +87,7 @@ per-route heads first).
 
 No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `gh auth status`
 session — shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all already
-tracked below, identical labels to pass 262). Top stays 2.7, unchanged since pass 56's
+tracked below, identical labels to pass 263). Top stays 2.7, unchanged since pass 56's
 cache-headers row cleared the bar. Also
 reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on `main`; this tick's
 `/next top` dispatch claimed 01.28, confirmed the same phone-check block (no `adb`, no emulator
@@ -101,7 +101,7 @@ Cloud mode secrets note (re-checked this tick): `node scripts/secrets.mjs status
 despite the vault read showing `GH_TOKEN` as "missing" — the ambient session token and the vault
 entry are different things; this is expected, not a regression.
 
-Cloud mode note (2026-12-20, re-checked this tick too): `which adb` finds nothing on `PATH`;
+Cloud mode note (2026-12-21, re-checked this tick too): `which adb` finds nothing on `PATH`;
 `ANDROID_HOME` still lists `cmdline-tools`, `ndk`, `extras`, `platform-tools`, `build-tools` and
 `platforms`, but no `emulator` package and no AVD image — so standing up a virtual device isn't a
 quick substitute either. Same standing limit as every prior cloud tick; not a regression to chase
