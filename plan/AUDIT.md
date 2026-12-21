@@ -5,38 +5,39 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-21 (iterate pass 270, base 248651f: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-21 (iterate pass 271, base 0c7bcd1: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed, each check re-run this tick rather
 than carried over: triage clear (`gh issue list` against this runner's ambient `gh auth status`
 session — 0 unlabeled, 0 `loop:do`; the full open-issue list was also re-pulled directly this tick
-and every one of the five already carries a label, identical to pass 269); critique gate shut (1
-commit/~4h since pass 60's own base 56a3557, well short of the 12-commit/24h either-or — pass 60
-itself (`248651f`, this tick's base) landed with no new findings); `/next`'s picker (`node
-scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk; this tick claimed
-it (`node scripts/claims.mjs claim 01.28`), re-confirmed the same phone check block (`which adb`
-exits 1, `ANDROID_HOME` still ships no `emulator` package and no AVD under `~/.android/avd`) and
-released it again (`node scripts/claims.mjs release 01.28`) rather than half-building against it —
-same mechanism (commit 24068f1, confirmed still an ancestor of HEAD) and same `[needs-user-call]`
-row below (established 2026-10-30, reconfirmed every tick since); 01.26/01.20/01.27 still blocked
-on the same unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set); expand's own
-rate-limit gate stayed shut too (18 commits/~48h since pass 254's own base 6a860d7 — both sides sit
-right at the line but neither clears it, so the gate reads shut either way); no app code changed
-since pass 254 (confirmed `8e70498`, the last commit touching `src/`/`proxy/`/`public/`/`app.json`,
-is still the most recent such commit — only `plan/AUDIT.md` and `plan/CRITIQUE.md` metadata moved
-across passes 255-269); live checks re-run directly against `mood-read.pages.dev` this tick (not
-assumed from a prior pass) confirm the top two rows unchanged: `robots.txt` still two lines with no
-`Sitemap:` directive, `/metadata.json` still 200s with the same inert body; the same five tracked
-issues (#11/#25/#29/#30/#32) all still open and unchanged (re-pulled this tick, identical labels to
-pass 269); critique's 14 Pending rows unchanged (pass 60 shipped no findings; re-counted this tick
-by walking `## Pending`, not assumed from the prior pass's number); the two `plan/CANDIDATES.md`
-Pending rows also unchanged, still awaiting `/oversight` promotion. No row below clears the 3.0 bar,
-so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold) — noted as this
-tick's decision rather than chained into an actual expand run in the same tick, since cloud mode
-ships at most one commit per tick and march's own Step 3c already found the expand gate shut
-moments earlier (same as the eleven prior ticks since pass 254). `pnpm verify` ran green this tick,
+and every one of the five already carries a label, identical to pass 270); critique gate shut (3
+commits since pass 60's own base 56a3557 — `248651f`, `bc76a44`, `0c7bcd1` — same day, well short
+of the 12-commit/24h either-or; pass 60 itself landed with no new findings); `/next`'s picker
+(`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk; this tick
+claimed it (`node scripts/claims.mjs claim 01.28`), re-confirmed the same phone check block (`which
+adb` exits 1, `ANDROID_HOME` still ships no `emulator` package and no AVD under `~/.android/avd`)
+and released it again (`node scripts/claims.mjs release 01.28`) rather than half-building against
+it — same mechanism (commit 24068f1, confirmed still an ancestor of HEAD) and same
+`[needs-user-call]` row below (established 2026-10-30, reconfirmed every tick since); 01.26/01.20/
+01.27 still blocked on the same unset vault secrets (`node scripts/secrets.mjs status` — 0/14 set,
+the ask already filed and tracked below); expand's own rate-limit gate stayed shut too (1 commit/
+same day since pass 255's own base bc76a44, nowhere near the 20-commit/48h either-or — pass 255
+itself, `0c7bcd1`, landed with no new candidates); no app code changed since pass 254 (confirmed
+`8e70498`, the last commit touching `src/`/`proxy/`/`public/`/`app.json`, is still the most recent
+such commit — only plan files moved across passes 255-270); live checks re-run directly against
+`mood-read.pages.dev` this tick (not assumed from a prior pass) confirm the top rows unchanged:
+`robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json` still 200s with the
+same inert body, `/sitemap.xml` still 9 bare `<loc>` entries, `favicon.ico` still 14510 bytes; the
+same five tracked issues (#11/#25/#29/#30/#32) all still open and unchanged (re-pulled this tick,
+identical labels to pass 270); critique's 14 Pending rows unchanged (re-counted this tick by
+walking `## Pending`, not assumed from the prior pass's number); the two `plan/CANDIDATES.md`
+Pending rows also unchanged, still awaiting `/oversight` promotion. No row below clears the 3.0
+bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold) — noted as
+this tick's decision rather than chained into an actual expand run in the same tick, since cloud
+mode ships at most one commit per tick and march's own Step 3c already found the expand gate shut
+moments earlier (same reasoning as pass 270, one tick prior). `pnpm verify` ran green this tick,
 each leg run foreground (plan-check, secrets scan, typecheck, lint, unit and proxy tests, build,
 e2e — 136 passed, 1 skipped) — no code change beyond this plan file this tick, run to confirm
 nothing regressed before handing off.
@@ -92,31 +93,12 @@ impact 6/ease 2 — needs the SSR-safety pass `plan/CANDIDATES.md`'s other candi
 blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease 2 — needs
 per-route heads first).
 
-No new `[user-issue #N]` rows this tick (`gh issue list` — this runner's ambient `gh auth status`
-session — shows 0 unlabeled, 0 `loop:do`; issues #11/#25/#29/#30/#32 unchanged, all already
-tracked below, identical labels to pass 269). Top stays 2.7, unchanged since pass 56's
-cache-headers row cleared the bar. Also
-reconfirmed this tick: 01.28's mechanism (commit 24068f1) is unchanged on `main`; this tick's
-`/next top` dispatch claimed 01.28, confirmed the same phone-check block (no `adb`, no emulator
-image) and released the claim again rather than half-building against it, and the two
-`plan/CANDIDATES.md` pending rows (browse-sitemap, SSR-safety) are still awaiting `/oversight`
-promotion, unchanged.
-
-Cloud mode secrets note (re-checked this tick): `node scripts/secrets.mjs status` still reports
-14 declared, 0 set (the vault is empty in this checkout). `gh auth status` shows a live
-`GH_TOKEN` (the Actions-provided token), which is how triage's `gh issue list` calls above work
-despite the vault read showing `GH_TOKEN` as "missing" — the ambient session token and the vault
-entry are different things; this is expected, not a regression.
-
-Cloud mode note (2026-12-21, re-checked this tick too): `which adb` finds nothing on `PATH`;
-`ANDROID_HOME` still lists `cmdline-tools`, `ndk`, `extras`, `platform-tools`, `build-tools` and
-`platforms`, but no `emulator` package and no AVD image — so standing up a virtual device isn't a
-quick substitute either. Same standing limit as every prior cloud tick; not a regression to chase
-here.
-
-`plan/CRITIQUE.md`'s Pending rows stay at 14 this tick (nothing fixed, nothing new filed); all 14
-(the three 2.7s and the 2.4 above, plus the ten listed just above this paragraph) were re-walked
-this tick too — no row's suggested fix changed shape, no row aged into a different ease estimate.
+Top stays 2.7, unchanged since pass 56's cache-headers row cleared the bar. `gh auth status`
+shows a live `GH_TOKEN` (the Actions-provided token), which is how the triage `gh issue list`
+calls above work despite the vault read (`node scripts/secrets.mjs status`) showing `GH_TOKEN` as
+"missing" — the ambient session token and the vault entry are different things; this is expected,
+not a regression. Same standing Android-tooling limit as every prior cloud tick (no `adb`, no
+`emulator` package, no AVD image under `~/.android/avd`); not a regression to chase here.
 
 ## Pending — [needs-user-call]
 
