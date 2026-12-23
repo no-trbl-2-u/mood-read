@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-23 (iterate pass 287, base dd894a0: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-23 (iterate pass 288, base ed858fb: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -14,36 +14,36 @@ than carried over: triage clear (`gh auth status` shows the ambient Actions-prov
 works even though the vault's own copy still reads "missing" — `node scripts/secrets.mjs status`
 shows 0/14 set, same as every prior cloud tick; `gh issue list` against the live token — 0
 unlabeled, 0 `loop:do`; the full open-issue list was re-pulled directly and every one of the five
-(#11/#25/#29/#30/#32) still carries the same label set as pass 286); critique gate shut (9 commits
-since pass 61's own base 1d30f5f — short of 12, and ~21h52m elapsed — short of 24h; pass 61
-itself, commit 00b22c8, landed with no new findings); `/next`'s picker (`node
-scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — claimed and
-released it again this tick (the same `[needs-user-call]` row below, established 2026-10-30,
-reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor
-of HEAD via `git merge-base --is-ancestor`, and A41's phone check still needs a real device nobody
-has in this cloud checkout); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14
-set, the ask already filed and tracked below); expand's own rate-limit gate stayed shut too (18
-commits since pass 255's own base bc76a44, ~41h53m elapsed — nowhere near the 20-commit/48h
-either-or; pass 255 itself, `0c7bcd1`, landed with no new candidates); no app code changed since
-pass 254 (confirmed `8e70498`, the last commit touching `src/`/`proxy/`/`public/`/`app.json`, is
-still the most recent such commit — only plan files moved across passes 255-286); live checks
-re-run directly against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm
-the top rows unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json`
-still 200s with the same inert body, `/sitemap.xml` still 9 bare `<loc>` entries; critique's 14
-Pending rows unchanged (re-counted this tick by walking `## Pending`, not assumed from the prior
-pass's number); the two `plan/CANDIDATES.md` Pending rows also unchanged, still awaiting
-`/oversight` promotion. No row below clears the 3.0 bar, so this falls through to `/expand` per
-iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather than chained
-into an actual expand run in the same tick, since cloud mode ships at most one commit per tick and
-march's own Step 3c already found the expand gate shut moments earlier (same reasoning as pass
-286, one tick prior). The expand gate is close to opening on the commit count alone (18 of the 20
-needed, and these no-op audit ticks add one commit each) — expect it to clear within the next few
-ticks even if the 48h clock does not win first. `pnpm verify` ran green this tick, each leg run as
-its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`, `lint`, `test:run`,
-`test:proxy`, `build`, `e2e`) rather than one `pnpm verify` call, since the harness's default 120s
-foreground timeout auto-backgrounds a single long-running call and the gate may never be
-backgrounded; confirming nothing regressed before handing off — no code change beyond this plan
-file this tick.
+(#11/#25/#29/#30/#32) still carries the same label set as pass 287); critique gate shut (10 commits
+since pass 61's own base 1d30f5f — short of 12, and ~23h56m elapsed — short of 24h, both now within
+a tick or two of opening; pass 61 itself, commit 00b22c8, landed with no new findings); `/next`'s
+picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk —
+claimed and released it again this tick (the same `[needs-user-call]` row below, established
+2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still
+an ancestor of HEAD via `git merge-base --is-ancestor`, and A41's phone check still needs a real
+device nobody has in this cloud checkout — no `adb`, no `emulator` package, no AVD image); 01.26/
+01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already filed and
+tracked below); expand's own rate-limit gate stayed shut too (19 commits since pass 255's own base
+bc76a44, ~43h56m elapsed — one commit short of the 20-commit side and about 4h short of the 48h
+side; pass 255 itself, `0c7bcd1`, landed with no new candidates); no app code changed since pass
+254 (confirmed `8e70498`, the last commit touching `src/`/`proxy/`/`public/`/`app.json`, is still
+the most recent such commit — only plan files moved across passes 255-287); live checks re-run
+directly against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm the top
+rows unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json` still
+200s with the same inert body, `/sitemap.xml` still 9 bare `<loc>` entries; critique's 14 Pending
+rows unchanged (re-counted this tick by walking `## Pending`, not assumed from the prior pass's
+number); the two `plan/CANDIDATES.md` Pending rows also unchanged, still awaiting `/oversight`
+promotion. No row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own
+failure mode 6 (posture: bold) — noted as this tick's decision rather than chained into an actual
+expand run in the same tick, since cloud mode ships at most one commit per tick and march's own
+Step 3c already found the expand gate shut moments earlier (same reasoning as pass 287, one tick
+prior). Both the critique and expand gates are now within a tick or two of opening on either the
+commit count or the clock — expect one or both to clear soon. `pnpm verify` ran green this tick,
+each leg run as its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`,
+`lint`, `test:run`, `test:proxy`, `build`, `e2e`) rather than one `pnpm verify` call, since the
+harness's default 120s foreground timeout auto-backgrounds a single long-running call and the gate
+may never be backgrounded; confirming nothing regressed before handing off — no code change beyond
+this plan file this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
