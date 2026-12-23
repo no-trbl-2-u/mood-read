@@ -5,28 +5,29 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-23 (iterate pass 285, base 73862bb: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-23 (iterate pass 286, base 08dd3f0: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Confirmed fresh rather than assumed, each check re-run this tick rather
-than carried over: triage clear (the ambient Actions-provided `GH_TOKEN` works even though the
-vault's own copy still reads "missing" — `node scripts/secrets.mjs status` shows 0/14 set, same as
-every prior cloud tick; `gh issue list` against the live token — 0 unlabeled, 0 `loop:do`; the full
-open-issue list was re-pulled directly and every one of the five (#11/#25/#29/#30/#32) still
-carries the same label set as pass 284); critique gate shut (7 commits since pass 61's own base
-1d30f5f — short of 12, and ~18h02m elapsed — short of 24h; pass 61 itself, commit 00b22c8, landed
-with no new findings); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the
-only structurally-ready chunk — march's own Step 3a claimed and released it again this tick (the
-same `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the
-mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check
-still needs a real device nobody has in this cloud checkout); 01.26/01.20/01.27 still blocked on
-the same unset vault secrets (0/14 set, the ask already filed and tracked below); expand's own
-rate-limit gate stayed shut too (16 commits since pass 255's own base bc76a44, ~38h03m elapsed —
-nowhere near the 20-commit/48h either-or; pass 255 itself, `0c7bcd1`, landed with no new
-candidates); no app code changed since pass 254 (confirmed `8e70498`, the last commit touching
+than carried over: triage clear (`gh auth status` shows the ambient Actions-provided `GH_TOKEN`
+works even though the vault's own copy still reads "missing" — `node scripts/secrets.mjs status`
+shows 0/14 set, same as every prior cloud tick; `gh issue list` against the live token — 0
+unlabeled, 0 `loop:do`; the full open-issue list was re-pulled directly and every one of the five
+(#11/#25/#29/#30/#32) still carries the same label set as pass 285); critique gate shut (8 commits
+since pass 61's own base 1d30f5f — short of 12, and ~19h52m elapsed — short of 24h; pass 61
+itself, commit 00b22c8, landed with no new findings); `/next`'s picker (`node
+scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — march's own Step
+3a claimed and released it again this tick (the same `[needs-user-call]` row below, established
+2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still
+an ancestor of HEAD via `git merge-base --is-ancestor`, and A41's phone check still needs a real
+device nobody has in this cloud checkout); 01.26/01.20/01.27 still blocked on the same unset vault
+secrets (0/14 set, the ask already filed and tracked below); expand's own rate-limit gate stayed
+shut too (17 commits since pass 255's own base bc76a44, ~39h54m elapsed — nowhere near the
+20-commit/48h either-or; pass 255 itself, `0c7bcd1`, landed with no new candidates); no app code
+changed since pass 254 (confirmed `8e70498`, the last commit touching
 `src/`/`proxy/`/`public/`/`app.json`, is still the most recent such commit — only plan files moved
-across passes 255-284); live checks re-run directly against `mood-read.pages.dev` this tick (not
+across passes 255-285); live checks re-run directly against `mood-read.pages.dev` this tick (not
 assumed from a prior pass) confirm the top rows unchanged: `robots.txt` still two lines with no
 `Sitemap:` directive, `/metadata.json` still 200s with the same inert body, `/sitemap.xml` still 9
 bare `<loc>` entries, `favicon.ico` still 14510 bytes; critique's 14 Pending rows unchanged
