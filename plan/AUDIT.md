@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-23 (iterate pass 283, base 965d285: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-23 (iterate pass 284, base 2d5340b: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -14,19 +14,19 @@ than carried over: triage clear (the ambient Actions-provided `GH_TOKEN` works e
 vault's own copy still reads "missing" — `node scripts/secrets.mjs status` shows 0/14 set, same as
 every prior cloud tick; `gh issue list` against the live token — 0 unlabeled, 0 `loop:do`; the full
 open-issue list was re-pulled directly and every one of the five (#11/#25/#29/#30/#32) still
-carries the same label set as pass 282); critique gate shut (5 commits since pass 61's own base
-1d30f5f — short of 12, and ~13h57m elapsed — short of 24h; pass 61 itself, commit 00b22c8, landed
+carries the same label set as pass 283); critique gate shut (6 commits since pass 61's own base
+1d30f5f — short of 12, and ~15h54m elapsed — short of 24h; pass 61 itself, commit 00b22c8, landed
 with no new findings); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the
 only structurally-ready chunk — march's own Step 3a claimed and released it again this tick (the
 same `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the
 mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check
 still needs a real device nobody has in this cloud checkout); 01.26/01.20/01.27 still blocked on
 the same unset vault secrets (0/14 set, the ask already filed and tracked below); expand's own
-rate-limit gate stayed shut too (14 commits since pass 255's own base bc76a44, ~33h58m elapsed —
+rate-limit gate stayed shut too (15 commits since pass 255's own base bc76a44, ~35h53m elapsed —
 nowhere near the 20-commit/48h either-or; pass 255 itself, `0c7bcd1`, landed with no new
 candidates); no app code changed since pass 254 (confirmed `8e70498`, the last commit touching
 `src/`/`proxy/`/`public/`/`app.json`, is still the most recent such commit — only plan files moved
-across passes 255-282); live checks re-run directly against `mood-read.pages.dev` this tick (not
+across passes 255-283); live checks re-run directly against `mood-read.pages.dev` this tick (not
 assumed from a prior pass) confirm the top rows unchanged: `robots.txt` still two lines with no
 `Sitemap:` directive, `/metadata.json` still 200s with the same inert body, `/sitemap.xml` still 9
 bare `<loc>` entries, `favicon.ico` still 14510 bytes; critique's 14 Pending rows unchanged
@@ -35,7 +35,7 @@ bare `<loc>` entries, `favicon.ico` still 14510 bytes; critique's 14 Pending row
 below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
 (posture: bold) — noted as this tick's decision rather than chained into an actual expand run in
 the same tick, since cloud mode ships at most one commit per tick and march's own Step 3c already
-found the expand gate shut moments earlier (same reasoning as pass 282, one tick prior). `pnpm
+found the expand gate shut moments earlier (same reasoning as pass 283, one tick prior). `pnpm
 verify` ran green this tick, each leg run as its own sequential foreground call (`plan:check`,
 `secrets:scan`, `typecheck`, `lint`, `test:run` 573 passed, `test:proxy` 170 passed, `build`, `e2e`
 136 passed/1 skipped) rather than one `pnpm verify` call, since the harness's default 120s
