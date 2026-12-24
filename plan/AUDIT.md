@@ -5,46 +5,32 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-24 (iterate pass 297, base 5bea338: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-24 (iterate pass 298, base cf5f027: shipped [3.6] the shared og/twitter/meta description, top score 3.6 — above the 3.0 bar)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick. Confirmed fresh rather than assumed, each check re-run this tick rather
-than carried over: triage clear (`gh auth status` shows the ambient Actions-provided `GH_TOKEN`
-works even though the vault's own copy still reads "missing" — `node scripts/secrets.mjs status`
-shows 0/14 set, same as every prior cloud tick; `gh issue list` against the live token — 0
-unlabeled, 0 `loop:do`, and the five open issues (#11/#25/#29/#30/#32) re-pulled with their labels
-still carry the same sets as pass 296); both rate-limited gates stay shut this tick — critique pass 62 (base
-fcee8e2, landed 52889a2) and expand pass 256 (base 52889a2, landed 32b52a5) are still the latest
-passes, so critique's gate is 10 commits since fcee8e2, ~24h elapsed (short of both 12 commits and
-24h) and expand's gate is 9 commits since 52889a2, ~22h elapsed (short of both 20 commits and 48h);
-`/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
-chunk — claimed and released it again this tick (the same `[needs-user-call]` row below,
-established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1,
-confirmed still an ancestor of HEAD via `git merge-base --is-ancestor`, and A41's phone check still
-needs a real device this cloud checkout doesn't have — reconfirmed this tick: no `adb` on `PATH`
-(present but unlinked under the Android SDK's `platform-tools/`, which isn't on `PATH`), no
-`emulator` package under the SDK root, and `adb devices` (run directly from that path) lists none
-attached, same conclusion as every prior tick); 01.26/01.20/01.27 still blocked on the same unset
-vault secrets (0/14 set, the ask already filed and tracked below); no app code changed since pass
-254 (confirmed `8e70498`, the last commit touching `src/`/`proxy/`/`public/`/`app.json`, is still
-the most recent such commit — only plan files moved across passes 255-296); live checks re-run
-directly against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm the top
-rows unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json` still
-200s with the same inert body (`{"version":0,"bundler":"metro","fileMetadata":{}}`), `/sitemap.xml`
-still lists routes with no `<lastmod>`, and `og:url` on `/soundtrack` still hardcoded to the
-homepage; critique's 14 Pending rows unchanged (re-counted this tick by walking `## Pending`, not
-assumed from the prior pass's number); the two `plan/CANDIDATES.md` Pending rows also unchanged,
-still awaiting `/oversight` promotion. No row below clears the 3.0 bar, so this falls through to
-`/expand` per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather
-than chained into an actual expand run in the same tick, since cloud mode ships at most one commit
-per tick and march's own Step 3c already found the expand gate shut moments earlier this same
-tick. `pnpm verify` ran green this tick, each leg run as its own sequential foreground call
-(`plan:check`, `secrets:scan`, `typecheck`, `lint`, `test:run`, `test:proxy`, `build`, `e2e`)
-rather than one `pnpm verify` call, since a single call risks the harness's foreground timeout on
-the slowest legs (`build`, `e2e`) and the gate may never be backgrounded; confirming nothing
-regressed before handing off — no code change beyond this plan file this tick (573 unit tests, 170
-proxy tests, 136 e2e specs plus 1 pre-existing skip, all green).
+Triage clear this tick (0 unlabeled, 0 `loop:do`); both rate-limited gates stayed shut (critique:
+1 commit / ~3h45m since pass 63's own landing commit, short of 12 commits/24h; expand: 11 commits /
+~26h since pass 256's 52889a2, short of 20 commits/48h); `/next`'s picker still names only 01.28
+structurally ready — claimed and released again (the same `[needs-user-call]` row below: mechanism
+shipped at 24068f1, still an ancestor of HEAD, A41's phone check still has no Android device, `adb`
+or AVD in this cloud checkout). `plan/CRITIQUE.md` pass 63 (landed in cf5f027, the base this pass
+read) added 4 new LOW rows since pass 297's count, bringing Pending to 18; re-scoring all of them
+against the 10 already-known rows surfaced a new top finding above the 3.0 bar for the first time
+since pass 56, so this tick ships it instead of falling through to `/expand`.
+
+### [3.6] shared `og:description`/`twitter:description`/meta description reads as flat feature-spec copy, not Mood Read's voice (plan/CRITIQUE.md pass 63) [x]
+- category: external-critique
+- impact: 4 (LOW severity, top of the LOW band; the only prose a non-JS visitor, crawler or
+  link-unfurl preview ever sees of Mood Read, identical across every route, with none of
+  `plan/bearings.md`'s "playful and loud, labels included" voice)
+- ease: 9 (one string, set in both `app.json`'s `web.description` — which Expo's web export uses to
+  generate `<meta name="description">` — and the matching `og:`/`twitter:` tags in `public/index.html`)
+- issue: #35
+- fixed: 2026-12-24 (/march, /iterate) — commit 932035d: rewrote the shared description to "Score
+  your story, out loud. Mood Read plays your own audiobooks under a mood-matched soundscape and
+  names each chapter's fitting piece — labels included." (active verb first, mechanism sentence
+  after, no emoji); `e2e/smoke.spec.ts`'s description assertion updated to match.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -77,31 +63,40 @@ proxy tests, 136 e2e specs plus 1 pre-existing skip, all green).
 - ease: 8 (one `<lastmod>` per entry, at minimum the deploy date)
 - next: below the 3.0 actionable threshold alone
 
-Also pending, tied near the bottom: [2.4] `/sitemap.xml` mixes content pages with app-chrome
-utility screens (pass 37, impact 3/ease 8 — drop `/settings` and `/import` from the sitemap);
-[1.8] `/browse` has no crawlable path from any entry point (pass 10, impact 6/ease 3 — needs a
-build-time job enumerating prescored ids, tracked as `plan/CANDIDATES.md`'s browse-sitemap
-candidate); [1.8] capitalized path variants 404 instead of redirecting (pass 28/33, impact 6/ease 3
-— needs a Cloudflare Pages Function, not a one-line `_redirects` patch); [1.8] the `<noscript>`
-fallback is generic Expo boilerplate, not Mood Read's voice (pass 38, impact 2/ease 9 — cheap, but
-a style nit, not a functional gap, so it sits below the SEO-impact rows at a comparable score);
-[1.8] `/metadata.json` — an inert Metro/Expo build artifact ships to production at the site root
-(pass 45, impact 2/ease 9 — a one-line delete in `scripts/web-export-paths.mjs` after export; no
-listener- or crawler-facing effect today since `fileMetadata` is empty, so it sits with the
-noscript row as a hygiene nit rather than a functional gap); [1.2] `/browse/[id]` and
-`/book/[id]` return HTTP 200 for an unknown id instead of a real 404 (pass 24, impact 6/ease 2 —
-same catalog-aware-edge-function blocker); [1.2] every route's pre-hydration body is empty (pass 5,
-impact 6/ease 2 — needs the SSR-safety pass `plan/CANDIDATES.md`'s other candidate already covers);
-[1.2] `favicon.ico` is 14.5KB, large for a multi-res icon bundle (pass 37, impact 2/ease 6); [0.8]
-`<title>`/description are identical across all 9 routes (pass 38, impact 4/ease 2 — same SSG
-blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease 2 — needs
-per-route heads first).
+Also pending, tied near the bottom: [2.7] no `<meta name="theme-color">`, so mobile browser chrome
+doesn't pick up the dark brand ground (pass 63, impact 3/ease 9 — one line in `public/index.html`;
+new this tick, ties the three other 2.7s but older rows keep the tie-break); [2.4] `/sitemap.xml`
+mixes content pages with app-chrome utility screens (pass 37, impact 3/ease 8 — drop `/settings`
+and `/import` from the sitemap); [1.8] `/browse` has no crawlable path from any entry point (pass
+10, impact 6/ease 3 — needs a build-time job enumerating prescored ids, tracked as
+`plan/CANDIDATES.md`'s browse-sitemap candidate); [1.8] capitalized path variants 404 instead of
+redirecting (pass 28/33, impact 6/ease 3 — needs a Cloudflare Pages Function, not a one-line
+`_redirects` patch); [1.8] the `<noscript>` fallback is generic Expo boilerplate, not Mood Read's
+voice (pass 38, impact 2/ease 9 — cheap, but a style nit, not a functional gap, so it sits below
+the SEO-impact rows at a comparable score); [1.8] `/metadata.json` — an inert Metro/Expo build
+artifact ships to production at the site root (pass 45, impact 2/ease 9 — a one-line delete in
+`scripts/web-export-paths.mjs` after export; no listener- or crawler-facing effect today since
+`fileMetadata` is empty, so it sits with the noscript row as a hygiene nit rather than a functional
+gap); [1.5] the deployed Content-Security-Policy has exactly one directive, clickjacking-only (pass
+63, impact 3/ease 5 — new this tick; `default-src`/`script-src` need auditing against the exported
+bundle's actual resource list before extending `public/_headers`, not a blind one-liner); [1.2]
+`/browse/[id]` and `/book/[id]` return HTTP 200 for an unknown id instead of a real 404 (pass 24,
+impact 6/ease 2 — same catalog-aware-edge-function blocker); [1.2] every route's pre-hydration body
+is empty (pass 5, impact 6/ease 2 — needs the SSR-safety pass `plan/CANDIDATES.md`'s other
+candidate already covers); [1.2] `favicon.ico` is 14.5KB, large for a multi-res icon bundle (pass
+37, impact 2/ease 6); [1.2] viewport meta omits `viewport-fit=cover` (pass 63, impact 3/ease 4 —
+new this tick; shipping the meta value alone with no compensating `env(safe-area-inset-*)` padding
+in the layout risks unstyled/clipped edges on notched devices, so it isn't the one-line win it
+looks like); [0.8] `<title>`/description are identical across all 9 routes (pass 38, impact 4/ease
+2 — same SSG blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease
+2 — needs per-route heads first).
 
-Top stays 2.7, unchanged since pass 56's cache-headers row cleared the bar. The ambient
-Actions-provided `GH_TOKEN` and the vault's own entry are different things (the vault reads
-"missing" while `gh` still authenticates); this is expected, not a regression. Same standing
-Android-tooling limit as every prior cloud tick (no `adb`, no `emulator` package, no AVD image
-under `~/.android/avd`); not a regression to chase here.
+Top rises to 3.6 this tick (first finding to clear the bar since pass 56's cache-headers row); the
+next-highest unshipped rows settle back to 2.7. The ambient Actions-provided `GH_TOKEN` and the
+vault's own entry are different things (the vault reads "missing" while `gh` still authenticates);
+this is expected, not a regression. Same standing Android-tooling limit as every prior cloud tick
+(no `adb`, no `emulator` package, no AVD image under `~/.android/avd`); not a regression to chase
+here.
 
 ## Pending — [needs-user-call]
 
@@ -212,6 +207,20 @@ under `~/.android/avd`); not a regression to chase here.
   #25. Reuse issue #32's patch once a push path to `.github/workflows/*` exists, rather than re-deriving it.
 
 ## Pending — findings
+
+### [3.6] shared `og:description`/`twitter:description`/meta description reads as flat feature-spec copy, not Mood Read's voice [x]
+- category: external-critique
+- impact: 4 (LOW severity, top of the LOW band; the only prose a non-JS visitor, crawler or
+  link-unfurl preview ever sees of Mood Read, identical across every route, with none of
+  `plan/bearings.md`'s "playful and loud, labels included" voice; plan/CRITIQUE.md pass 63)
+- ease: 9 (one string, set in both `app.json`'s `web.description` and the matching `og:`/`twitter:`
+  tags in `public/index.html`)
+- seen: 2026-12-24 (march, cloud tick; plan/CRITIQUE.md pass 63, web-fetch)
+- issue: #35
+- fixed: 2026-12-24 (/march, /iterate) — commit 932035d: rewrote the shared description to "Score
+  your story, out loud. Mood Read plays your own audiobooks under a mood-matched soundscape and
+  names each chapter's fitting piece — labels included."; `e2e/smoke.spec.ts`'s description
+  assertion updated to match.
 
 ### [3.6] fingerprinted static assets (`/_expo/static/*`, `/assets/*`) carried the HTML shell's no-cache policy [x]
 - category: external-critique

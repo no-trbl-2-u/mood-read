@@ -9,26 +9,6 @@
 
 ## Pending
 
-### [LOW] shared `og:description`/`twitter:description` reads as flat feature-spec copy, not Mood Read's voice
-
-- pass: 63 (commit 6f7202a)
-- viewport: n/a (web-fetch engine, no browser tools on this runner)
-- category: voice
-- observation: because every route is a blank CSR shell pre-hydration, the shared
-  `og:description`/`twitter:description` pair is the only prose a non-JS visitor, crawler, or
-  link-unfurl preview (Slack/Discord/iMessage) ever sees of Mood Read. Its tone has no
-  exclamation, no label-forward phrasing, nothing of the "playful and loud, labels included"
-  voice `plan/bearings.md` sets for the product — it reads like a spec line.
-- evidence: `curl -s https://mood-read.pages.dev/` → `<meta name="description" content="Mood Read
-  plays your own audiobooks with an ambient soundscape under the narration, and researches each
-  chapter's emotions to name a fitting score.">`, identical `og:description`/`twitter:description`.
-  Confirmed identical on `/`, `/browse`, `/browse/allofgrace_2609_librivox`, `/soundtrack`,
-  `/downloads`.
-- suggested fix: rewrite the shared description in `public/index.html` to match the voice while
-  still saying plainly what the app does — lead with an active verb, keep the mechanism sentence
-  after it.
-- source: web-fetch
-
 ### [LOW] the deployed Content-Security-Policy has exactly one directive, clickjacking-only
 
 - pass: 63 (commit 6f7202a)
@@ -460,6 +440,14 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] shared `og:description`/`twitter:description` reads as flat feature-spec copy, not Mood Read's voice (pass 63; issue #35; addressed at 932035d)
+
+Rewrote `app.json`'s `web.description` and the matching `og:description`/`twitter:description` tags in
+`public/index.html`: "Score your story, out loud. Mood Read plays your own audiobooks under a
+mood-matched soundscape and names each chapter's fitting piece — labels included." Leads with an active
+verb and a louder hook, keeps the mechanism sentence after it, still says plainly what the app does.
+`e2e/smoke.spec.ts`'s description assertion updated to match.
 
 ### [x] [LOW] fingerprinted static assets (`/_expo/static/js/web/*.js`, and every other hashed bundle) carried the same no-cache policy as the HTML shell (pass 56; issue #34; addressed at 8e70498)
 
