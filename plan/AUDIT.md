@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-24 (iterate pass 293, base ac6755d: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-24 (iterate pass 294, base b30ecee: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -14,10 +14,10 @@ than carried over: triage clear (`gh auth status` shows the ambient Actions-prov
 works even though the vault's own copy still reads "missing" — `node scripts/secrets.mjs status`
 shows 0/14 set, same as every prior cloud tick; `gh issue list` against the live token — 0
 unlabeled, 0 `loop:do`, and the five open issues (#11/#25/#29/#30/#32) re-pulled with their labels
-still carry the same sets as pass 292); both rate-limited gates stay shut this tick — critique pass 62 (base
+still carry the same sets as pass 293); both rate-limited gates stay shut this tick — critique pass 62 (base
 fcee8e2, landed 52889a2) and expand pass 256 (base 52889a2, landed 32b52a5) are still the latest
-passes, so critique's gate is 6 commits since fcee8e2, ~16h elapsed (short of both 12 commits and
-24h) and expand's gate is 5 commits since 52889a2, ~14h elapsed (short of both 20 commits and 48h);
+passes, so critique's gate is 7 commits since fcee8e2, ~18h elapsed (short of both 12 commits and
+24h) and expand's gate is 6 commits since 52889a2, ~16h elapsed (short of both 20 commits and 48h);
 `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
 chunk — claimed and released it again this tick (the same `[needs-user-call]` row below,
 established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1,
@@ -27,7 +27,7 @@ binary on `PATH` and no AVD image under `~/.android/avd`, same conclusion as eve
 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already filed
 and tracked below); no app code changed since pass 254 (confirmed `8e70498`, the last commit
 touching `src/`/`proxy/`/`public/`/`app.json`, is still the most recent such commit — only plan
-files moved across passes 255-292); live checks re-run directly against `mood-read.pages.dev` this
+files moved across passes 255-293); live checks re-run directly against `mood-read.pages.dev` this
 tick (not assumed from a prior pass) confirm the top rows unchanged: `robots.txt` still two lines
 with no `Sitemap:` directive, `/metadata.json` still 200s with the same inert body (`{"version":0,
 "bundler":"metro","fileMetadata":{}}`), `/sitemap.xml` still lists routes with no `<lastmod>`;
