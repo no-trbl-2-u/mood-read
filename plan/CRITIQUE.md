@@ -1,13 +1,82 @@
 # Critique log
 
-> Last pass: 2026-12-23 at commit fcee8e2
-> Pass count: 62
+> Last pass: 2026-12-24 at commit 6f7202a
+> Pass count: 63
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] shared `og:description`/`twitter:description` reads as flat feature-spec copy, not Mood Read's voice
+
+- pass: 63 (commit 6f7202a)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: voice
+- observation: because every route is a blank CSR shell pre-hydration, the shared
+  `og:description`/`twitter:description` pair is the only prose a non-JS visitor, crawler, or
+  link-unfurl preview (Slack/Discord/iMessage) ever sees of Mood Read. Its tone has no
+  exclamation, no label-forward phrasing, nothing of the "playful and loud, labels included"
+  voice `plan/bearings.md` sets for the product — it reads like a spec line.
+- evidence: `curl -s https://mood-read.pages.dev/` → `<meta name="description" content="Mood Read
+  plays your own audiobooks with an ambient soundscape under the narration, and researches each
+  chapter's emotions to name a fitting score.">`, identical `og:description`/`twitter:description`.
+  Confirmed identical on `/`, `/browse`, `/browse/allofgrace_2609_librivox`, `/soundtrack`,
+  `/downloads`.
+- suggested fix: rewrite the shared description in `public/index.html` to match the voice while
+  still saying plainly what the app does — lead with an active verb, keep the mechanism sentence
+  after it.
+- source: web-fetch
+
+### [LOW] the deployed Content-Security-Policy has exactly one directive, clickjacking-only
+
+- pass: 63 (commit 6f7202a)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: seo
+- observation: `public/_headers`' global `/*` block sets `Content-Security-Policy: frame-ancestors
+  'none'` and nothing else — no `default-src`, `script-src`, or `object-src`. It stops the page
+  from being framed but does nothing to restrict what the page itself can load or execute. The
+  pass-4 "no CSP" row (Done) reads as closed, but the shipped policy only ever covers the
+  clickjacking case, not a real content policy.
+- evidence: `curl -sI https://mood-read.pages.dev/` → `content-security-policy: frame-ancestors
+  'none'`, confirmed as the entire policy against `public/_headers`' only CSP line.
+- suggested fix: extend the CSP in `public/_headers` with at least `default-src 'self'` and
+  `script-src 'self'` (adjusted for any CDN-hosted bundle paths actually in use), keeping
+  `frame-ancestors 'none'` alongside it.
+- source: web-fetch
+
+### [LOW] no `<meta name="theme-color">` — mobile browser chrome doesn't pick up the dark brand ground
+
+- pass: 63 (commit 6f7202a)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: mobile
+- observation: `plan/bearings.md`'s design system is dark-only (near-black violet ground, acid
+  lime/hot pink accents, "full gen z chaotic"), but the shared head has no `theme-color` meta, so
+  a mobile browser's own chrome (Android Chrome's address bar, iOS Safari's status bar tint)
+  renders in the browser's default color instead of the brand's, even before any JS runs.
+- evidence: `curl -s https://mood-read.pages.dev/ | grep -i theme-color` → no match; the head
+  block lists charset, viewport, title, `og:*`, `twitter:*`, and `apple-touch-icon` — no
+  `theme-color` anywhere.
+- suggested fix: add `<meta name="theme-color" content="<the near-black violet ground token>" />`
+  to `public/index.html`'s head.
+- source: web-fetch
+
+### [LOW] viewport meta omits `viewport-fit=cover` — no safe-area support on notched iOS devices
+
+- pass: 63 (commit 6f7202a)
+- viewport: n/a (web-fetch engine, no browser tools on this runner)
+- category: mobile
+- observation: the viewport meta tag has no `viewport-fit=cover`. On notched/safe-area iOS
+  devices, page content doesn't extend under the safe areas, so any `env(safe-area-inset-*)` CSS
+  the dark, edge-to-edge, bottom-docked-mini-player layout relies on has no effect — risking an
+  unstyled bar or clipped content at the screen edges.
+- evidence: `curl -s https://mood-read.pages.dev/ | grep -i viewport` → `<meta name="viewport"
+  content="width=device-width, initial-scale=1, shrink-to-fit=no" />` — no `viewport-fit` value.
+- suggested fix: add `viewport-fit=cover` to the viewport meta content string in
+  `public/index.html`, and confirm the mini-player/root view already pads for
+  `env(safe-area-inset-bottom)`.
+- source: web-fetch
 
 ### [LOW] /metadata.json — a Metro/Expo build artifact is publicly served at the site root
 
