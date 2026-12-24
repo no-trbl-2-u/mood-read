@@ -5,32 +5,44 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-24 (iterate pass 298, base cf5f027: shipped [3.6] the shared og/twitter/meta description, top score 3.6 — above the 3.0 bar)
+# Site audit — 2026-12-24 (iterate pass 299, base 45746ab: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-Triage clear this tick (0 unlabeled, 0 `loop:do`); both rate-limited gates stayed shut (critique:
-1 commit / ~3h45m since pass 63's own landing commit, short of 12 commits/24h; expand: 11 commits /
-~26h since pass 256's 52889a2, short of 20 commits/48h); `/next`'s picker still names only 01.28
-structurally ready — claimed and released again (the same `[needs-user-call]` row below: mechanism
-shipped at 24068f1, still an ancestor of HEAD, A41's phone check still has no Android device, `adb`
-or AVD in this cloud checkout). `plan/CRITIQUE.md` pass 63 (landed in cf5f027, the base this pass
-read) added 4 new LOW rows since pass 297's count, bringing Pending to 18; re-scoring all of them
-against the 10 already-known rows surfaced a new top finding above the 3.0 bar for the first time
-since pass 56, so this tick ships it instead of falling through to `/expand`.
-
-### [3.6] shared `og:description`/`twitter:description`/meta description reads as flat feature-spec copy, not Mood Read's voice (plan/CRITIQUE.md pass 63) [x]
-- category: external-critique
-- impact: 4 (LOW severity, top of the LOW band; the only prose a non-JS visitor, crawler or
-  link-unfurl preview ever sees of Mood Read, identical across every route, with none of
-  `plan/bearings.md`'s "playful and loud, labels included" voice)
-- ease: 9 (one string, set in both `app.json`'s `web.description` — which Expo's web export uses to
-  generate `<meta name="description">` — and the matching `og:`/`twitter:` tags in `public/index.html`)
-- issue: #35
-- fixed: 2026-12-24 (/march, /iterate) — commit 932035d: rewrote the shared description to "Score
-  your story, out loud. Mood Read plays your own audiobooks under a mood-matched soundscape and
-  names each chapter's fitting piece — labels included." (active verb first, mechanism sentence
-  after, no emoji); `e2e/smoke.spec.ts`'s description assertion updated to match.
+No fix shipped this tick. Confirmed fresh rather than assumed, each check re-run this tick rather
+than carried over: triage clear (`gh auth status` shows the ambient Actions-provided `GH_TOKEN`
+works even though the vault's own copy still reads "missing" — `node scripts/secrets.mjs status`
+shows 0/14 set, same as every prior cloud tick; `gh issue list` against the live token — 0
+unlabeled, 0 `loop:do`, and the five open issues (#11/#25/#29/#30/#32) re-pulled with their labels
+still carry the same sets as pass 298); both rate-limited gates stay shut this tick — critique pass
+63 (base 6f7202a, landed cf5f027) and expand pass 256 (base 52889a2, landed 32b52a5) are still the
+latest passes, so critique's gate is 3 commits since 6f7202a, ~7h50m elapsed (short of both 12
+commits and 24h) and expand's gate is 13 commits since 52889a2, ~29h55m elapsed (short of both 20
+commits and 48h); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
+structurally-ready chunk — claimed and released it again this tick (the same `[needs-user-call]`
+row below, established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit
+24068f1, confirmed still an ancestor of HEAD, and A41's phone check still needs a real device this
+cloud checkout doesn't have — reconfirmed this tick: no `adb` or `emulator` on `PATH` or under the
+Android SDK root, no AVD image under `~/.android/avd`); 01.26/01.20/01.27 still blocked on the same
+unset vault secrets (0/14 set, the ask already filed and tracked below); the only app-code commit
+since the last audit is 932035d, pass 298's own shipped fix — no app code has changed since; live
+checks re-run directly against `mood-read.pages.dev` this tick (not assumed from a prior pass)
+confirm pass 298's fix deployed clean (the live meta/og/twitter description now reads the
+voice-matched copy) and the remaining top rows unchanged: `robots.txt` still two lines with no
+`Sitemap:` directive, `/metadata.json` still 200s with the same inert body
+(`{"version":0,"bundler":"metro","fileMetadata":{}}`), and the CSP header still carries only
+`frame-ancestors 'none'`; critique's 17 Pending rows unchanged from pass 298's post-ship count
+(re-counted this tick by walking `## Pending`, not assumed); the two `plan/CANDIDATES.md` Pending
+rows also unchanged, still awaiting `/oversight` promotion. Top settles back to 2.7 now that pass
+298's 3.6 shipped and dropped off; no row below clears the 3.0 bar, so this falls through to
+`/expand` per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather
+than chained into an actual expand run in the same tick, since march's own Step 3c already found
+the expand gate shut moments earlier this same tick. `pnpm verify` ran green this tick, each leg
+run as its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`, `lint`,
+`test:run`, `test:proxy`, `build`, `e2e`) rather than one `pnpm verify` call, since a single call
+risks the harness's foreground timeout on the slowest legs (`build`, `e2e`) and the gate may never
+be backgrounded; confirming nothing regressed before handing off — no code change beyond this plan
+file this tick (573 unit tests, 170 proxy tests, 136 e2e specs plus 1 pre-existing skip, all green).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -90,13 +102,6 @@ in the layout risks unstyled/clipped edges on notched devices, so it isn't the o
 looks like); [0.8] `<title>`/description are identical across all 9 routes (pass 38, impact 4/ease
 2 — same SSG blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease
 2 — needs per-route heads first).
-
-Top rises to 3.6 this tick (first finding to clear the bar since pass 56's cache-headers row); the
-next-highest unshipped rows settle back to 2.7. The ambient Actions-provided `GH_TOKEN` and the
-vault's own entry are different things (the vault reads "missing" while `gh` still authenticates);
-this is expected, not a regression. Same standing Android-tooling limit as every prior cloud tick
-(no `adb`, no `emulator` package, no AVD image under `~/.android/avd`); not a regression to chase
-here.
 
 ## Pending — [needs-user-call]
 
