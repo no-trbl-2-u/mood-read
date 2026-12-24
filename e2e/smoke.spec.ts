@@ -147,7 +147,7 @@ test("every route's static head carries a title and a description", async ({ req
     const res = await request.get(path);
     const body = await res.text();
     expect(body).toContain("<title>Mood Read</title>");
-    expect(body).toMatch(/<meta name="description" content="Mood Read plays your own audiobooks/);
+    expect(body).toMatch(/<meta name="description" content="Score your story, out loud\. Mood Read plays/);
   }
 });
 
