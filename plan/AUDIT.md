@@ -5,7 +5,7 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-24 (iterate pass 299, base 45746ab: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-24 (iterate pass 300, base 48c2ad8: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
@@ -14,35 +14,37 @@ than carried over: triage clear (`gh auth status` shows the ambient Actions-prov
 works even though the vault's own copy still reads "missing" — `node scripts/secrets.mjs status`
 shows 0/14 set, same as every prior cloud tick; `gh issue list` against the live token — 0
 unlabeled, 0 `loop:do`, and the five open issues (#11/#25/#29/#30/#32) re-pulled with their labels
-still carry the same sets as pass 298); both rate-limited gates stay shut this tick — critique pass
+still carry the same sets as pass 299); both rate-limited gates stay shut this tick — critique pass
 63 (base 6f7202a, landed cf5f027) and expand pass 256 (base 52889a2, landed 32b52a5) are still the
-latest passes, so critique's gate is 3 commits since 6f7202a, ~7h50m elapsed (short of both 12
-commits and 24h) and expand's gate is 13 commits since 52889a2, ~29h55m elapsed (short of both 20
+latest passes, so critique's gate is 4 commits since 6f7202a, ~9h46m elapsed (short of both 12
+commits and 24h) and expand's gate is 14 commits since 52889a2, ~31h53m elapsed (short of both 20
 commits and 48h); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
 structurally-ready chunk — claimed and released it again this tick (the same `[needs-user-call]`
 row below, established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit
 24068f1, confirmed still an ancestor of HEAD, and A41's phone check still needs a real device this
-cloud checkout doesn't have — reconfirmed this tick: no `adb` or `emulator` on `PATH` or under the
-Android SDK root, no AVD image under `~/.android/avd`); 01.26/01.20/01.27 still blocked on the same
-unset vault secrets (0/14 set, the ask already filed and tracked below); the only app-code commit
-since the last audit is 932035d, pass 298's own shipped fix — no app code has changed since; live
-checks re-run directly against `mood-read.pages.dev` this tick (not assumed from a prior pass)
-confirm pass 298's fix deployed clean (the live meta/og/twitter description now reads the
-voice-matched copy) and the remaining top rows unchanged: `robots.txt` still two lines with no
-`Sitemap:` directive, `/metadata.json` still 200s with the same inert body
-(`{"version":0,"bundler":"metro","fileMetadata":{}}`), and the CSP header still carries only
-`frame-ancestors 'none'`; critique's 17 Pending rows unchanged from pass 298's post-ship count
-(re-counted this tick by walking `## Pending`, not assumed); the two `plan/CANDIDATES.md` Pending
-rows also unchanged, still awaiting `/oversight` promotion. Top settles back to 2.7 now that pass
-298's 3.6 shipped and dropped off; no row below clears the 3.0 bar, so this falls through to
-`/expand` per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather
-than chained into an actual expand run in the same tick, since march's own Step 3c already found
-the expand gate shut moments earlier this same tick. `pnpm verify` ran green this tick, each leg
-run as its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`, `lint`,
-`test:run`, `test:proxy`, `build`, `e2e`) rather than one `pnpm verify` call, since a single call
-risks the harness's foreground timeout on the slowest legs (`build`, `e2e`) and the gate may never
-be backgrounded; confirming nothing regressed before handing off — no code change beyond this plan
-file this tick (573 unit tests, 170 proxy tests, 136 e2e specs plus 1 pre-existing skip, all green).
+cloud checkout doesn't have — reconfirmed this tick with a sharper check than before: `adb` itself
+now exists under this runner's preinstalled Android SDK (`$ANDROID_HOME/platform-tools/adb`), but
+there is no `emulator` package under the SDK, no AVD image under `~/.android/avd`, and `adb
+devices` lists none attached, so the dead end is the same — no real or virtual device to run the
+app on, only the host tool); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14
+set, the ask already filed and tracked below); no app-code commit landed since the last audit (the
+only commit in between is pass 299's own plan-only audit bump, 48c2ad8); live checks re-run
+directly against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm every top
+row unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json` still
+200s with the same inert body (`{"version":0,"bundler":"metro","fileMetadata":{}}`), the CSP header
+still carries only `frame-ancestors 'none'`, the viewport meta still omits `viewport-fit=cover`,
+and the shared description meta still reads pass 298's voice-matched copy; critique's 17 Pending
+rows and `plan/CANDIDATES.md`'s 2 Pending rows are both unchanged (re-counted this tick by walking
+each file's `## Pending`, not assumed), still awaiting `/oversight` promotion. Top stays 2.7; no
+row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
+(posture: bold) — noted as this tick's decision rather than chained into an actual expand run in
+the same tick, since march's own Step 3c already found the expand gate shut moments earlier this
+same tick. `pnpm verify` ran green this tick, each leg run as its own sequential foreground call
+(`plan:check`, `secrets:scan`, `typecheck`, `lint`, `test:run`, `test:proxy`, `build`, `e2e`) rather
+than one `pnpm verify` call, since a single call risks the harness's foreground timeout on the
+slowest legs (`build`, `e2e`) and the gate may never be backgrounded; confirming nothing regressed
+before handing off — no code change beyond this plan file this tick (573 unit tests, 170 proxy
+tests, 136 e2e specs plus 1 pre-existing skip, all green).
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
