@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-24 at commit 6f7202a
-> Pass count: 63
+> Last pass: 2026-12-25 at commit eeb9158
+> Pass count: 64
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -437,6 +437,14 @@
   returning real distinct XML. All seven URLs were already on the
   confirmed-affected list from earlier passes; no new route added. No new
   fix beyond the one already on this row.
+- reconfirmed (pass 64, commit eeb9158): anonymous WebFetch pass over `/`,
+  `/browse`, `/browse/allofgrace_2609_librivox`, `/import`, `/credits` —
+  same bare "Mood Read" shell on all five, confirmed directly against raw
+  `curl` output, not just the reader's markdown view. A candidate finding
+  this pass claiming no `<noscript>` fallback exists was checked against
+  raw HTML directly and disproven — every route serves `<noscript>You need
+  to enable JavaScript to run this app.</noscript>`; not filed. No new fix
+  beyond the one already on this row.
 - source: web-fetch
 
 ## Done
