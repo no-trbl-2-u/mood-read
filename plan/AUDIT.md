@@ -5,33 +5,31 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-25 (iterate pass 306, base 64c34e8: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-25 (iterate pass 307, base b46de0b: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the eighth in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the ninth in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh auth status` shows the ambient
 Actions-provided `GH_TOKEN` works even though the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick; `gh issue list`
 against the live token — 0 unlabeled, 0 `loop:do`, and the five open issues (#11/#25/#29/#30/#32)
-re-pulled with their labels still carry the same sets as pass 305); both rate-limited gates stay
-shut this tick, and both fired naturally since the last iterate audit — critique pass 64 (base
-eeb9158, landed 64c34e8) and expand pass 257 (base 3d2ddda, landed eeb9158) both landed on
-2026-12-25 after pass 305's tick, critique finding 0 new findings and expand finding 0 new
-candidates — so from here critique's gate is 1 commit since eeb9158, ~1.9h elapsed (short of both
-12 commits and 24h) and expand's gate is 2 commits since 3d2ddda, ~4.0h elapsed (short of both 20
-commits and 48h); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
-structurally-ready chunk — claimed and released it again this tick (the same `[needs-user-call]`
-row below, established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit
-24068f1, confirmed still an ancestor of HEAD, and A41's phone check still needs a real device this
-cloud checkout doesn't have — reconfirmed this tick directly: no `adb` binary on `PATH`, no
-`emulator` directory under `$ANDROID_HOME`, no AVD under `~/.android/avd`, so the dead end is
-unchanged); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask
-already filed and tracked below); no app-code commit landed since the last iterate audit (the two
-commits in between, pass 257 and critique pass 64, are both plan-only); live checks re-run
-directly against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm every top
-row unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json` still
-200s, the CSP header still carries only `frame-ancestors 'none'`, the homepage still carries no
+re-pulled with their labels still carry the same sets as pass 306); both rate-limited gates stay
+shut this tick: critique's gate is 2 commits since eeb9158 (pass 64), ~5.9h elapsed (short of both
+12 commits and 24h), and expand's gate is 3 commits since 3d2ddda (pass 257), ~7.9h elapsed (short
+of both 20 commits and 48h); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as
+the only structurally-ready chunk — claimed and released it again this tick (the same
+`[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the mechanism
+shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check still needs a
+real device this cloud checkout doesn't have — reconfirmed this tick directly: no `adb` binary on
+`PATH`, no `emulator` directory under `$ANDROID_HOME`, no AVD under `~/.android/avd`, so the dead
+end is unchanged); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the
+ask already filed and tracked below); no app-code commit landed since the last iterate audit (the
+two commits in between, pass 257 and critique pass 64, are both plan-only, same as pass 306
+reported — nothing new landed on `main` this tick before this one); live checks re-run directly
+against `mood-read.pages.dev` this tick (not assumed from a prior pass) confirm every top row
+unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/metadata.json` still 200s,
+the CSP header still carries only `frame-ancestors 'none'`, the homepage still carries no
 `theme-color` meta tag, `/soundtrack`'s `og:url` is still hardcoded to the homepage, `/sitemap.xml`
 still has no `<lastmod>` entries, and `/book/[id]`'s not-found screen still falls back to the plain
 `Mood Read` title instead of a not-found-specific one; critique's 17 Pending rows and
