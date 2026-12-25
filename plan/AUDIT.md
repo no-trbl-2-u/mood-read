@@ -5,20 +5,20 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-25 (iterate pass 302, base 394a7a6: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-25 (iterate pass 303, base 7c2514f: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the fourth in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the fifth in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh auth status` shows the ambient
 Actions-provided `GH_TOKEN` works even though the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick; `gh issue list`
 against the live token — 0 unlabeled, 0 `loop:do`, and the five open issues (#11/#25/#29/#30/#32)
-re-pulled with their labels still carry the same sets as pass 301); both rate-limited gates stay
+re-pulled with their labels still carry the same sets as pass 302); both rate-limited gates stay
 shut this tick — critique pass 63 (base 6f7202a, landed cf5f027) and expand pass 256 (base
-52889a2, landed 32b52a5) are still the latest passes, so critique's gate is 6 commits since
-6f7202a, ~12h elapsed (short of both 12 commits and 24h) and expand's gate is 16 commits since
-52889a2, ~34h elapsed (short of both 20 commits and 48h); `/next`'s picker
+52889a2, landed 32b52a5) are still the latest passes, so critique's gate is 7 commits since
+6f7202a, ~18h elapsed (short of both 12 commits and 24h) and expand's gate is 17 commits since
+52889a2, ~40h elapsed (short of both 20 commits and 48h); `/next`'s picker
 (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — claimed
 and released it again this tick (the same `[needs-user-call]` row below, established 2026-10-30,
 reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor
@@ -26,8 +26,8 @@ of HEAD, and A41's phone check still needs a real device this cloud checkout doe
 reconfirmed this tick directly: no `adb` binary on `PATH`, no `emulator` directory under
 `$ANDROID_HOME`, no AVD under `~/.android/avd`, so the dead end is unchanged); 01.26/01.20/01.27
 still blocked on the same unset vault secrets (0/14 set, the ask already filed and tracked below);
-no app-code commit landed since the last audit (the only commit in between is pass 301's own
-plan-only audit bump, 394a7a6); live checks re-run directly against `mood-read.pages.dev` this
+no app-code commit landed since the last audit (the only commit in between is pass 302's own
+plan-only audit bump, 7c2514f); live checks re-run directly against `mood-read.pages.dev` this
 tick (not assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines
 with no `Sitemap:` directive, `/metadata.json` still 200s with the same inert body, the CSP header
 still carries only `frame-ancestors 'none'`, the homepage still carries no `theme-color` meta tag,
