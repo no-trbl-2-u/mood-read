@@ -5,18 +5,18 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-26 (iterate pass 312, base d6065d5: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-26 (iterate pass 313, base 68a327a: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the fourteenth in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the fifteenth in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh auth status` shows the ambient
 Actions-provided `GH_TOKEN` works even though the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick; `gh issue list`
 against the live token — 0 unlabeled, 0 `loop:do`, and the same five open issues (#11/#25/#29/#30/
 #32) re-pulled with their labels unchanged); both rate-limited gates stay shut this tick: critique's
-gate is 7 commits since eeb9158 (pass 64), ~15.9h elapsed (short of both 12 commits and 24h), and
-expand's gate is 8 commits since 3d2ddda (pass 257), ~18.0h elapsed (short of both 20 commits and
+gate is 8 commits since eeb9158 (pass 64), ~19.8h elapsed (short of both 12 commits and 24h), and
+expand's gate is 9 commits since 3d2ddda (pass 257), ~21.8h elapsed (short of both 20 commits and
 48h); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
 structurally-ready chunk — the same `[needs-user-call]` row below, established 2026-10-30,
 reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor
