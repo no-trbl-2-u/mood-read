@@ -5,18 +5,17 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-26 (iterate pass 310, base 2d179d0: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-26 (iterate pass 311, base 4548951: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the twelfth in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the thirteenth in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh auth status` shows the ambient
 Actions-provided `GH_TOKEN` works even though the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick; `gh issue list`
-against the live token — 0 unlabeled, 0 `loop:do`, and the same five open issues (#11/#25/#29/#30/#32)
-re-pulled with their labels unchanged from pass 309); both rate-limited gates stay shut this tick:
-critique's gate is 5 commits since 64c34e8 (pass 64), ~10.1h elapsed (short of both 12 commits and
-24h), and expand's gate is 6 commits since 3d2ddda (pass 257), ~14.0h elapsed (short of both 20
+against the live token — 0 unlabeled, 0 `loop:do`); both rate-limited gates stay shut this tick:
+critique's gate is 6 commits since eeb9158 (pass 64), ~14.0h elapsed (short of both 12 commits and
+24h), and expand's gate is 7 commits since 3d2ddda (pass 257), ~16.0h elapsed (short of both 20
 commits and 48h); `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
 structurally-ready chunk — the same `[needs-user-call]` row below, established 2026-10-30,
 reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor
@@ -26,13 +25,14 @@ reconfirmed this tick: `adb` still exists (`$ANDROID_HOME/platform-tools/adb`, j
 under `$ANDROID_HOME`, and no AVD under `~/.android/avd` — the dead end (and the owner's-phone-session
 default already on the row below) is unchanged; 01.26/01.20/01.27 still blocked on the same unset
 vault secrets (0/14 set, the ask already filed and tracked below); no app-code commit landed since
-the last iterate audit (the four commits in between — critique pass 64 and three more "no actionable
-work" iterate ticks — are all plan-only, nothing new landed on `main` this tick before this one);
-live checks re-run directly against `mood-read.pages.dev` this tick (curl, not assumed from a prior
-pass) confirm every top row unchanged: `robots.txt` still two lines with no `Sitemap:` directive, the
-CSP header still carries only `frame-ancestors 'none'` (alongside HSTS/Permissions-Policy/
-X-Frame-Options/nosniff, all still present from the earlier Z.2 fix), the homepage still carries no
-`theme-color` meta tag, `/soundtrack`'s `og:url` is still hardcoded to the homepage, and
+the last iterate audit (the six commits in between — critique pass 64, expand pass 257, and four
+more "no actionable work" iterate ticks — are all plan-only, nothing new landed on `main` this tick
+before this one); live checks re-run directly against `mood-read.pages.dev` this tick (curl, not
+assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines with no
+`Sitemap:` directive, the CSP header still carries only `frame-ancestors 'none'` (alongside
+HSTS/Permissions-Policy/X-Frame-Options/nosniff, all still present from the earlier Z.2 fix), the
+homepage still carries no `theme-color` meta tag, `/soundtrack`'s `og:url` is still hardcoded to
+the homepage, and
 `/sitemap.xml` still has no `<lastmod>` entries; critique's 17 Pending rows and
 `plan/CANDIDATES.md`'s 2 Pending rows are both unchanged (re-counted this tick by walking each
 file's `## Pending`, not assumed), still awaiting `/oversight` promotion. Top stays 2.7; no row
@@ -41,10 +41,11 @@ below clears the 3.0 bar, so this falls through to `/expand` per iterate's own f
 the same tick, since march's own Step 3c already found the expand gate shut moments earlier this
 same tick, and expand's own §9 cadence gate (shared, not per-entry-path) is the same gate either
 way. `pnpm verify` ran green this tick, each leg run as its own sequential foreground call
-(`plan:check`, `secrets:scan`, `typecheck`, `lint`, `test:run`, `test:proxy`, `build`, `e2e`) rather
-than one `pnpm verify` call, since a single call risks the harness's foreground timeout on the
-slowest legs (`build`, `e2e`) and the gate may never be backgrounded; confirming nothing regressed
-before handing off — no code change beyond this plan file this tick.
+(`plan:check`, `secrets:scan`, `typecheck`, `lint`, `test:run` 573/573, `test:proxy` 170/170,
+`build`, `e2e` 136/137 + 1 skipped) rather than one `pnpm verify` call, since a single call risks
+the harness's foreground timeout on the slowest legs (`build`, `e2e`) and the gate may never be
+backgrounded; confirming nothing regressed before handing off — no code change beyond this plan
+file this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
