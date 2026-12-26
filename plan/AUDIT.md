@@ -5,47 +5,46 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-26 (iterate pass 317, base 43aebd7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-26 (iterate pass 318, base 5a453e0: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the nineteenth in a row. Confirmed fresh rather than assumed, each check
-re-run this tick rather than carried over: triage clear (`gh auth status` shows the ambient
-Actions-provided `GH_TOKEN` logged in as `claude[bot]`, the vault's own copy still reads "missing" —
-`node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick; `gh issue list`
-against the live token — 0 unlabeled, 0 `loop:do`, and the same five open issues (#11/#25/#29/#30/
-#32) re-pulled, open and unchanged); both rate-limited gates stay shut this tick: critique's last
-pass is recorded at commit eec1f53 (pass 65, ran at c5c50fe, no new findings), so its gate is only 2
-commits since (c5c50fe, 43aebd7), ~5.8h elapsed (short of both 12 commits and 24h); expand's gate is
-14 commits since 3d2ddda (pass 257), ~31.8h elapsed (short of both 20 commits and 48h); `/next`'s
+No fix shipped this tick, the twentieth in a row. Confirmed fresh rather than assumed, each check
+re-run this tick rather than carried over: triage clear (`gh issue list` against the live
+ambient-Actions `GH_TOKEN`, logged in as `claude[bot]` — 0 unlabeled, 0 `loop:do`, the same five open
+issues #11/#25/#29/#30/#32 re-pulled, open and unchanged; the vault's own copy still reads "missing" —
+`node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick); both rate-limited
+gates stay shut this tick: critique's last pass is recorded at commit eec1f53 (pass 65), only 3
+commits since (`eec1f53..HEAD`) and ~6h elapsed (short of both 12 commits and 24h); expand's gate is
+15 commits since 3d2ddda (pass 257) and ~32h elapsed (short of both 20 commits and 48h); `/next`'s
 picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — the
 same `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the
-mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check
-still needs a real device this cloud checkout doesn't have — reconfirmed this tick: `adb` still
-exists (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`) and `/dev/kvm` is still present, but
-there is still no `emulator` package, no system image anywhere under `$ANDROID_HOME`, and no AVD
-under `~/.android/avd` (`adb devices` lists none attached either) — the dead end (and the
-owner's-phone-session default already on the row below) is unchanged; `data/BACKLOG.md` still
-doesn't exist (no pending data work); 01.26/01.20/01.27 still blocked on the same unset vault
-secrets (0/14 set, the ask already filed and tracked below); `.github/workflows/march.yml` and
-`deploy.yml` still grant no `workflows: write` scope, so issues #25/#32's already-built, verified
-patches still can't push from cloud (reconfirmed by reading both workflows' `permissions:` blocks);
-no app-code commit landed since the last iterate audit (the two commits in between — pass 316's own
-predecessor and pass 316 itself, both plan-only — landed nothing new on `main` before this one);
-live checks re-run directly against `mood-read.pages.dev` this tick (curl, not assumed from a prior
-pass) confirm every top row unchanged: `robots.txt` still two lines with no `Sitemap:` directive,
-the CSP header still carries only `frame-ancestors 'none'`; critique's 17 Pending rows and
-`plan/CANDIDATES.md`'s 2 Pending rows are both unchanged (re-counted this tick by walking each
-file's `## Pending`, not assumed), still awaiting `/oversight` promotion. Top stays 2.7; no row below
-clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture:
-bold) — noted as this tick's decision rather than chained into an actual expand run in the same
-tick, since march's own Step 3c already found the expand gate shut moments earlier this same tick,
-and expand's own §9 cadence gate (shared, not per-entry-path) is the same gate either way. `pnpm
-verify` ran green this tick, each leg run as its own sequential foreground call (`plan:check`,
-`secrets:scan`, `typecheck`, `lint`, `test:run`, `test:proxy`, `build`, `e2e`) rather than one `pnpm
-verify` call, since a single call risks the harness's foreground timeout on the slowest legs
-(`build`, `e2e`) and the gate may never be backgrounded; confirming nothing regressed before handing
-off — no code change beyond this plan file this tick.
+mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check still
+needs a real device this cloud checkout doesn't have — reconfirmed this tick directly rather than
+assumed: `adb` still exists (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`; its daemon starts
+clean) and `/dev/kvm` is still present, but there is still no `emulator` package, no `system-images`
+directory anywhere under `$ANDROID_HOME`, and no AVD under `~/.android/avd` (`adb devices` lists none
+attached either) — the dead end (and the owner's-phone-session default already on the row below) is
+unchanged; `data/BACKLOG.md` still doesn't exist (no pending data work); 01.26/01.20/01.27 still
+blocked on the same unset vault secrets (0/14 set, the ask already filed and tracked below);
+`.github/workflows/march.yml` and `deploy.yml` still grant no `workflows: write` scope (both
+`permissions:` blocks re-read this tick), so issues #25/#32's already-built, verified patches still
+can't push from cloud; no app-code commit landed since the last iterate audit (the prior two commits
+were both plan-only, landing nothing new on `main` before this one); live checks re-run directly
+against `mood-read.pages.dev` this tick (curl, not assumed from a prior pass) confirm every top row
+unchanged: `robots.txt` still two lines with no `Sitemap:` directive, the CSP header still carries
+only `frame-ancestors 'none'`; critique's 17 Pending rows and `plan/CANDIDATES.md`'s 2 Pending rows
+are both unchanged (re-counted this tick by walking each file's `## Pending`, not assumed), still
+awaiting `/oversight` promotion. Top stays 2.7; no row below clears the 3.0 bar, so this falls through
+to `/expand` per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather
+than chained into an actual expand run in the same tick, since march's own Step 3c already found the
+expand gate shut moments earlier this same tick (15 commits / ~32h, short of 20/48h), and expand's own
+§9 cadence gate (shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green this
+tick, each leg run as its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`,
+`lint`, `test:run` — 573 passed, `test:proxy` — 170 passed, `build`, `e2e` — 136 passed/1 skipped)
+rather than one `pnpm verify` call, since a single call risks the harness's foreground timeout on the
+slowest legs (`build`, `e2e`) and the gate may never be backgrounded; confirming nothing regressed
+before handing off — no code change beyond this plan file this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -80,31 +79,30 @@ off — no code change beyond this plan file this tick.
 
 Also pending, tied near the bottom: [2.7] no `<meta name="theme-color">`, so mobile browser chrome
 doesn't pick up the dark brand ground (pass 63, impact 3/ease 9 — one line in `public/index.html`;
-new this tick, ties the three other 2.7s but older rows keep the tie-break); [2.4] `/sitemap.xml`
-mixes content pages with app-chrome utility screens (pass 37, impact 3/ease 8 — drop `/settings`
-and `/import` from the sitemap); [1.8] `/browse` has no crawlable path from any entry point (pass
-10, impact 6/ease 3 — needs a build-time job enumerating prescored ids, tracked as
-`plan/CANDIDATES.md`'s browse-sitemap candidate); [1.8] capitalized path variants 404 instead of
-redirecting (pass 28/33, impact 6/ease 3 — needs a Cloudflare Pages Function, not a one-line
-`_redirects` patch); [1.8] the `<noscript>` fallback is generic Expo boilerplate, not Mood Read's
-voice (pass 38, impact 2/ease 9 — cheap, but a style nit, not a functional gap, so it sits below
-the SEO-impact rows at a comparable score); [1.8] `/metadata.json` — an inert Metro/Expo build
-artifact ships to production at the site root (pass 45, impact 2/ease 9 — a one-line delete in
-`scripts/web-export-paths.mjs` after export; no listener- or crawler-facing effect today since
-`fileMetadata` is empty, so it sits with the noscript row as a hygiene nit rather than a functional
-gap); [1.5] the deployed Content-Security-Policy has exactly one directive, clickjacking-only (pass
-63, impact 3/ease 5 — new this tick; `default-src`/`script-src` need auditing against the exported
-bundle's actual resource list before extending `public/_headers`, not a blind one-liner); [1.2]
-`/browse/[id]` and `/book/[id]` return HTTP 200 for an unknown id instead of a real 404 (pass 24,
-impact 6/ease 2 — same catalog-aware-edge-function blocker); [1.2] every route's pre-hydration body
-is empty (pass 5, impact 6/ease 2 — needs the SSR-safety pass `plan/CANDIDATES.md`'s other
-candidate already covers); [1.2] `favicon.ico` is 14.5KB, large for a multi-res icon bundle (pass
-37, impact 2/ease 6); [1.2] viewport meta omits `viewport-fit=cover` (pass 63, impact 3/ease 4 —
-new this tick; shipping the meta value alone with no compensating `env(safe-area-inset-*)` padding
-in the layout risks unstyled/clipped edges on notched devices, so it isn't the one-line win it
-looks like); [0.8] `<title>`/description are identical across all 9 routes (pass 38, impact 4/ease
-2 — same SSG blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease
-2 — needs per-route heads first).
+ties the three other 2.7s but older rows keep the tie-break); [2.4] `/sitemap.xml` mixes content
+pages with app-chrome utility screens (pass 37, impact 3/ease 8 — drop `/settings` and `/import` from
+the sitemap); [1.8] `/browse` has no crawlable path from any entry point (pass 10, impact 6/ease 3 —
+needs a build-time job enumerating prescored ids, tracked as `plan/CANDIDATES.md`'s browse-sitemap
+candidate); [1.8] capitalized path variants 404 instead of redirecting (pass 28/33, impact 6/ease 3 —
+needs a Cloudflare Pages Function, not a one-line `_redirects` patch); [1.8] the `<noscript>` fallback
+is generic Expo boilerplate, not Mood Read's voice (pass 38, impact 2/ease 9 — cheap, but a style nit,
+not a functional gap, so it sits below the SEO-impact rows at a comparable score); [1.8]
+`/metadata.json` — an inert Metro/Expo build artifact ships to production at the site root (pass 45,
+impact 2/ease 9 — a one-line delete in `scripts/web-export-paths.mjs` after export; no listener- or
+crawler-facing effect today since `fileMetadata` is empty, so it sits with the noscript row as a
+hygiene nit rather than a functional gap); [1.5] the deployed Content-Security-Policy has exactly one
+directive, clickjacking-only (pass 63, impact 3/ease 5 — `default-src`/`script-src` need auditing
+against the exported bundle's actual resource list before extending `public/_headers`, not a blind
+one-liner); [1.2] `/browse/[id]` and `/book/[id]` return HTTP 200 for an unknown id instead of a real
+404 (pass 24, impact 6/ease 2 — same catalog-aware-edge-function blocker); [1.2] every route's
+pre-hydration body is empty (pass 5, impact 6/ease 2 — needs the SSR-safety pass
+`plan/CANDIDATES.md`'s other candidate already covers); [1.2] `favicon.ico` is 14.5KB, large for a
+multi-res icon bundle (pass 37, impact 2/ease 6); [1.2] viewport meta omits `viewport-fit=cover` (pass
+63, impact 3/ease 4 — shipping the meta value alone with no compensating `env(safe-area-inset-*)`
+padding in the layout risks unstyled/clipped edges on notched devices, so it isn't the one-line win it
+looks like); [0.8] `<title>`/description are identical across all 9 routes (pass 38, impact 4/ease 2 —
+same SSG blocker); [0.6] no `<link rel="canonical">` or web app manifest (pass 12, impact 3/ease 2 —
+needs per-route heads first).
 
 ## Pending — [needs-user-call]
 
