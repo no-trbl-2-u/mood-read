@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-25 at commit eeb9158
-> Pass count: 64
+> Last pass: 2026-12-26 at commit eec1f53
+> Pass count: 65
 
 > External-observer feedback for Mood Read. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -445,6 +445,17 @@
   raw HTML directly and disproven — every route serves `<noscript>You need
   to enable JavaScript to run this app.</noscript>`; not filed. No new fix
   beyond the one already on this row.
+- reconfirmed (pass 65, commit eec1f53): anonymous WebFetch pass over `/`,
+  `/browse`, `/browse/allofgrace_2609_librivox`, `/soundtrack`, `/downloads` —
+  same bare "Mood Read" shell on all five; the reader ran its own verbatim
+  character-count control (a parallel fetch of `/sitemap.xml` and
+  `/robots.txt` on the same host, both returning full real content) to rule
+  out a tool malfunction before reporting the blank shell as evidence, not
+  assumption. Two other candidate findings this pass — `/sitemap.xml` not
+  listing `/browse/<id>` entries, and `/robots.txt` missing a `Sitemap:`
+  line — are both exact duplicates of already-open rows below (the
+  catalog-crawlability row, and issue #29) and were not re-filed. No new
+  fix beyond the one already on this row.
 - source: web-fetch
 
 ## Done
