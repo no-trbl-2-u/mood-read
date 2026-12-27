@@ -5,42 +5,41 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-27 (iterate pass 319, base c0f66b5: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-27 (iterate pass 320, base 15d01ff: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the twenty-first in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the twenty-second in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh issue list` against the live
 ambient-Actions `GH_TOKEN`, logged in as `claude[bot]` — 0 unlabeled, 0 `loop:do`, the same five open
 issues #11/#25/#29/#30/#32 re-pulled, open and unchanged; the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick); both rate-limited
-gates stay shut this tick: critique's last pass is recorded at commit eec1f53 (pass 65), 5
-commits since (`eec1f53..HEAD`) and ~12h elapsed (short of both 12 commits and 24h); expand just ran
-last tick (pass 258, commit c0f66b5) and its gate is only 1 commit / ~4h past its own baseline
-(cf57e99), short of both 20 commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still
-names 01.28 as the only structurally-ready chunk — the same `[needs-user-call]` row below, established
-2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1, confirmed still an
-ancestor of HEAD, and A41's phone check still needs a real device this cloud checkout doesn't have —
-reconfirmed this tick directly rather than assumed: `adb` still exists
-(`$ANDROID_HOME/platform-tools/adb`, just off `PATH`; its daemon starts clean) and `/dev/kvm` is still
-present, but there is still no `emulator` package, no `system-images` directory anywhere under
-`$ANDROID_HOME`, and no AVD under `~/.android/avd` — the dead end (and the owner's-phone-session
-default already on the row below) is unchanged; `data/BACKLOG.md` still doesn't exist (no pending data
-work); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already
-filed and tracked below); `.github/workflows/march.yml` and `deploy.yml` still grant no
-`workflows: write` scope (both `permissions:` blocks re-read this tick), so issues #25/#32's
-already-built, verified patches still can't push from cloud; live checks re-run directly against
-`mood-read.pages.dev` this tick (curl, not assumed from a prior pass) confirm every top row unchanged:
-`robots.txt` still two lines with no `Sitemap:` directive, the CSP header still carries only
-`frame-ancestors 'none'`; critique's 17 Pending rows are unchanged, and `plan/CANDIDATES.md`'s Pending
-rows grew from 2 to 3 (expand pass 258 filed a new one last tick) — both re-counted this tick by
-walking each file's `## Pending`, not assumed — still awaiting `/oversight` promotion. Top stays 2.7;
-no row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
-(posture: bold) — noted as this tick's decision rather than chained into an actual expand run in the
+gates stay shut this tick: critique's last pass is recorded at commit eec1f53 (pass 65), 6
+commits since (`eec1f53..HEAD`) and ~13h54m elapsed (short of both 12 commits and 24h); expand's last
+pass is recorded at commit cf57e99 (pass 258), 2 commits since and ~4h12m elapsed, short of both 20
+commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
+structurally-ready chunk — the same `[needs-user-call]` row below, established 2026-10-30, reconfirmed
+every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and
+A41's phone check still needs a real device this cloud checkout doesn't have — reconfirmed this tick
+directly rather than assumed (claimed 01.28, confirmed the dead end, released it): `adb` still exists
+(`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still present, but there is still
+no `emulator` package, no `system-images` directory anywhere under `$ANDROID_HOME`, and no AVD under
+`~/.android/avd` — the dead end (and the owner's-phone-session default already on the row below) is
+unchanged; `data/BACKLOG.md` still doesn't exist (no pending data work); 01.26/01.20/01.27 still
+blocked on the same unset vault secrets (0/14 set, the ask already filed and tracked below);
+`.github/workflows/march.yml` and `deploy.yml` still grant no `workflows: write` scope (both
+`permissions:` blocks re-read this tick), so issues #25/#32's already-built, verified patches still
+can't push from cloud; live checks re-run directly against `mood-read.pages.dev` this tick (curl, not
+assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines with no
+`Sitemap:` directive, the CSP header still carries only `frame-ancestors 'none'`; critique's 17 Pending
+rows are unchanged, and `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (both re-counted this tick
+by walking each file's `## Pending`, not assumed) — still awaiting `/oversight` promotion. Top stays
+2.7; no row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode
+6 (posture: bold) — noted as this tick's decision rather than chained into an actual expand run in the
 same tick, since march's own Step 3c already found the expand gate shut moments earlier this same tick
-(1 commit / ~4h, short of 20/48h, and expand only just ran last tick), and expand's own §9 cadence gate
-(shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green this tick, each leg
-run as its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`, `lint`,
+(2 commits / ~4h12m, short of 20/48h, and expand only just ran last tick), and expand's own §9 cadence
+gate (shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green this tick, each
+leg run as its own sequential foreground call (`plan:check`, `secrets:scan`, `typecheck`, `lint`,
 `test:run` — 573 passed, `test:proxy` — 170 passed, `build`, `e2e` — 136 passed/1 skipped) rather than
 one `pnpm verify` call, since a single call risks the harness's foreground timeout on the slowest legs
 (`build`, `e2e`) and the gate may never be backgrounded; confirming nothing regressed before handing
