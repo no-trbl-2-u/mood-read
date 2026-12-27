@@ -5,24 +5,23 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-27 (iterate pass 323, base 47600ff: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-27 (iterate pass 324, base fd25115: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the twenty-fifth in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the twenty-sixth in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh issue list` against the live
 ambient-Actions `GH_TOKEN`, logged in as `claude[bot]` — 0 unlabeled, 0 `loop:do`, the same five open
 issues #11/#25/#29/#30/#32 re-pulled, open and unchanged; the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick); both rate-limited
-gates stay shut this tick: critique's last pass is recorded at commit eec1f53 (pass 65), 9
-commits since (`eec1f53..HEAD`) and ~22h elapsed (short of both 12 commits and 24h, so the 12-commit
-leg alone no longer blocks it but the pass-65 row also wasn't 24h ago yet); expand's last pass is
-recorded at commit cf57e99 (pass 258), 5 commits since and ~14h elapsed, short of both 20 commits and
-48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready
-chunk — the same `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since:
-the mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check
-still needs a real device this cloud checkout doesn't have — reconfirmed this tick directly rather
-than assumed (claimed 01.28, confirmed the dead end, released it): `adb` still exists
+gates stay shut this tick: critique's last pass is recorded at commit eec1f53 (pass 65), 10
+commits since (`eec1f53..HEAD`) and ~23h52m elapsed (short of both 12 commits and 24h); expand's last
+pass is recorded at commit cf57e99 (pass 258), 6 commits since and ~15h51m elapsed, short of both 20
+commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
+structurally-ready chunk — the same `[needs-user-call]` row below, established 2026-10-30, reconfirmed
+every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD, and
+A41's phone check still needs a real device this cloud checkout doesn't have — reconfirmed this tick
+directly rather than assumed (claimed 01.28, confirmed the dead end, released it): `adb` still exists
 (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still present, but there is still
 no `emulator` package, no `system-images` directory anywhere under `$ANDROID_HOME`, and no AVD under
 `~/.android/avd` — the dead end (and the owner's-phone-session default already on the row below) is
@@ -33,16 +32,18 @@ write`, `issues: write`, `id-token: write` and `deploy.yml`'s only `contents: re
 `workflows: write` (both re-read this tick), so issues #25/#32's already-built, verified patches still
 can't push from cloud; live checks re-run directly against `mood-read.pages.dev` this tick (curl, not
 assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines with no
-`Sitemap:` directive, the CSP header still carries only `frame-ancestors 'none'`; critique's 17 Pending
-rows are unchanged, and `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (both re-counted this tick
-by walking each file's `## Pending`, not assumed) — still awaiting `/oversight` promotion. Top stays
-2.7; no row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode
-6 (posture: bold) — noted as this tick's decision rather than chained into an actual expand run in the
-same tick, since march's own Step 3c already found the expand gate shut moments earlier this same tick
-(5 commits / ~14h, short of 20/48h, and expand only ran two ticks ago), and expand's own §9 cadence
-gate (shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green this tick (full
-pipeline through 136 passed/1 skipped e2e), run as one foreground call; confirming nothing regressed
-before handing off — no code change beyond this plan file this tick.
+`Sitemap:` directive, the CSP header still carries only `frame-ancestors 'none'`, `og:url` on `/privacy`
+still hardcoded to the homepage, and `src/app/book/[id].tsx`'s `!book` branch still sets no `<Head>`
+title; critique's 17 Pending rows are unchanged, and `plan/CANDIDATES.md`'s 3 Pending rows are
+unchanged (both re-counted this tick by walking each file's `## Pending`, not assumed) — still
+awaiting `/oversight` promotion. Top stays 2.7; no row below clears the 3.0 bar, so this falls through
+to `/expand` per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather
+than chained into an actual expand run in the same tick, since march's own Step 3c already found the
+expand gate shut moments earlier this same tick (6 commits / ~16h, short of 20/48h, and expand only ran
+three ticks ago), and expand's own §9 cadence gate (shared, not per-entry-path) is the same gate either
+way. `pnpm verify` ran green this tick (full pipeline through 136 passed/1 skipped e2e), run as one
+foreground call; confirming nothing regressed before handing off — no code change beyond this plan file
+this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
