@@ -5,18 +5,18 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-27 (iterate pass 328, base e54498e: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-28 (iterate pass 329, base f8def70: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the thirtieth in a row. Confirmed fresh rather than assumed, each check
+No fix shipped this tick, the thirty-first in a row. Confirmed fresh rather than assumed, each check
 re-run this tick rather than carried over: triage clear (`gh issue list` against the live
 ambient-Actions `GITHUB_TOKEN` — 0 unlabeled, 0 `loop:do`, the same five open issues
 #11/#25/#29/#30/#32 re-pulled, open and unchanged; the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick); both rate-limited
 gates stay shut this tick: critique's last pass is recorded at commit 57e54ad
-(pass 66), 4 commits since (`57e54ad..HEAD`) and ~9h56m elapsed (short of both 12 commits and 24h); expand's
-last pass is recorded at commit cf57e99 (pass 258), 11 commits since and ~25h57m elapsed, short of both
+(pass 66), 5 commits since (`57e54ad..HEAD`) and ~12h elapsed (short of both 12 commits and 24h); expand's
+last pass is recorded at commit cf57e99 (pass 258), 12 commits since and ~28h elapsed, short of both
 20 commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
 structurally-ready chunk — claimed and re-released this tick after reconfirming the same
 `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the mechanism
@@ -39,8 +39,8 @@ assumed from a prior pass) confirm every top row unchanged: `robots.txt` still t
 `## Pending`, not assumed) — still awaiting `/oversight` promotion. Top stays 2.7; no row below clears
 the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold) —
 noted as this tick's decision rather than chained into an actual expand run in the same tick, since
-march's own Step 3c already found the expand gate shut moments earlier this same tick (11 commits /
-~26h, short of 20/48h), and expand's own §9 cadence gate (shared, not per-entry-path) is the same gate
+march's own Step 3c already found the expand gate shut moments earlier this same tick (12 commits /
+~28h, short of 20/48h), and expand's own §9 cadence gate (shared, not per-entry-path) is the same gate
 either way. `pnpm verify` ran green this tick (full pipeline through 136 passed/1 skipped e2e), run as
 one foreground call; confirming nothing regressed before handing off — no code change beyond this plan
 file this tick.
