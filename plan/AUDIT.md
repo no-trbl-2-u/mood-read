@@ -5,43 +5,48 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-28 (iterate pass 337, base 6e47291: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-29 (iterate pass 338, base 61e13d8: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the thirty-ninth in a row. Confirmed fresh rather than assumed, each
-check re-run this tick rather than carried over: triage clear (`gh issue list` against the live
+No fix shipped this tick, the fortieth in a row. Confirmed fresh rather than assumed, each check
+re-run this tick rather than carried over: triage clear (`gh issue list` against the live
 ambient-Actions `GITHUB_TOKEN` — 0 unlabeled, 0 `loop:do`; the vault's own copy still reads
 "missing" — `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick); both
-rate-limited gates stay shut this tick: critique ran pass 67 at commit 0826bc5 (0 findings), 3
-commits since (`0826bc5..HEAD`) and ~8h elapsed, short of both 12 commits and 24h; expand ran pass
-259 at commit adb475d (no new candidates), 2 commits since and ~6h elapsed, short of both 20
-commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
-structurally-ready chunk — claimed and re-released this tick (through `/march`'s own Step 3a
-dispatch to `/next top`, not simulated) after reconfirming the same `[needs-user-call]` row below,
-established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1,
-confirmed still an ancestor of HEAD, and A41's phone check still needs a real device this cloud
-checkout doesn't have — reconfirmed this tick directly rather than assumed: `adb` still exists
-(`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still present, but there is
-still no `emulator` package, no `system-images` directory anywhere under `$ANDROID_HOME`, and no AVD
-under `~/.android/avd` — the dead end (and the owner's-phone-session default already on the row
-below) is unchanged since the existing 2026-12-28 update line on that row, so no duplicate update
-line is added this tick; `data/` still doesn't exist (no pending data work); 01.26/01.20/01.27 still
-blocked on the same unset vault secrets (0/14 set, the ask already filed and tracked below); live
-checks re-run directly against `mood-read.pages.dev` this tick (curl, not assumed from a prior pass)
-confirm every top row unchanged: `robots.txt` still two lines with no `Sitemap:` directive, the CSP
-header still carries only `frame-ancestors 'none'`, `og:url` on `/soundtrack` still hardcoded to the
-homepage, no `theme-color` meta, and `src/app/book/[id].tsx`'s `!book` branch still sets no `<Head>`
-title (confirmed on `/book/999999`, the title stays the app's static default); critique's 17 Pending
-rows are unchanged, and `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (both re-counted this
-tick by walking each file's `## Pending`, not assumed) — still awaiting `/oversight` promotion. Top
-stays 2.7; no row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own
-failure mode 6 (posture: bold) — noted as this tick's decision rather than chained into an actual
-expand run in the same tick, since march's own Step 3c already found the expand gate shut moments
-earlier this same tick (2 commits / ~6h since pass 259, short of 20 commits / 48h), and expand's own
-§9 cadence gate (shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green
-this tick (full pipeline through 136 passed/1 skipped e2e), run as one foreground call; confirming
-nothing regressed before handing off — no code change beyond this plan file this tick.
+rate-limited gates stay shut this tick: critique's last pass (67, commit 35f1094 per
+`plan/CRITIQUE.md`'s header) is 5 commits back and ~12h elapsed, short of both 12 commits and 24h;
+expand's last pass (259, commit adb475d per `plan/CANDIDATES.md`'s header) is 3 commits back and
+~8h elapsed, short of both 20 commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`)
+still names 01.28 as the only structurally-ready chunk — claimed and re-released this tick (through
+`/march`'s own Step 3a dispatch to `/next top`, not simulated) after reconfirming the same
+`[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the mechanism
+shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check still needs a
+real device this cloud checkout doesn't have — reconfirmed this tick directly rather than assumed:
+`adb` still exists (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still
+present, but there is still no `emulator` package, no `system-images` directory anywhere under
+`$ANDROID_HOME`, and no AVD under `~/.android/avd` — the dead end (and the owner's-phone-session
+default already on the row below) is unchanged since the existing 2026-12-28 update line on that
+row, so this tick adds one more dated update line rather than a duplicate block; `data/` still
+doesn't exist (no pending data work); 01.26/01.20/01.27 still blocked on the same unset vault
+secrets (0/14 set, the ask already filed and tracked below); live checks re-run directly against
+`mood-read.pages.dev` this tick (curl, not assumed from a prior pass) confirm every top row
+unchanged: `robots.txt` still two lines with no `Sitemap:` directive, the CSP header still carries
+only `frame-ancestors 'none'`, `og:url` on `/soundtrack` still hardcoded to the homepage, no
+`theme-color` meta, and `src/app/book/[id].tsx`'s `!book` branch still sets no `<Head>` title
+(confirmed on `/book/999999`, the title stays the app's static default); critique's 17 Pending rows
+are unchanged, and `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (both re-counted this tick by
+walking each file's `## Pending`, not assumed) — still awaiting `/oversight` promotion. The
+component-test-coverage angle was checked fresh this tick too (every `src/app`, `src/ui` and
+`src/player` `.tsx` lacks a colocated `.test.tsx`) and isn't a gap: `plan/bearings.md`'s stack table
+is explicit that this project tests pure logic where it lives (`src/lib/*.test.ts`) and leaves
+component behavior to the Playwright e2e leg, not colocated component units — a standing decision,
+not a finding. Top stays 2.7; no row below clears the 3.0 bar, so this falls through to `/expand`
+per iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather than chained
+into an actual expand run in the same tick, since march's own Step 3c already found the expand gate
+shut moments earlier this same tick (3 commits / ~8h since pass 259, short of 20 commits / 48h), and
+expand's own §9 cadence gate (shared, not per-entry-path) is the same gate either way. `pnpm verify`
+ran green this tick (full pipeline through 136 passed/1 skipped e2e), run as one foreground call;
+confirming nothing regressed before handing off — no code change beyond this plan file this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
@@ -138,6 +143,11 @@ needs per-route heads first).
   only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
   new build to ship on top of commit 24068f1. No change to the open question or default above.
 - update 2026-12-28 (march, cloud tick, iterate pass 330): reconfirmed directly again — `adb` still present off
+  `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
+  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
+  only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
+  new build to ship on top of commit 24068f1. No change to the open question or default above.
+- update 2026-12-29 (march, cloud tick, iterate pass 338): reconfirmed directly again — `adb` still present off
   `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
   `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
   only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
