@@ -5,19 +5,19 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-29 (iterate pass 346, base 023799d: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-29 (iterate pass 347, base 8997d53: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the forty-eighth in a row. Confirmed fresh rather than assumed, each
+No fix shipped this tick, the forty-ninth in a row. Confirmed fresh rather than assumed, each
 check re-run this tick rather than carried over: triage clear (`gh issue list` — 0 unlabeled, 0
 `loop:do`, confirmed via `gh auth status` and a live `gh issue list` call, not cached); the vault's
 own copy still reads "missing" — `node scripts/secrets.mjs status` shows 0/14 set, same as every
 prior cloud tick; both rate-limited gates stay shut this tick: critique's last pass (68, commit
 5661f63 per `plan/CRITIQUE.md`'s header — pass 68 itself shipped no findings, commit b00de7f, two
-commits later) is 3 commits back and ~9h49m elapsed (commit timestamps compared directly), short of
+commits later) is 4 commits back and ~11h46m elapsed (commit timestamps compared directly), short of
 both 12 commits and 24h; expand's last pass (259, commit adb475d per `plan/CANDIDATES.md`'s header)
-is 12 commits back and ~27h53m elapsed, short of both 20 commits and 48h; `/next`'s picker (`node
+is 13 commits back and ~29h50m elapsed, short of both 20 commits and 48h; `/next`'s picker (`node
 scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — claimed and
 re-released this tick (through `/march`'s own Step 3a dispatch to `/next top`, not simulated) after
 reconfirming the same `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick
@@ -39,11 +39,11 @@ adb475d..HEAD -- spec.md design/` is empty (no spec/design drift since the last 
 stays 2.7; no row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own
 failure mode 6 (posture: bold) — noted as this tick's decision rather than chained into an actual
 expand run in the same tick, since march's own Step 3c already found the expand gate shut moments
-earlier this same tick (12 commits / ~27h53m since pass 259, short of 20 commits / 48h), and
+earlier this same tick (13 commits / ~29h50m since pass 259, short of 20 commits / 48h), and
 expand's own §9 cadence gate (shared, not per-entry-path) is the same gate either way. `pnpm verify`
-ran green this tick (573 unit + 170 proxy tests, 136 e2e passed / 1 skipped), run as sequential
-foreground legs, confirming nothing regressed before handing off — no code change beyond this plan
-file this tick.
+ran green this tick (full gate: typecheck, unit + proxy tests, data:validate, build, e2e — 136 e2e
+passed / 1 skipped), run as sequential foreground legs, confirming nothing regressed before handing
+off — no code change beyond this plan file this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
