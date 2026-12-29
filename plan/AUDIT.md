@@ -5,43 +5,43 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-29 (iterate pass 341, base 6e8adcc: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-29 (iterate pass 342, base 389fa05: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the forty-third in a row. Confirmed fresh rather than assumed, each check
-re-run this tick rather than carried over: triage clear (`gh issue list` against the live
-ambient-Actions `GITHUB_TOKEN` — 0 unlabeled, 0 `loop:do`; the vault's own copy still reads
-"missing" — `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick); both
-rate-limited gates stay shut this tick: critique's last pass (67, commit 35f1094 per
-`plan/CRITIQUE.md`'s header) is 8 commits back and ~18h elapsed, short of both 12 commits and 24h;
-expand's last pass (259, commit adb475d per `plan/CANDIDATES.md`'s header) is 6 commits back and
-~14h elapsed, short of both 20 commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`)
-still names 01.28 as the only structurally-ready chunk — claimed and re-released this tick (through
-`/march`'s own Step 3a dispatch to `/next top`, not simulated) after reconfirming the same
-`[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the mechanism
-shipped at commit 24068f1, confirmed still an ancestor of HEAD, and A41's phone check still needs a
-real device this cloud checkout doesn't have — reconfirmed this tick directly rather than assumed:
-`adb` still exists (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still
-present, but there is still no `emulator` package, no `system-images` directory anywhere under
-`$ANDROID_HOME`, and no AVD under `~/.android/avd` — the dead end is unchanged from the existing
-2026-12-29 (pass 338) update line on that row, so no new dated line added below (nothing learned
-beyond what that line already says); `data/` still doesn't exist (no pending data work);
-01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already filed
-and tracked below); live checks re-run directly against `mood-read.pages.dev` this tick (curl, not
-assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines with no
+No fix shipped this tick, the forty-fourth in a row. Confirmed fresh rather than assumed, each check
+re-run this tick rather than carried over: triage clear (`gh issue list` — 0 unlabeled, 0 `loop:do`;
+the vault's own copy still reads "missing" — `node scripts/secrets.mjs status` shows 0/14 set, same
+as every prior cloud tick); both rate-limited gates stay shut this tick: critique's last pass (67,
+commit 35f1094 per `plan/CRITIQUE.md`'s header) is 9 commits back and ~19h51m elapsed (commit
+timestamps compared directly), short of both 12 commits and 24h; expand's last pass (259, commit
+adb475d per `plan/CANDIDATES.md`'s header) is 7 commits back and ~15h54m elapsed, short of both 20
+commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
+structurally-ready chunk — claimed and re-released this tick (through `/march`'s own Step 3a
+dispatch to `/next top`, not simulated) after reconfirming the same `[needs-user-call]` row below,
+established 2026-10-30, reconfirmed every tick since: the mechanism shipped at commit 24068f1,
+confirmed still an ancestor of HEAD, and A41's phone check still needs a real device this cloud
+checkout doesn't have — reconfirmed this tick directly rather than assumed: `adb` still exists
+(`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still present, but there is
+still no `emulator` package, no `system-images` directory anywhere under `$ANDROID_HOME`, and no AVD
+under `~/.android/avd` — the dead end is unchanged, so no new dated line added below (nothing
+learned beyond what the existing lines already say); `data/` still doesn't exist (no pending data
+work); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already
+filed and tracked below); live checks re-run directly against `mood-read.pages.dev` this tick (curl,
+not assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines with no
 `Sitemap:` directive, the CSP header still carries only `frame-ancestors 'none'`, `og:url` on
 `/soundtrack` still hardcoded to the homepage, no `theme-color` meta, and `/sitemap.xml` entries
 still carry no `<lastmod>` (0 matches); critique's 17 Pending rows are unchanged and
 `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (both re-counted this tick by walking each
-file's `## Pending`, not assumed) — still awaiting `/oversight` promotion. Top stays 2.7; no row
-below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
-(posture: bold) — noted as this tick's decision rather than chained into an actual expand run in the
-same tick, since march's own Step 3c already found the expand gate shut moments earlier this same
-tick (6 commits / ~14h since pass 259, short of 20 commits / 48h), and expand's own §9 cadence gate
-(shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green this tick, run as
-one foreground call, confirming nothing regressed before handing off — no code change beyond this
-plan file this tick.
+file's `## Pending`, not assumed) — still awaiting `/oversight` promotion; `git log --oneline
+adb475d..HEAD -- spec.md design/` is empty (no spec/design drift since the last expand pass). Top
+stays 2.7; no row below clears the 3.0 bar, so this falls through to `/expand` per iterate's own
+failure mode 6 (posture: bold) — noted as this tick's decision rather than chained into an actual
+expand run in the same tick, since march's own Step 3c already found the expand gate shut moments
+earlier this same tick (7 commits / ~15h54m since pass 259, short of 20 commits / 48h), and expand's
+own §9 cadence gate (shared, not per-entry-path) is the same gate either way. `pnpm verify` ran green
+this tick (136 e2e passed, 1 skipped), run as one foreground call, confirming nothing regressed
+before handing off — no code change beyond this plan file this tick.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
