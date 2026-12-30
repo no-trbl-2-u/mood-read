@@ -5,20 +5,20 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-30 (iterate pass 349, base d114589: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-30 (iterate pass 350, base 5bb558d: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the fifty-first in a row. Confirmed fresh rather than assumed, each
+No fix shipped this tick, the fifty-second in a row. Confirmed fresh rather than assumed, each
 check re-run this tick rather than carried over: triage clear (`gh issue list` — 0 unlabeled, 0
 `loop:do`, confirmed via `gh auth status` and a live `gh issue list` call, not cached); the vault's
 own copy still reads "missing" — `node scripts/secrets.mjs status` shows 0/14 set, same as every
 prior cloud tick (though `gh auth status` confirms `GH_TOKEN` is live in this runner's own
 environment, outside the vault — that's how triage's live `gh issue list` call works at all);
 both rate-limited gates stay shut this tick: critique's last pass (68, commit 5661f63 per
-`plan/CRITIQUE.md`'s header) is 6 commits back and ~15h53m elapsed (commit timestamps compared
+`plan/CRITIQUE.md`'s header) is 7 commits back and ~18h elapsed (commit timestamps compared
 directly), short of both 12 commits and 24h; expand's last pass (259, commit adb475d per
-`plan/CANDIDATES.md`'s header) is 15 commits back and ~33h57m elapsed, short of both 20 commits and
+`plan/CANDIDATES.md`'s header) is 16 commits back and ~36h04m elapsed, short of both 20 commits and
 48h; `/next`'s picker (`node scripts/plan/order.mjs`) still names 01.28 as the only
 structurally-ready chunk — claimed and re-released this tick (through `/march`'s own Step 3a
 dispatch to `/next top`, not simulated) after reconfirming the same `[needs-user-call]` row below,
@@ -27,24 +27,30 @@ confirmed still an ancestor of HEAD, and A41's phone check still needs a real de
 checkout doesn't have — reconfirmed this tick directly rather than assumed: `adb` still exists
 (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still present, but there is
 still no `emulator` package, no `system-images` directory anywhere under `$ANDROID_HOME`, and no
-AVD under `~/.android/avd` — the dead end is unchanged, so no new dated line added below (nothing
-learned beyond what the existing lines already say); `data/` still doesn't exist (no pending data
-work); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already
-filed and tracked below); live checks re-run directly against `mood-read.pages.dev` this tick
-(curl, not assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two
-lines with no `Sitemap:` directive, `/metadata.json` still 200s at the site root, a bogus
-top-level path still 404s correctly, and no `theme-color` meta (0 matches); critique's 17 Pending rows
-are unchanged and `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (both re-counted this tick
-by walking each file's `## Pending`, not assumed) — still awaiting `/oversight` promotion; `git log
---oneline adb475d..HEAD -- spec.md design/` is empty (no spec/design drift since the last expand
-pass). Top stays 2.7; no row below clears the 3.0 bar, so this falls through to `/expand` per
-iterate's own failure mode 6 (posture: bold) — noted as this tick's decision rather than chained
-into an actual expand run in the same tick, since march's own Step 3c already found the expand
-gate shut moments earlier this same tick (15 commits / ~33h57m since pass 259, short of 20 commits
-/ 48h), and expand's own §9 cadence gate (shared, not per-entry-path) is the same gate either way.
+AVD under `~/.android/avd` — the dead end is unchanged, so no new dated line added below (today's
+dated line was already added at pass 349, earlier this same calendar day; nothing learned beyond
+what the existing lines already say); `data/` still doesn't exist (no pending data work);
+01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set, the ask already filed
+and tracked below); live checks re-run directly against `mood-read.pages.dev` this tick (curl, not
+assumed from a prior pass) confirm every top row unchanged: `robots.txt` still two lines with no
+`Sitemap:` directive, a bogus top-level path still 404s correctly, and no `theme-color` meta (0
+matches); critique's 17 Pending rows are unchanged and `plan/CANDIDATES.md`'s 3 Pending rows are
+unchanged (both re-counted this tick by walking each file's `## Pending`, not assumed) — still
+awaiting `/oversight` promotion; `git log --oneline adb475d..HEAD -- spec.md design/` is empty (no
+spec/design drift since the last expand pass), and neither is there any new commit-pattern or
+design-landing signal (`git log --since="2026-12-28T16:16:59Z" --pretty=format:'%s' adb475d..HEAD`
+is nothing but placeholder plan commits; `design/` unchanged). Top stays 2.7; no row below clears
+the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold) —
+and this tick actually chains into the expand run (re-reading `skills/iterate.md` §6.6 and
+`skills/expand.md` §2/§9 directly: the cadence gate in expand §9 is march's own condition for
+*invoking* expand on a schedule; iterate's fallback is a separate, unconditional entry path with no
+cadence check of its own in the written contract). The last several ticks read `march`'s Step 3c
+gate as also covering this path and stopped at the decision without running `/expand`; that
+reading isn't supported by the skill text, so this tick corrects it and actually executes
+`skills/expand.md` end to end below rather than leaving another dangling "handing to expand" note.
 `pnpm verify` ran green this tick (full gate: plan-check, secrets scan, typecheck, lint, unit +
-proxy tests, build, e2e), run as sequential foreground legs, confirming nothing regressed before
-handing off — no code change beyond this plan file this tick.
+proxy tests, build, 136 e2e passed / 1 skipped), run as one foreground call, confirming nothing
+regressed before handing off — no app code change this tick, plan files only.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
