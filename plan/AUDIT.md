@@ -5,20 +5,20 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-31 (iterate pass 355, base 39a1acf: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-31 (iterate pass 356, base 1d6f9f7: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the fifty-seventh in a row. Confirmed fresh rather than assumed, each
+No fix shipped this tick, the fifty-eighth in a row. Confirmed fresh rather than assumed, each
 check re-run this tick rather than carried over: triage clear (`gh issue list` — 0 unlabeled, 0
 `loop:do`, a live call this tick, not cached); the vault's own copy still reads "missing" —
 `node scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick (`gh auth status`
 confirms `GH_TOKEN` is live in this runner's own environment, outside the vault, which is how
 triage's live `gh issue list` call works at all); both rate-limited gates stay shut this tick:
-critique's own pass ran yesterday (pass 69, base commit 5b34a75 per `plan/CRITIQUE.md`'s header,
-HEAD now 39a1acf) — 6 commits and ~17h40m since its own pass, short of both 12 commits and 24h;
-expand's last pass (263, commit d37dc0d per `plan/CANDIDATES.md`'s header) is 2 commits back and
-~5h50m elapsed, short of both 20 commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`)
+critique's own pass ran two days ago (pass 69, base commit 5b34a75 per `plan/CRITIQUE.md`'s header,
+HEAD now 1d6f9f7) — 8 commits and ~21h45m since its own pass, short of both 12 commits and 24h;
+expand's last pass (264, commit 29fe664 per `plan/CANDIDATES.md`'s header) is 1 commit back and
+~3h55m elapsed, short of both 20 commits and 48h; `/next`'s picker (`node scripts/plan/order.mjs`)
 still names 01.28 as the only structurally-ready chunk — claimed and re-released this tick (through
 `/march`'s own Step 3a dispatch to `/next top`, not simulated) after reconfirming the same
 `[needs-user-call]` row below, established 2026-10-30, reconfirmed every tick since: the mechanism
@@ -27,10 +27,10 @@ real device this cloud checkout doesn't have — reconfirmed this tick directly 
 `adb` still exists (`$ANDROID_HOME/platform-tools/adb`, just off `PATH`), `/dev/kvm` is still
 present, but there is still no `emulator` package, no `system-images` directory anywhere under
 `$ANDROID_HOME`, and no AVD under `~/.android/avd` — the dead end is unchanged; today's calendar
-date (2026-12-31) already carries a dated line below from the earlier tick this same day (pass
-354), so no duplicate line added, only this reconfirmation noted here; `data/` still doesn't exist
-(no pending data work); 01.26/01.20/01.27 still blocked on the same unset vault secrets (0/14 set,
-the ask already filed and tracked below); live checks re-run directly against
+date (2026-12-31) already carries a dated line below from an earlier tick this same day (pass
+354), so no duplicate line added, only this reconfirmation noted here; `data/` still doesn't
+exist (no pending data work); 01.26/01.20/01.27 still blocked on the same unset vault secrets
+(0/14 set, the ask already filed and tracked below); live checks re-run directly against
 `mood-read.pages.dev` this tick (curl, not assumed from a prior pass) confirm every top row
 unchanged: `robots.txt` still two lines with no `Sitemap:` directive, `/sitemap.xml` still carries
 no `<lastmod>`, no `theme-color` meta (0 matches), and `/browse`'s `og:url` still hardcodes the
@@ -39,10 +39,10 @@ directly: it still renders `TopBar`/`COPY.notFound` with neither a `<Stack.Scree
 }}>` nor a `<Head><title>` the found-book branch below it has (line 114 vs. line 150), confirming
 that row unchanged too; critique's 17 Pending rows are unchanged and `plan/CANDIDATES.md`'s 3
 Pending rows are unchanged (both re-counted this tick by walking each file's `## Pending`, not
-assumed) — still awaiting `/oversight` promotion; `git log -p --since="2026-12-30T20:21:12Z" --
-spec.md design/` is empty (no spec/design drift since the last expand pass). Top stays 2.7; no row
+assumed) — still awaiting `/oversight` promotion; `git log --oneline 29fe664..HEAD -- spec.md
+design/` is empty (no spec/design drift since the last expand pass). Top stays 2.7; no row
 below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
-(posture: bold); expand's own gate (2 commits, ~5h50m since pass 263) is nowhere near due, so
+(posture: bold); expand's own gate (1 commit, ~3h55m since pass 264) is nowhere near due, so
 dispatching into it this tick produces no further work beyond this row — not simulated, chained
 in-session and confirmed the gate reads the same way expand's own procedure would read it. `pnpm
 verify` runs green as one foreground call before this plan-only commit lands, confirming nothing
