@@ -5,20 +5,20 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-31 (iterate pass 359, base 31c7e8d: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2026-12-31 (iterate pass 360, base 72e34bc: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the sixty-first in a row. Confirmed fresh rather than assumed, each
+No fix shipped this tick, the sixty-second in a row. Confirmed fresh rather than assumed, each
 check re-run this tick rather than carried over: triage clear (`gh issue list` — 0 unlabeled, 0
 `loop:do`, a live call this tick, not cached); the vault's own copy still reads "missing" — `node
 scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick (`gh auth status`
 confirms `GH_TOKEN` is live in this runner's own environment, outside the vault, which is how
 triage's live `gh issue list` call works at all); both rate-limited gates stay shut this tick:
-critique's own pass ran about ten hours ago (pass 70, base commit 5a1395a per `plan/CRITIQUE.md`'s
-header, HEAD now 31c7e8d) — 3 commits and under 24h since its own pass, short of both 12 commits
-and 24h; expand's last pass (266, commit 0007fe2 per `plan/CANDIDATES.md`'s header) is 1 commit
-back and about 4h elapsed, short of both 20 commits and 48h; `/next`'s picker (`node
+critique's own pass ran a few hours ago (pass 70, base commit 5a1395a per `plan/CRITIQUE.md`'s
+header, HEAD now 72e34bc) — 5 commits and under 24h since its own pass, short of both 12 commits
+and 24h; expand's last pass (267, commit 03ac88d per `plan/CANDIDATES.md`'s header) is the very
+prior commit, 0 commits back, nowhere near due; `/next`'s picker (`node
 scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — claimed and
 re-released this tick (through `/march`'s own Step 3a dispatch to `/next top`, not simulated)
 after reconfirming the same `[needs-user-call]` row below, established 2026-10-30, reconfirmed
@@ -38,15 +38,15 @@ title }}>` nor a `<Head><title>` the found-book branch below it has, confirming 
 unchanged too; critique's 17 Pending rows are unchanged and `plan/CANDIDATES.md`'s 3 Pending rows
 are unchanged (both re-counted this tick by walking each file's `## Pending`, not assumed) — still
 awaiting `/oversight` promotion; `gh issue list --label triage:loop-queued` returns none; `git log
--p --since="2026-12-31T14:17:54Z" -- spec.md design/` is empty (no spec/design drift since the
-last expand pass); `git log --since="2026-12-31T14:17:54Z" --pretty=format:'%s'` shows only the
-prior tick's two no-op commits, no fix/retry pattern. Top stays 2.7; no row below clears the 3.0
-bar, so this falls through to `/expand` per iterate's own failure mode 6 (posture: bold); expand's
-own gate (1 commit, about 4h since pass 266) is nowhere near due, so dispatching into it this tick
-produces no further work beyond this row — not simulated, chained in-session and confirmed the
-gate reads the same way expand's own procedure would read it. `pnpm verify` runs green as one
-foreground call before this plan-only commit lands, confirming nothing regressed before handing
-off — no app code change this tick, plan files only.
+-p --since="2026-12-31T18:00:00Z" -- spec.md design/` is empty (no spec/design drift since the
+last expand pass); `git log --oneline -5` shows only the prior tick's commits (critique pass 70,
+two no-op plan ticks, two expand no-candidate ticks), no fix/retry pattern. Top stays 2.7; no row
+below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
+(posture: bold); expand's own gate (0 commits since pass 267, the prior commit) is nowhere near
+due, so dispatching into it this tick produces no further work beyond this row — not simulated,
+chained in-session and confirmed the gate reads the same way expand's own procedure would read it.
+`pnpm verify` runs green as one foreground call before this plan-only commit lands, confirming
+nothing regressed before handing off — no app code change this tick, plan files only.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
