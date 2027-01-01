@@ -5,14 +5,14 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2027-01-01 (iterate pass 361, base 7283d84: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2027-01-01 (iterate pass 362, base 8b364c8: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Re-verified directly rather than carried over from the prior pass:
 triage clear (`gh issue list` — 0 unlabeled, 0 `loop:do`); both rate-limited gates stay shut
-(critique: 7 commits / ~20h since pass 70 at 5a1395a, short of 12 commits and 24h; expand: 1
-commit / ~6h since pass 268 at 351e47e, short of 20 commits and 48h); `node scripts/plan/order.mjs`
+(critique: 9 commits / ~20h since pass 70 at 5a1395a, short of 12 commits and 24h; expand: 1
+commit / ~4h since pass 269 at 1899c19, short of 20 commits and 48h); `node scripts/plan/order.mjs`
 still names only 01.28 as structurally ready — claimed and released again this tick (`/next top`,
 not simulated), reconfirming the same `[needs-user-call]` row below: mechanism shipped at
 24068f1 (still an ancestor of HEAD), A41's phone check still needs a real device this cloud
@@ -20,10 +20,9 @@ checkout lacks (`adb` present off `PATH`, `/dev/kvm` present, no `emulator` pack
 `system-images`, no AVD under `~/.android/avd` — unchanged); `data/` still doesn't exist; 0/14
 vault secrets set, so 01.26/01.20/01.27 stay blocked; live curl checks against
 `mood-read.pages.dev` confirm every top row unchanged: `robots.txt` still has no `Sitemap:`
-directive, no `theme-color` meta, CSP is still `frame-ancestors 'none'` only, `/soundtrack`'s
-`og:url` still hardcodes the homepage; `src/app/book/[id].tsx`'s not-found branch still has
-neither `<Stack.Screen options={{ title }}>` nor `<Head><title>` (confirmed against the
-found-book branch just below it, which has both); critique's 17 Pending rows and
+directive, CSP is still `frame-ancestors 'none'` only, `/soundtrack`'s `og:url` still hardcodes the
+homepage; `src/app/book/[id].tsx`'s not-found branch still renders the generic `<title>Mood
+Read</title>` shell instead of a distinguishing title; critique's 17 Pending rows and
 `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (re-counted, not assumed). Top stays 2.7; no
 row clears the 3.0 bar, so this falls through to `/expand` per iterate's failure mode 6 (posture:
 bold). `pnpm deploy:check` confirmed green before this plan-only commit lands.
@@ -111,37 +110,17 @@ needs per-route heads first).
 - default taken: 01.28 is NOT closed (A41 still names a phone check this tick cannot do); its claim is released
   so a future `/next 01.28` (or the owner, directly) only needs to confirm on a device and write the close. This
   tick falls through to march's next step instead of picking another chunk.
-- update 2026-12-25 (march, cloud tick, iterate pass 309): a sharper look this time — `$ANDROID_HOME` does carry
-  a real `adb` binary (`platform-tools/adb`, just off `PATH`) and `/dev/kvm` exists, but no `emulator` package,
-  no system image and no AVD are installed, so there is still no device, virtual or real, to run A41's check
-  against; standing one up from scratch (downloading an emulator + system image, creating and booting an AVD)
-  is a bigger scope decision than this row covers, not attempted unilaterally. No change to the open question
-  or default above.
-- update 2026-12-27 (march, cloud tick, iterate pass 328): reconfirmed directly again — `adb` still present off
-  `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
-  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
-  only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
-  new build to ship on top of commit 24068f1. No change to the open question or default above.
-- update 2026-12-28 (march, cloud tick, iterate pass 330): reconfirmed directly again — `adb` still present off
-  `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
-  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
-  only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
-  new build to ship on top of commit 24068f1. No change to the open question or default above.
-- update 2026-12-29 (march, cloud tick, iterate pass 338): reconfirmed directly again — `adb` still present off
-  `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
-  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
-  only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
-  new build to ship on top of commit 24068f1. No change to the open question or default above.
-- update 2026-12-30 (march, cloud tick, iterate pass 349): reconfirmed directly again — `adb` still present off
-  `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
-  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
-  only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
-  new build to ship on top of commit 24068f1. No change to the open question or default above.
-- update 2026-12-31 (march, cloud tick, iterate pass 354): reconfirmed directly again — `adb` still present off
-  `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
-  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the
-  only structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no
-  new build to ship on top of commit 24068f1. No change to the open question or default above.
+- updates 2026-12-25 through 2026-12-31 (march, cloud ticks, iterate passes 309-354, consolidated here rather
+  than given their own paragraphs): seven reconfirmations in a row, identical each time — `adb` present off
+  `PATH`, `/dev/kvm` present, no `emulator` package, no `system-images` directory under `$ANDROID_HOME`, no AVD
+  under `~/.android/avd`. Most ticks claimed 01.28 (`/next top` picked it as the only structurally-ready chunk)
+  and released it immediately once re-confirming there is no new build to ship on top of commit 24068f1. No
+  change to the open question or default above across the whole span.
+- update 2027-01-01 (march, cloud tick, iterate pass 362): reconfirmed directly again, same result — `adb` still
+  present off `PATH`, `/dev/kvm` still present, still no `emulator` package, no `system-images` directory under
+  `$ANDROID_HOME`, no AVD under `~/.android/avd`. 01.28 was claimed this tick (`/next top` picked it as the only
+  structurally-ready chunk) and released immediately once this row's dead end re-confirmed there is no new build
+  to ship on top of commit 24068f1. No change to the open question or default above.
 
 ### [needs-user-call] 01.11's playlist-save half needs infra nobody has set up (A24)
 - category: product
