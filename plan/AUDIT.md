@@ -5,48 +5,28 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2026-12-31 (iterate pass 360, base 72e34bc: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2027-01-01 (iterate pass 361, base 7283d84: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
-No fix shipped this tick, the sixty-second in a row. Confirmed fresh rather than assumed, each
-check re-run this tick rather than carried over: triage clear (`gh issue list` — 0 unlabeled, 0
-`loop:do`, a live call this tick, not cached); the vault's own copy still reads "missing" — `node
-scripts/secrets.mjs status` shows 0/14 set, same as every prior cloud tick (`gh auth status`
-confirms `GH_TOKEN` is live in this runner's own environment, outside the vault, which is how
-triage's live `gh issue list` call works at all); both rate-limited gates stay shut this tick:
-critique's own pass ran a few hours ago (pass 70, base commit 5a1395a per `plan/CRITIQUE.md`'s
-header, HEAD now 72e34bc) — 5 commits and under 24h since its own pass, short of both 12 commits
-and 24h; expand's last pass (267, commit 03ac88d per `plan/CANDIDATES.md`'s header) is the very
-prior commit, 0 commits back, nowhere near due; `/next`'s picker (`node
-scripts/plan/order.mjs`) still names 01.28 as the only structurally-ready chunk — claimed and
-re-released this tick (through `/march`'s own Step 3a dispatch to `/next top`, not simulated)
-after reconfirming the same `[needs-user-call]` row below, established 2026-10-30, reconfirmed
-every tick since: the mechanism shipped at commit 24068f1, confirmed still an ancestor of HEAD,
-and A41's phone check still needs a real device this cloud checkout doesn't have — reconfirmed
-this tick directly rather than assumed: `adb` still exists (`$ANDROID_HOME/platform-tools/adb`,
-just off `PATH`), `/dev/kvm` is still present, but there is still no `emulator` package, no
-`system-images` directory anywhere under `$ANDROID_HOME`, and no AVD under `~/.android/avd` — the
-dead end is unchanged; `data/` still doesn't exist (no pending data work); 01.26/01.20/01.27 still
-blocked on the same unset vault secrets (0/14 set, the ask already filed and tracked below); live
-checks re-run directly against `mood-read.pages.dev` this tick (curl, not assumed from a prior
-pass) confirm every top row unchanged: `robots.txt` still two lines with no `Sitemap:` directive,
-no `theme-color` meta (0 matches), and `/soundtrack`'s `og:url` still hardcodes the homepage
-instead of the shared page; also spot-checked `src/app/book/[id].tsx`'s not-found branch
-directly: it still renders `TopBar`/`COPY.notFound` with neither a `<Stack.Screen options={{
-title }}>` nor a `<Head><title>` the found-book branch below it has, confirming that row
-unchanged too; critique's 17 Pending rows are unchanged and `plan/CANDIDATES.md`'s 3 Pending rows
-are unchanged (both re-counted this tick by walking each file's `## Pending`, not assumed) — still
-awaiting `/oversight` promotion; `gh issue list --label triage:loop-queued` returns none; `git log
--p --since="2026-12-31T18:00:00Z" -- spec.md design/` is empty (no spec/design drift since the
-last expand pass); `git log --oneline -5` shows only the prior tick's commits (critique pass 70,
-two no-op plan ticks, two expand no-candidate ticks), no fix/retry pattern. Top stays 2.7; no row
-below clears the 3.0 bar, so this falls through to `/expand` per iterate's own failure mode 6
-(posture: bold); expand's own gate (0 commits since pass 267, the prior commit) is nowhere near
-due, so dispatching into it this tick produces no further work beyond this row — not simulated,
-chained in-session and confirmed the gate reads the same way expand's own procedure would read it.
-`pnpm verify` runs green as one foreground call before this plan-only commit lands, confirming
-nothing regressed before handing off — no app code change this tick, plan files only.
+No fix shipped this tick. Re-verified directly rather than carried over from the prior pass:
+triage clear (`gh issue list` — 0 unlabeled, 0 `loop:do`); both rate-limited gates stay shut
+(critique: 7 commits / ~20h since pass 70 at 5a1395a, short of 12 commits and 24h; expand: 1
+commit / ~6h since pass 268 at 351e47e, short of 20 commits and 48h); `node scripts/plan/order.mjs`
+still names only 01.28 as structurally ready — claimed and released again this tick (`/next top`,
+not simulated), reconfirming the same `[needs-user-call]` row below: mechanism shipped at
+24068f1 (still an ancestor of HEAD), A41's phone check still needs a real device this cloud
+checkout lacks (`adb` present off `PATH`, `/dev/kvm` present, no `emulator` package, no
+`system-images`, no AVD under `~/.android/avd` — unchanged); `data/` still doesn't exist; 0/14
+vault secrets set, so 01.26/01.20/01.27 stay blocked; live curl checks against
+`mood-read.pages.dev` confirm every top row unchanged: `robots.txt` still has no `Sitemap:`
+directive, no `theme-color` meta, CSP is still `frame-ancestors 'none'` only, `/soundtrack`'s
+`og:url` still hardcodes the homepage; `src/app/book/[id].tsx`'s not-found branch still has
+neither `<Stack.Screen options={{ title }}>` nor `<Head><title>` (confirmed against the
+found-book branch just below it, which has both); critique's 17 Pending rows and
+`plan/CANDIDATES.md`'s 3 Pending rows are unchanged (re-counted, not assumed). Top stays 2.7; no
+row clears the 3.0 bar, so this falls through to `/expand` per iterate's failure mode 6 (posture:
+bold). `pnpm deploy:check` confirmed green before this plan-only commit lands.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
 - category: external-critique
