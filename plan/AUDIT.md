@@ -5,14 +5,14 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2027-01-02 (iterate pass 368, base 72d4b5d: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2027-01-02 (iterate pass 369, base 31d8148: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Re-verified directly rather than carried over from the prior pass:
 triage clear (`gh issue list` — 0 unlabeled, 0 `loop:do`); both rate-limited gates stay shut
-(critique: 0 commits / 0h since pass 72 at 72d4b5d — this tick's own base — short of 12 commits
-and 24h; expand: 2 commits / ~3h48m since pass 274 at 4da8ab8, short of 20 commits and 48h);
+(critique: 3 commits / ~7.6h since pass 72 at 06708dc, short of 12 commits and 24h; expand: 1
+commit / ~1h48m since pass 275 at 45897ba, short of 20 commits and 48h);
 `node scripts/plan/order.mjs` still names only 01.28 as structurally ready — claimed and released
 again this tick (`/next top`, not simulated), reconfirming the same `[needs-user-call]` row below:
 mechanism shipped at 24068f1 (still an ancestor of HEAD), A41's phone check still needs a real
@@ -25,7 +25,7 @@ homepage; `src/app/book/[id].tsx`'s not-found branch still renders the generic `
 Read</title>` shell instead of a distinguishing title; critique's 17 Pending rows and
 `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (re-counted, not assumed). Top stays 2.7; no
 row clears the 3.0 bar, so this falls through to `/expand` per iterate's failure mode 6 (posture:
-bold). `pnpm deploy:check` confirmed green (deploy 2d107195, state=ready) before this plan-only
+bold). `pnpm deploy:check` confirmed green (deploy af928450, state=ready) before this plan-only
 commit lands.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
@@ -117,8 +117,8 @@ needs per-route heads first).
   under `~/.android/avd`. Most ticks claimed 01.28 (`/next top` picked it as the only structurally-ready chunk)
   and released it immediately once re-confirming there is no new build to ship on top of commit 24068f1. No
   change to the open question or default above across the whole span.
-- updates 2027-01-01 through 2027-01-02 (march, cloud ticks, iterate passes 362-368, consolidated): reconfirmed
-  directly again, seven times, same result every time — `adb` still present off `PATH`, `/dev/kvm` still
+- updates 2027-01-01 through 2027-01-02 (march, cloud ticks, iterate passes 362-369, consolidated): reconfirmed
+  directly again, eight times, same result every time — `adb` still present off `PATH`, `/dev/kvm` still
   present, still no `emulator` package, no `system-images` directory under `$ANDROID_HOME`, no AVD under
   `~/.android/avd`. 01.28 was claimed each tick (`/next top` picked it as the only structurally-ready chunk)
   and released immediately once this row's dead end re-confirmed there is no new build to ship on top of
