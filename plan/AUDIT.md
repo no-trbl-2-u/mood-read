@@ -5,27 +5,27 @@
 > stays until the owner answers it, and the loop continues on the
 > default it names.
 
-# Site audit — 2027-01-02 (iterate pass 366, base 9d4e9af: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
+# Site audit — 2027-01-02 (iterate pass 367, base 2951c50: no actionable work, top score 2.7 — below the 3.0 bar; handing to expand)
 
 ## Top 5 findings (scored)
 
 No fix shipped this tick. Re-verified directly rather than carried over from the prior pass:
 triage clear (`gh issue list` — 0 unlabeled, 0 `loop:do`); both rate-limited gates stay shut
-(critique: 6 commits / ~15h55m since pass 71 at c2bc0e5, short of 12 commits and 24h; expand: 0
-commits / minutes since pass 272 at 9d4e9af, short of 20 commits and 48h); `node scripts/plan/order.mjs`
-still names only 01.28 as structurally ready — claimed and released again this tick (`/next top`,
-not simulated), reconfirming the same `[needs-user-call]` row below: mechanism shipped at
-24068f1 (still an ancestor of HEAD), A41's phone check still needs a real device this cloud
-checkout lacks (`adb` present off `PATH`, `/dev/kvm` present, no `emulator` package, no
-`system-images`, no AVD under `~/.android/avd` — unchanged); `data/` still doesn't exist; 0/14
-vault secrets set, so 01.26/01.20/01.27 stay blocked; live curl checks against
+(critique: 8 commits / ~21h51m since pass 71 at c2bc0e5, short of 12 commits and 24h; expand: 0
+commits / 0h since pass 273 at 2951c50 — this tick's own base — short of 20 commits and 48h);
+`node scripts/plan/order.mjs` still names only 01.28 as structurally ready — claimed and released
+again this tick (`/next top`, not simulated), reconfirming the same `[needs-user-call]` row below:
+mechanism shipped at 24068f1 (still an ancestor of HEAD), A41's phone check still needs a real
+device this cloud checkout lacks (`adb` present off `PATH`, `/dev/kvm` present, no `emulator`
+package, no `system-images`, no AVD under `~/.android/avd` — unchanged); `data/` still doesn't
+exist; 0/14 vault secrets set, so 01.26/01.20/01.27 stay blocked; live curl checks against
 `mood-read.pages.dev` confirm every top row unchanged: `robots.txt` still has no `Sitemap:`
 directive, CSP is still `frame-ancestors 'none'` only, `/soundtrack`'s `og:url` still hardcodes the
 homepage; `src/app/book/[id].tsx`'s not-found branch still renders the generic `<title>Mood
 Read</title>` shell instead of a distinguishing title; critique's 17 Pending rows and
 `plan/CANDIDATES.md`'s 3 Pending rows are unchanged (re-counted, not assumed). Top stays 2.7; no
 row clears the 3.0 bar, so this falls through to `/expand` per iterate's failure mode 6 (posture:
-bold). `pnpm deploy:check` confirmed green (deploy 239d2898, state=ready) before this plan-only
+bold). `pnpm deploy:check` confirmed green (deploy b27001d5, state=ready) before this plan-only
 commit lands.
 
 ### [2.7] /book/[id] — the not-found screen never sets a page title (plan/CRITIQUE.md pass 7)
@@ -117,8 +117,8 @@ needs per-route heads first).
   under `~/.android/avd`. Most ticks claimed 01.28 (`/next top` picked it as the only structurally-ready chunk)
   and released it immediately once re-confirming there is no new build to ship on top of commit 24068f1. No
   change to the open question or default above across the whole span.
-- updates 2027-01-01 through 2027-01-02 (march, cloud ticks, iterate passes 362-366, consolidated): reconfirmed
-  directly again, five times, same result every time — `adb` still present off `PATH`, `/dev/kvm` still
+- updates 2027-01-01 through 2027-01-02 (march, cloud ticks, iterate passes 362-367, consolidated): reconfirmed
+  directly again, six times, same result every time — `adb` still present off `PATH`, `/dev/kvm` still
   present, still no `emulator` package, no `system-images` directory under `$ANDROID_HOME`, no AVD under
   `~/.android/avd`. 01.28 was claimed each tick (`/next top` picked it as the only structurally-ready chunk)
   and released immediately once this row's dead end re-confirmed there is no new build to ship on top of
